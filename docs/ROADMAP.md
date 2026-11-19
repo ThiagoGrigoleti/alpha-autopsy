@@ -4,8 +4,8 @@ The release target is a usable offline verifier for normalized trading-simulator
 
 | Window | Work | Acceptance |
 | --- | --- | --- |
-| Weeks 1–2 | Ship the trace contract, oracle, CLI and deterministic reports. Review the scientific assumptions and restore hosted CI when billing allows. | Core tests preserve the CE-02/03 verdicts, validate malformed inputs, and verify installed-wheel use. See #3, #5, #6, #8, #9, #15 and #22. |
-| Weeks 3–4 | Standardize collector handoffs, fixture provenance and lifecycle controls. Exercise partial fills, cancellation, rejection and reversal. | Reproduce supported cases for each pinned engine. Each run declares its completeness and reproduces an expected verdict. See #7, #10, #17 and #18. |
-| Weeks 5–6 | Review release terms and practitioner utility. Review held-out controls and counterexample diagnostics. | Evidence review, packaged install and report smoke checks, hosted CI, and approved terms and release scope. See #4, #19 and #20. |
+| Weeks 1–2 | Review the M1 candidate, restore hosted CI, and resolve the distribution terms. | Review the [release checklist](ops/RELEASE_CHECKLIST.md) and record the CI and license decisions. See #4, #9, #20 and #22. |
+| Weeks 3–4 | Run the standalone task with a practitioner after authorization. Identify the first obstacle to validating a real simulator trace. | Record time to first useful diagnostic and which required fields were hardest to observe. See #19. |
+| Weeks 5–6 | Improve the highest-impact capture or diagnostic obstacle supported by feedback, and rerun pinned controls. | Repeat a candidate's real investigation with reproducible provenance and documented limits. Prioritize #7, #8, #10, #17 and #18 by evidence. |
 
-**Completed and evidenced:** CE-01 through CE-03 and the ten-competitor review. **Implemented and locally validated:** first reusable core, pending PR review. **Blocked:** hosted CI scheduling and any release that depends on it. **Planned:** held-out controls, collector packaging review, and a release decision. **Superseded:** standalone replay, intervention taxonomy and stale-feed policy ranking as product milestones.
+The reusable core and research evidence are integrated. The M1 candidate focuses on correctness, independent installation and first-use diagnostics. Public release depends on the licensing and hosted CI gates. Broad matching comparisons, additional engines and dashboards require evidence of user demand.

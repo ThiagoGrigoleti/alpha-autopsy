@@ -12,6 +12,8 @@ The repository allows Actions and the actual `CI` workflow is active. It exists 
 
 After PR recovery, `gh workflow run CI --ref main` dispatched [run 44614573098](https://github.com/ThiagoGrigoleti/alpha-autopsy/actions/runs/44614573098) for `8b9afc46bb7bb2467ed7da8f4d5e465016bf0f4b`. It ended in `startup_failure` with zero jobs and the same missing-log response. The core adds a lightweight contract smoke test to the existing matrix. This change expands validation once jobs are allowed to start.
 
+After the M1 review integrated PR #29, [run 44619882297](https://github.com/ThiagoGrigoleti/alpha-autopsy/actions/runs/44619882297) on `514e596` again ended in `startup_failure` with zero jobs. M1 used the unchanged workflow and recorded the [local validation](M1_VALIDATION.md).
+
 The account owner must resolve the billing lock in GitHub Billing & Licensing. If the settings show no actionable payment issue, GitHub documents requesting support to review the lock. After the lock is cleared, dispatch the existing workflow on `main` and verify all matrix jobs complete. A workflow rewrite or a smaller job cannot establish remote success before the scheduling gate permits jobs. [Issue #22](https://github.com/ThiagoGrigoleti/alpha-autopsy/issues/22) · [Official billing recovery](https://docs.github.com/en/billing/how-tos/troubleshooting/locked-account)
 
 ## Local verification while hosted CI is blocked

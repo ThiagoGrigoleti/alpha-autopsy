@@ -4,6 +4,8 @@ RIFT-Bench independently verifies financial accounting and order-lifecycle invar
 
 ## Verify a capture
 
+The first alpha candidate is built and tested locally. See the [installation guide](docs/INSTALL.md) for a clean wheel install and the [quickstart](examples/README.md) for an original synthetic control and an intermediate cash mismatch.
+
 Install [uv](https://docs.astral.sh/uv/getting-started/installation/) 0.11.28 or newer. The project defaults to Python 3.12 and supports Python 3.13.
 
 ```sh
@@ -23,8 +25,8 @@ report = verify_capture(data, scenario="round_trip")
 assert report["status"] == "PASS"
 ```
 
-The verifier runs offline without simulation packages or databases. The [capture contract](docs/architecture/CAPTURE_V1.md) describes supported assumptions, the engine-specific collection commands, and limits of the verdicts. HftBacktest, NautilusTrader and Backtrader each have supported captured fixtures. The [project state](docs/PROJECT_STATE.md) and [roadmap](docs/ROADMAP.md) track release readiness.
+The verifier runs offline without simulation packages or databases. The [capture contract](docs/architecture/CAPTURE_V1.md) defines the accounting and evidence requirements. The [engine matrix](docs/architecture/ENGINE_COMPATIBILITY.md) lists supported HftBacktest, NautilusTrader and Backtrader fixtures and known capture gaps.
 
 ## Develop and validate
 
-Run the [local checks](docs/ops/CI_DIAGNOSIS.md#local-verification-while-hosted-ci-is-blocked) and record their results in the PR. See [Contributing](CONTRIBUTING.md), the [research log](docs/RESEARCH_LOG.md), and the [data policy](docs/research/DATA_LICENSES.md). The experiments and their original artifacts live under `experiments/`.
+Run the [local checks](docs/ops/CI_DIAGNOSIS.md#local-verification-while-hosted-ci-is-blocked) and record their results in the PR. See [Contributing](CONTRIBUTING.md), the [changelog](CHANGELOG.md), the [release checklist](docs/ops/RELEASE_CHECKLIST.md), and the [project state](docs/PROJECT_STATE.md). The experiments and their original artifacts live under `experiments/`.
