@@ -1,0 +1,395 @@
+{
+  "backend": "backtrader",
+  "python": "3.12.13",
+  "runs": {
+    "partial_cancel": {
+      "basis": "linear_average_cost",
+      "checkpoints": [
+        "first_partial",
+        "second_partial",
+        "canceled"
+      ],
+      "coverage": [],
+      "currency": "USD",
+      "multiplier": "1",
+      "native": {
+        "checkpoints": [
+          {
+            "cash": "9799.8",
+            "execution_pnl": "0.0",
+            "id": "first_partial"
+          },
+          {
+            "cash": "9593.594",
+            "execution_pnl": "0.0",
+            "id": "second_partial"
+          },
+          {
+            "cash": "9593.594",
+            "execution_pnl": "0.0",
+            "id": "canceled"
+          }
+        ],
+        "notifications": [
+          {
+            "cumulative_commission": "0.0",
+            "cumulative_signed_qty": "0",
+            "order": "entry",
+            "pending_bits": 0,
+            "status": "Submitted",
+            "ts_ns": 1704240000000000000
+          },
+          {
+            "cumulative_commission": "0.0",
+            "cumulative_signed_qty": "0",
+            "order": "entry",
+            "pending_bits": 0,
+            "status": "Accepted",
+            "ts_ns": 1704240000000000000
+          },
+          {
+            "cumulative_commission": "0.2",
+            "cumulative_signed_qty": "2",
+            "order": "entry",
+            "pending_bits": 1,
+            "status": "Partial",
+            "ts_ns": 1704240000000000000
+          },
+          {
+            "cumulative_commission": "0.406",
+            "cumulative_signed_qty": "4",
+            "order": "entry",
+            "pending_bits": 1,
+            "status": "Partial",
+            "ts_ns": 1704326400000000000
+          },
+          {
+            "cumulative_commission": "0.406",
+            "cumulative_signed_qty": "4",
+            "order": "entry",
+            "pending_bits": 0,
+            "status": "Canceled",
+            "ts_ns": 1704412800000000000
+          }
+        ],
+        "trade_analyzer": {
+          "total": {
+            "open": 1,
+            "total": 1
+          }
+        },
+        "trade_notifications": [
+          {
+            "closed": false,
+            "gross_pnl": "0.0",
+            "net_pnl": "-0.2",
+            "open": true,
+            "ts_ns": 1704240000000000000
+          }
+        ]
+      },
+      "records": [
+        {
+          "kind": "submit",
+          "order": "entry",
+          "qty": "5",
+          "side": 1,
+          "ts_ns": 1704153600000000000
+        },
+        {
+          "kind": "accept",
+          "order": "entry",
+          "ts_ns": 1704240000000000000
+        },
+        {
+          "currency": "USD",
+          "event_ns": 1704240000000000000,
+          "fee": "0.2",
+          "id": "entry:1",
+          "kind": "fill",
+          "order": "entry",
+          "price": "100.0",
+          "qty": "2",
+          "side": 1,
+          "ts_ns": 1704240000000000000
+        },
+        {
+          "actual": {
+            "fees": "0.2",
+            "gross_flow": "-200.0",
+            "orders": {
+              "entry": {
+                "executed": "2",
+                "state": "PARTIAL"
+              }
+            },
+            "position": "2",
+            "realized_gross": "0.0",
+            "realized_net": "-0.2"
+          },
+          "id": "first_partial",
+          "kind": "checkpoint",
+          "ts_ns": 1704240000000000000
+        },
+        {
+          "currency": "USD",
+          "event_ns": 1704326400000000000,
+          "fee": "0.20600000000000002",
+          "id": "entry:2",
+          "kind": "fill",
+          "order": "entry",
+          "price": "103.0",
+          "qty": "2",
+          "side": 1,
+          "ts_ns": 1704326400000000000
+        },
+        {
+          "actual": {
+            "fees": "0.406",
+            "gross_flow": "-406.000",
+            "orders": {
+              "entry": {
+                "executed": "4",
+                "state": "PARTIAL"
+              }
+            },
+            "position": "4",
+            "realized_gross": "0.0",
+            "realized_net": "-0.406"
+          },
+          "id": "second_partial",
+          "kind": "checkpoint",
+          "ts_ns": 1704326400000000000
+        },
+        {
+          "kind": "cancel_request",
+          "order": "entry",
+          "ts_ns": 1704326400000000000
+        },
+        {
+          "kind": "cancel_ack",
+          "order": "entry",
+          "ts_ns": 1704412800000000000
+        },
+        {
+          "actual": {
+            "fees": "0.406",
+            "gross_flow": "-406.000",
+            "orders": {
+              "entry": {
+                "executed": "4",
+                "state": "CANCELED"
+              }
+            },
+            "position": "4",
+            "realized_gross": "0.0",
+            "realized_net": "-0.406"
+          },
+          "id": "canceled",
+          "kind": "checkpoint",
+          "ts_ns": 1704412800000000000
+        }
+      ]
+    },
+    "round_trip": {
+      "basis": "linear_average_cost",
+      "checkpoints": [
+        "opened",
+        "closed"
+      ],
+      "coverage": [],
+      "currency": "USD",
+      "multiplier": "1",
+      "native": {
+        "checkpoints": [
+          {
+            "cash": "9799.8",
+            "execution_pnl": "0.0",
+            "id": "opened"
+          },
+          {
+            "cash": "10019.58",
+            "execution_pnl": "20.0",
+            "id": "closed"
+          }
+        ],
+        "notifications": [
+          {
+            "cumulative_commission": "0.0",
+            "cumulative_signed_qty": "0",
+            "order": "entry",
+            "pending_bits": 0,
+            "status": "Submitted",
+            "ts_ns": 1704240000000000000
+          },
+          {
+            "cumulative_commission": "0.0",
+            "cumulative_signed_qty": "0",
+            "order": "entry",
+            "pending_bits": 0,
+            "status": "Accepted",
+            "ts_ns": 1704240000000000000
+          },
+          {
+            "cumulative_commission": "0.2",
+            "cumulative_signed_qty": "2",
+            "order": "entry",
+            "pending_bits": 1,
+            "status": "Completed",
+            "ts_ns": 1704240000000000000
+          },
+          {
+            "cumulative_commission": "0.0",
+            "cumulative_signed_qty": "0",
+            "order": "exit",
+            "pending_bits": 0,
+            "status": "Submitted",
+            "ts_ns": 1704412800000000000
+          },
+          {
+            "cumulative_commission": "0.0",
+            "cumulative_signed_qty": "0",
+            "order": "exit",
+            "pending_bits": 0,
+            "status": "Accepted",
+            "ts_ns": 1704412800000000000
+          },
+          {
+            "cumulative_commission": "0.22",
+            "cumulative_signed_qty": "-2",
+            "order": "exit",
+            "pending_bits": 1,
+            "status": "Completed",
+            "ts_ns": 1704412800000000000
+          }
+        ],
+        "trade_analyzer": {
+          "pnl": {
+            "gross": {
+              "average": 20.0,
+              "total": 20.0
+            },
+            "net": {
+              "average": 19.58,
+              "total": 19.58
+            }
+          },
+          "total": {
+            "closed": 1,
+            "open": 0,
+            "total": 1
+          }
+        },
+        "trade_notifications": [
+          {
+            "closed": false,
+            "gross_pnl": "0.0",
+            "net_pnl": "-0.2",
+            "open": true,
+            "ts_ns": 1704240000000000000
+          },
+          {
+            "closed": true,
+            "gross_pnl": "20.0",
+            "net_pnl": "19.58",
+            "open": false,
+            "ts_ns": 1704412800000000000
+          }
+        ]
+      },
+      "records": [
+        {
+          "kind": "submit",
+          "order": "entry",
+          "qty": "2",
+          "side": 1,
+          "ts_ns": 1704153600000000000
+        },
+        {
+          "kind": "accept",
+          "order": "entry",
+          "ts_ns": 1704240000000000000
+        },
+        {
+          "currency": "USD",
+          "event_ns": 1704240000000000000,
+          "fee": "0.2",
+          "id": "entry:1",
+          "kind": "fill",
+          "order": "entry",
+          "price": "100.0",
+          "qty": "2",
+          "side": 1,
+          "ts_ns": 1704240000000000000
+        },
+        {
+          "actual": {
+            "fees": "0.2",
+            "gross_flow": "-200.0",
+            "orders": {
+              "entry": {
+                "executed": "2",
+                "state": "FILLED"
+              }
+            },
+            "position": "2",
+            "realized_gross": "0.0",
+            "realized_net": "-0.2"
+          },
+          "id": "opened",
+          "kind": "checkpoint",
+          "ts_ns": 1704240000000000000
+        },
+        {
+          "kind": "submit",
+          "order": "exit",
+          "qty": "2",
+          "side": -1,
+          "ts_ns": 1704326400000000000
+        },
+        {
+          "kind": "accept",
+          "order": "exit",
+          "ts_ns": 1704412800000000000
+        },
+        {
+          "currency": "USD",
+          "event_ns": 1704412800000000000,
+          "fee": "0.22",
+          "id": "exit:1",
+          "kind": "fill",
+          "order": "exit",
+          "price": "110.0",
+          "qty": "2",
+          "side": -1,
+          "ts_ns": 1704412800000000000
+        },
+        {
+          "actual": {
+            "fees": "0.42",
+            "gross_flow": "20.00",
+            "orders": {
+              "entry": {
+                "executed": "2",
+                "state": "FILLED"
+              },
+              "exit": {
+                "executed": "2",
+                "state": "FILLED"
+              }
+            },
+            "position": "0",
+            "realized_gross": "20.0",
+            "realized_net": "19.58"
+          },
+          "id": "closed",
+          "kind": "checkpoint",
+          "ts_ns": 1704412800000000000
+        }
+      ]
+    }
+  },
+  "seed": null,
+  "system": "Windows",
+  "version": "1.9.78.123"
+}

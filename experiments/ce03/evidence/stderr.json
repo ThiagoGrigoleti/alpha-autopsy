@@ -1,0 +1,4 @@
+[
+  "C:\\Users\\thiag\\AppData\\Local\\Temp\\rift-backtrader-1.9.78.123\\Lib\\site-packages\\backtrader\\cerebro.py:675: SyntaxWarning: invalid escape sequence '\\*'\n  - callback(msg, \\*args, \\*\\*kwargs)\nC:\\Users\\thiag\\AppData\\Local\\Temp\\rift-backtrader-1.9.78.123\\Lib\\site-packages\\backtrader\\cerebro.py:717: SyntaxWarning: invalid escape sequence '\\*'\n  - callback(data, status, \\*args, \\*\\*kwargs)\n",
+  ""
+]

@@ -1,0 +1,27 @@
+{
+  "engine_version": "1.9.78.123",
+  "starting_cash": "10000",
+  "commission_rate": "0.001",
+  "currency": "USD",
+  "cases": {
+    "round_trip": {
+      "fill_cap": null,
+      "commands": [
+        [1, "buy", "entry", 2],
+        [2, "checkpoint", "opened"],
+        [3, "sell", "exit", 2],
+        [4, "checkpoint", "closed"]
+      ]
+    },
+    "partial_cancel": {
+      "fill_cap": 2,
+      "commands": [
+        [1, "buy", "entry", 5],
+        [2, "checkpoint", "first_partial"],
+        [3, "checkpoint", "second_partial"],
+        [3, "cancel", "entry"],
+        [4, "checkpoint", "canceled"]
+      ]
+    }
+  }
+}
