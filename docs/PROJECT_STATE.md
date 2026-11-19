@@ -16,6 +16,8 @@ At NautilusTrader `1.231.0` (`27a8e54`), NT-01 through NT-04 passed in the separ
 
 CE-01 verified a portable accounting invariant in isolated HftBacktest and NautilusTrader runs. The known HftBacktest partial-fill discrepancy was detected and four controls reconciled. The recommendation is REFINE. [Experiment and evidence](../experiments/ce01/README.md)
 
+CE-02 extended the oracle to order lifecycle, reversal, and realized PnL. Synthetic mutations failed across multiple families and incomplete evidence remained inconclusive. Real engine probes verified supported paths and reproduced coalesced HftBacktest responses that prevent full Python-side capture. The recommendation stays REFINE around simulator auditing in Sprint 1. [CE-02 evidence and limitations](../experiments/ce02/README.md)
+
 ## Decisions
 
 - Start with one synthetic trace, one policy, and a paired stale-feed intervention. Historical adapters can follow once data provenance and terms are established.

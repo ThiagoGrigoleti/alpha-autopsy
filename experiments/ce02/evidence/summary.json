@@ -1,0 +1,924 @@
+{
+  "engine_runs": {
+    "hftbacktest": {
+      "coincident_responses": {
+        "coverage": [
+          "Order 1 at 3001000000: leaves fell by 20, visible last fill is 15; response cannot be decomposed"
+        ],
+        "reason": "Execution observation is incomplete",
+        "status": "INCONCLUSIVE"
+      },
+      "partial_cancel": {
+        "findings": [
+          {
+            "actual": "0.0",
+            "checkpoint": "final",
+            "expected": "5",
+            "field": "position"
+          },
+          {
+            "actual": "0.0",
+            "checkpoint": "final",
+            "expected": "-500",
+            "field": "gross_flow"
+          },
+          {
+            "actual": "0.0",
+            "checkpoint": "final",
+            "expected": "1/2",
+            "field": "fees"
+          }
+        ],
+        "reason": "Observed accounting differs from the event-derived ledger",
+        "snapshots": [
+          {
+            "checkpoint": "final",
+            "fees": "1/2",
+            "gross_flow": "-500",
+            "orders": {
+              "1": {
+                "executed": "5",
+                "state": "CANCELED"
+              }
+            },
+            "position": "5",
+            "realized_gross": "0",
+            "realized_net": "-1/2"
+          }
+        ],
+        "status": "FAIL",
+        "unavailable": [
+          "realized_gross",
+          "realized_net"
+        ]
+      },
+      "reversal": {
+        "reason": "Available fields reconcile; other fields are unobservable",
+        "snapshots": [
+          {
+            "checkpoint": "open",
+            "fees": "201/500",
+            "gross_flow": "-201",
+            "orders": {
+              "1": {
+                "executed": "2",
+                "state": "FILLED"
+              }
+            },
+            "position": "2",
+            "realized_gross": "0",
+            "realized_net": "-201/500"
+          },
+          {
+            "checkpoint": "final",
+            "fees": "132/125",
+            "gross_flow": "126",
+            "orders": {
+              "1": {
+                "executed": "2",
+                "state": "FILLED"
+              },
+              "2": {
+                "executed": "3",
+                "state": "FILLED"
+              }
+            },
+            "position": "-1",
+            "realized_gross": "17",
+            "realized_net": "1993/125"
+          }
+        ],
+        "status": "INCONCLUSIVE",
+        "unavailable": [
+          "realized_gross",
+          "realized_net"
+        ]
+      },
+      "round_trip": {
+        "reason": "Available fields reconcile; other fields are unobservable",
+        "snapshots": [
+          {
+            "checkpoint": "open",
+            "fees": "201/500",
+            "gross_flow": "-201",
+            "orders": {
+              "1": {
+                "executed": "2",
+                "state": "FILLED"
+              }
+            },
+            "position": "2",
+            "realized_gross": "0",
+            "realized_net": "-201/500"
+          },
+          {
+            "checkpoint": "final",
+            "fees": "419/500",
+            "gross_flow": "17",
+            "orders": {
+              "1": {
+                "executed": "2",
+                "state": "FILLED"
+              },
+              "2": {
+                "executed": "2",
+                "state": "FILLED"
+              }
+            },
+            "position": "0",
+            "realized_gross": "17",
+            "realized_net": "8081/500"
+          }
+        ],
+        "status": "INCONCLUSIVE",
+        "unavailable": [
+          "realized_gross",
+          "realized_net"
+        ]
+      }
+    },
+    "nautilustrader": {
+      "partial_cancel": {
+        "reason": "All checkpoints reconcile",
+        "snapshots": [
+          {
+            "checkpoint": "partial",
+            "fees": "1/2",
+            "gross_flow": "-500",
+            "orders": {
+              "1": {
+                "executed": "5",
+                "state": "PARTIAL"
+              }
+            },
+            "position": "5",
+            "realized_gross": "0",
+            "realized_net": "-1/2"
+          },
+          {
+            "checkpoint": "final",
+            "fees": "1/2",
+            "gross_flow": "-500",
+            "orders": {
+              "1": {
+                "executed": "5",
+                "state": "CANCELED"
+              }
+            },
+            "position": "5",
+            "realized_gross": "0",
+            "realized_net": "-1/2"
+          }
+        ],
+        "status": "PASS"
+      },
+      "post_only_rejection": {
+        "reason": "All checkpoints reconcile",
+        "snapshots": [
+          {
+            "checkpoint": "final",
+            "fees": "0",
+            "gross_flow": "0",
+            "orders": {
+              "1": {
+                "executed": "0",
+                "state": "REJECTED"
+              }
+            },
+            "position": "0",
+            "realized_gross": "0",
+            "realized_net": "0"
+          }
+        ],
+        "status": "PASS"
+      },
+      "round_trip": {
+        "reason": "All checkpoints reconcile",
+        "snapshots": [
+          {
+            "checkpoint": "open",
+            "fees": "101/500",
+            "gross_flow": "-202",
+            "orders": {
+              "1": {
+                "executed": "2",
+                "state": "FILLED"
+              }
+            },
+            "position": "2",
+            "realized_gross": "0",
+            "realized_net": "-101/500"
+          },
+          {
+            "checkpoint": "final",
+            "fees": "21/50",
+            "gross_flow": "16",
+            "orders": {
+              "1": {
+                "executed": "2",
+                "state": "FILLED"
+              },
+              "2": {
+                "executed": "2",
+                "state": "FILLED"
+              }
+            },
+            "position": "0",
+            "realized_gross": "16",
+            "realized_net": "779/50"
+          }
+        ],
+        "status": "PASS"
+      }
+    }
+  },
+  "matching": {
+    "reason": "Market and matching semantics are engine-specific",
+    "status": "INCOMPARABLE"
+  },
+  "mutations": {
+    "correct_control": {
+      "expected_status": "PASS",
+      "reason": "All checkpoints reconcile",
+      "snapshots": [
+        {
+          "checkpoint": "open",
+          "fees": "3/10",
+          "gross_flow": "-300",
+          "orders": {
+            "a": {
+              "executed": "3",
+              "state": "CANCELED"
+            }
+          },
+          "position": "3",
+          "realized_gross": "0",
+          "realized_net": "-3/10"
+        },
+        {
+          "checkpoint": "reversed",
+          "fees": "17/20",
+          "gross_flow": "250",
+          "orders": {
+            "a": {
+              "executed": "3",
+              "state": "CANCELED"
+            },
+            "b": {
+              "executed": "5",
+              "state": "FILLED"
+            }
+          },
+          "position": "-2",
+          "realized_gross": "30",
+          "realized_net": "583/20"
+        },
+        {
+          "checkpoint": "flat",
+          "fees": "53/50",
+          "gross_flow": "40",
+          "orders": {
+            "a": {
+              "executed": "3",
+              "state": "CANCELED"
+            },
+            "b": {
+              "executed": "5",
+              "state": "FILLED"
+            },
+            "c": {
+              "executed": "2",
+              "state": "FILLED"
+            },
+            "d": {
+              "executed": "0",
+              "state": "REJECTED"
+            }
+          },
+          "position": "0",
+          "realized_gross": "40",
+          "realized_net": "1947/50"
+        }
+      ],
+      "status": "PASS"
+    },
+    "duplicated_fill": {
+      "expected_status": "FAIL",
+      "reason": "Duplicate fill ID",
+      "record": {
+        "currency": "UNIT",
+        "event_ns": 3,
+        "fee": "0.30",
+        "id": "f1",
+        "kind": "fill",
+        "order": "a",
+        "price": "100",
+        "qty": "3",
+        "side": 1,
+        "ts_ns": 3
+      },
+      "status": "FAIL"
+    },
+    "fee_field_unavailable": {
+      "expected_status": "INCONCLUSIVE",
+      "reason": "Missing or invalid trace values (KeyError)",
+      "status": "INCONCLUSIVE"
+    },
+    "fill_after_cancel_ack": {
+      "expected_status": "FAIL",
+      "reason": "Invalid fill from CANCELED",
+      "record": {
+        "currency": "UNIT",
+        "event_ns": 5,
+        "fee": "0.30",
+        "id": "late",
+        "kind": "fill",
+        "order": "a",
+        "price": "100",
+        "qty": "1",
+        "side": 1,
+        "ts_ns": 5
+      },
+      "status": "FAIL"
+    },
+    "incorrect_quantity": {
+      "expected_status": "FAIL",
+      "findings": [
+        {
+          "actual": "3",
+          "checkpoint": "open",
+          "expected": "2",
+          "field": "position"
+        },
+        {
+          "actual": "-300",
+          "checkpoint": "open",
+          "expected": "-200",
+          "field": "gross_flow"
+        },
+        {
+          "actual": {
+            "a": {
+              "executed": "3",
+              "state": "CANCELED"
+            }
+          },
+          "checkpoint": "open",
+          "expected": {
+            "a": {
+              "executed": "2",
+              "state": "CANCELED"
+            }
+          },
+          "field": "orders"
+        },
+        {
+          "actual": "-2",
+          "checkpoint": "reversed",
+          "expected": "-3",
+          "field": "position"
+        },
+        {
+          "actual": "250",
+          "checkpoint": "reversed",
+          "expected": "350",
+          "field": "gross_flow"
+        },
+        {
+          "actual": "30",
+          "checkpoint": "reversed",
+          "expected": "20",
+          "field": "realized_gross"
+        },
+        {
+          "actual": "29.15",
+          "checkpoint": "reversed",
+          "expected": "383/20",
+          "field": "realized_net"
+        },
+        {
+          "actual": {
+            "a": {
+              "executed": "3",
+              "state": "CANCELED"
+            },
+            "b": {
+              "executed": "5",
+              "state": "FILLED"
+            }
+          },
+          "checkpoint": "reversed",
+          "expected": {
+            "a": {
+              "executed": "2",
+              "state": "CANCELED"
+            },
+            "b": {
+              "executed": "5",
+              "state": "FILLED"
+            }
+          },
+          "field": "orders"
+        },
+        {
+          "actual": "0",
+          "checkpoint": "flat",
+          "expected": "-1",
+          "field": "position"
+        },
+        {
+          "actual": "40",
+          "checkpoint": "flat",
+          "expected": "140",
+          "field": "gross_flow"
+        },
+        {
+          "actual": "40",
+          "checkpoint": "flat",
+          "expected": "30",
+          "field": "realized_gross"
+        },
+        {
+          "actual": "38.94",
+          "checkpoint": "flat",
+          "expected": "1447/50",
+          "field": "realized_net"
+        },
+        {
+          "actual": {
+            "a": {
+              "executed": "3",
+              "state": "CANCELED"
+            },
+            "b": {
+              "executed": "5",
+              "state": "FILLED"
+            },
+            "c": {
+              "executed": "2",
+              "state": "FILLED"
+            },
+            "d": {
+              "executed": "0",
+              "state": "REJECTED"
+            }
+          },
+          "checkpoint": "flat",
+          "expected": {
+            "a": {
+              "executed": "2",
+              "state": "CANCELED"
+            },
+            "b": {
+              "executed": "5",
+              "state": "FILLED"
+            },
+            "c": {
+              "executed": "2",
+              "state": "FILLED"
+            },
+            "d": {
+              "executed": "0",
+              "state": "REJECTED"
+            }
+          },
+          "field": "orders"
+        }
+      ],
+      "reason": "Observed accounting differs from the event-derived ledger",
+      "snapshots": [
+        {
+          "checkpoint": "open",
+          "fees": "3/10",
+          "gross_flow": "-200",
+          "orders": {
+            "a": {
+              "executed": "2",
+              "state": "CANCELED"
+            }
+          },
+          "position": "2",
+          "realized_gross": "0",
+          "realized_net": "-3/10"
+        },
+        {
+          "checkpoint": "reversed",
+          "fees": "17/20",
+          "gross_flow": "350",
+          "orders": {
+            "a": {
+              "executed": "2",
+              "state": "CANCELED"
+            },
+            "b": {
+              "executed": "5",
+              "state": "FILLED"
+            }
+          },
+          "position": "-3",
+          "realized_gross": "20",
+          "realized_net": "383/20"
+        },
+        {
+          "checkpoint": "flat",
+          "fees": "53/50",
+          "gross_flow": "140",
+          "orders": {
+            "a": {
+              "executed": "2",
+              "state": "CANCELED"
+            },
+            "b": {
+              "executed": "5",
+              "state": "FILLED"
+            },
+            "c": {
+              "executed": "2",
+              "state": "FILLED"
+            },
+            "d": {
+              "executed": "0",
+              "state": "REJECTED"
+            }
+          },
+          "position": "-1",
+          "realized_gross": "30",
+          "realized_net": "1447/50"
+        }
+      ],
+      "status": "FAIL",
+      "unavailable": []
+    },
+    "inverted_side": {
+      "expected_status": "FAIL",
+      "reason": "Inconsistent fill side, price, or size",
+      "record": {
+        "currency": "UNIT",
+        "event_ns": 3,
+        "fee": "0.30",
+        "id": "f1",
+        "kind": "fill",
+        "order": "a",
+        "price": "100",
+        "qty": "3",
+        "side": -1,
+        "ts_ns": 3
+      },
+      "status": "FAIL"
+    },
+    "missing_accounting_application": {
+      "expected_status": "FAIL",
+      "findings": [
+        {
+          "actual": "-2",
+          "checkpoint": "flat",
+          "expected": "0",
+          "field": "position"
+        },
+        {
+          "actual": "250",
+          "checkpoint": "flat",
+          "expected": "40",
+          "field": "gross_flow"
+        },
+        {
+          "actual": "0.85",
+          "checkpoint": "flat",
+          "expected": "53/50",
+          "field": "fees"
+        },
+        {
+          "actual": "30",
+          "checkpoint": "flat",
+          "expected": "40",
+          "field": "realized_gross"
+        },
+        {
+          "actual": "29.15",
+          "checkpoint": "flat",
+          "expected": "1947/50",
+          "field": "realized_net"
+        }
+      ],
+      "reason": "Observed accounting differs from the event-derived ledger",
+      "snapshots": [
+        {
+          "checkpoint": "open",
+          "fees": "3/10",
+          "gross_flow": "-300",
+          "orders": {
+            "a": {
+              "executed": "3",
+              "state": "CANCELED"
+            }
+          },
+          "position": "3",
+          "realized_gross": "0",
+          "realized_net": "-3/10"
+        },
+        {
+          "checkpoint": "reversed",
+          "fees": "17/20",
+          "gross_flow": "250",
+          "orders": {
+            "a": {
+              "executed": "3",
+              "state": "CANCELED"
+            },
+            "b": {
+              "executed": "5",
+              "state": "FILLED"
+            }
+          },
+          "position": "-2",
+          "realized_gross": "30",
+          "realized_net": "583/20"
+        },
+        {
+          "checkpoint": "flat",
+          "fees": "53/50",
+          "gross_flow": "40",
+          "orders": {
+            "a": {
+              "executed": "3",
+              "state": "CANCELED"
+            },
+            "b": {
+              "executed": "5",
+              "state": "FILLED"
+            },
+            "c": {
+              "executed": "2",
+              "state": "FILLED"
+            },
+            "d": {
+              "executed": "0",
+              "state": "REJECTED"
+            }
+          },
+          "position": "0",
+          "realized_gross": "40",
+          "realized_net": "1947/50"
+        }
+      ],
+      "status": "FAIL",
+      "unavailable": []
+    },
+    "missing_accounting_checkpoint": {
+      "expected_status": "INCONCLUSIVE",
+      "reason": "Required accounting checkpoints are missing or misaligned",
+      "status": "INCONCLUSIVE"
+    },
+    "mixed_currency": {
+      "expected_status": "INCOMPARABLE",
+      "reason": "Mixed fee currencies",
+      "status": "INCOMPARABLE"
+    },
+    "modified_price": {
+      "expected_status": "FAIL",
+      "findings": [
+        {
+          "actual": "-300",
+          "checkpoint": "open",
+          "expected": "-303",
+          "field": "gross_flow"
+        },
+        {
+          "actual": "250",
+          "checkpoint": "reversed",
+          "expected": "247",
+          "field": "gross_flow"
+        },
+        {
+          "actual": "30",
+          "checkpoint": "reversed",
+          "expected": "27",
+          "field": "realized_gross"
+        },
+        {
+          "actual": "29.15",
+          "checkpoint": "reversed",
+          "expected": "523/20",
+          "field": "realized_net"
+        },
+        {
+          "actual": "40",
+          "checkpoint": "flat",
+          "expected": "37",
+          "field": "gross_flow"
+        },
+        {
+          "actual": "40",
+          "checkpoint": "flat",
+          "expected": "37",
+          "field": "realized_gross"
+        },
+        {
+          "actual": "38.94",
+          "checkpoint": "flat",
+          "expected": "1797/50",
+          "field": "realized_net"
+        }
+      ],
+      "reason": "Observed accounting differs from the event-derived ledger",
+      "snapshots": [
+        {
+          "checkpoint": "open",
+          "fees": "3/10",
+          "gross_flow": "-303",
+          "orders": {
+            "a": {
+              "executed": "3",
+              "state": "CANCELED"
+            }
+          },
+          "position": "3",
+          "realized_gross": "0",
+          "realized_net": "-3/10"
+        },
+        {
+          "checkpoint": "reversed",
+          "fees": "17/20",
+          "gross_flow": "247",
+          "orders": {
+            "a": {
+              "executed": "3",
+              "state": "CANCELED"
+            },
+            "b": {
+              "executed": "5",
+              "state": "FILLED"
+            }
+          },
+          "position": "-2",
+          "realized_gross": "27",
+          "realized_net": "523/20"
+        },
+        {
+          "checkpoint": "flat",
+          "fees": "53/50",
+          "gross_flow": "37",
+          "orders": {
+            "a": {
+              "executed": "3",
+              "state": "CANCELED"
+            },
+            "b": {
+              "executed": "5",
+              "state": "FILLED"
+            },
+            "c": {
+              "executed": "2",
+              "state": "FILLED"
+            },
+            "d": {
+              "executed": "0",
+              "state": "REJECTED"
+            }
+          },
+          "position": "0",
+          "realized_gross": "37",
+          "realized_net": "1797/50"
+        }
+      ],
+      "status": "FAIL",
+      "unavailable": []
+    },
+    "omitted_fee": {
+      "expected_status": "FAIL",
+      "findings": [
+        {
+          "actual": "0.30",
+          "checkpoint": "open",
+          "expected": "0",
+          "field": "fees"
+        },
+        {
+          "actual": "-0.30",
+          "checkpoint": "open",
+          "expected": "0",
+          "field": "realized_net"
+        },
+        {
+          "actual": "0.85",
+          "checkpoint": "reversed",
+          "expected": "11/20",
+          "field": "fees"
+        },
+        {
+          "actual": "29.15",
+          "checkpoint": "reversed",
+          "expected": "589/20",
+          "field": "realized_net"
+        },
+        {
+          "actual": "1.06",
+          "checkpoint": "flat",
+          "expected": "19/25",
+          "field": "fees"
+        },
+        {
+          "actual": "38.94",
+          "checkpoint": "flat",
+          "expected": "981/25",
+          "field": "realized_net"
+        }
+      ],
+      "reason": "Observed accounting differs from the event-derived ledger",
+      "snapshots": [
+        {
+          "checkpoint": "open",
+          "fees": "0",
+          "gross_flow": "-300",
+          "orders": {
+            "a": {
+              "executed": "3",
+              "state": "CANCELED"
+            }
+          },
+          "position": "3",
+          "realized_gross": "0",
+          "realized_net": "0"
+        },
+        {
+          "checkpoint": "reversed",
+          "fees": "11/20",
+          "gross_flow": "250",
+          "orders": {
+            "a": {
+              "executed": "3",
+              "state": "CANCELED"
+            },
+            "b": {
+              "executed": "5",
+              "state": "FILLED"
+            }
+          },
+          "position": "-2",
+          "realized_gross": "30",
+          "realized_net": "589/20"
+        },
+        {
+          "checkpoint": "flat",
+          "fees": "19/25",
+          "gross_flow": "40",
+          "orders": {
+            "a": {
+              "executed": "3",
+              "state": "CANCELED"
+            },
+            "b": {
+              "executed": "5",
+              "state": "FILLED"
+            },
+            "c": {
+              "executed": "2",
+              "state": "FILLED"
+            },
+            "d": {
+              "executed": "0",
+              "state": "REJECTED"
+            }
+          },
+          "position": "0",
+          "realized_gross": "40",
+          "realized_net": "981/25"
+        }
+      ],
+      "status": "FAIL",
+      "unavailable": []
+    },
+    "unobserved_fill": {
+      "coverage": [
+        "Source marked a response interval as incomplete"
+      ],
+      "expected_status": "INCONCLUSIVE",
+      "reason": "Execution observation is incomplete",
+      "status": "INCONCLUSIVE"
+    }
+  },
+  "repeats": {
+    "hftbacktest": {
+      "identical": true,
+      "returncodes": [
+        0,
+        0
+      ],
+      "stdout_sha256": [
+        "2b31d8475c1d5b35ca0eb95715cb339910611aa602127344d2796eb4fa2a9376",
+        "2b31d8475c1d5b35ca0eb95715cb339910611aa602127344d2796eb4fa2a9376"
+      ]
+    },
+    "nautilustrader": {
+      "identical": true,
+      "returncodes": [
+        0,
+        0
+      ],
+      "stdout_sha256": [
+        "f57e6c0222bcaf26c4deed4421e2ae2a300be8034b2022c02bb234c446c42b02",
+        "f57e6c0222bcaf26c4deed4421e2ae2a300be8034b2022c02bb234c446c42b02"
+      ]
+    }
+  }
+}

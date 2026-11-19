@@ -1,0 +1,20 @@
+{
+  "hftbacktest": {
+    "version": "2.4.4",
+    "base": [["bid", 1000, 100, 10], ["ask", 1000, 100.5, 10], ["ask", 8000, 111, 100]],
+    "cases": {
+      "partial_cancel": {"market": [["trade", 3000, 100, 15], ["ask", 5000, 100, 7]], "commands": [[2000, "buy", "1", 20, 100], [4000, "cancel", "1"], [6000, "checkpoint", "final"]]},
+      "coincident_responses": {"market": [["trade", 3000, 100, 15], ["ask", 3000, 100, 7]], "commands": [[2000, "buy", "1", 20, 100], [6000, "checkpoint", "final"]]},
+      "round_trip": {"market": [["ask", 1001, 101, 10], ["ask", 3000, 111, 10], ["bid", 3001, 109, 10]], "commands": [[2000, "buy", "1", 2, 101], [2500, "checkpoint", "open"], [4000, "sell", "2", 2, 109], [6000, "checkpoint", "final"]]},
+      "reversal": {"market": [["ask", 1001, 101, 10], ["ask", 3000, 111, 10], ["bid", 3001, 109, 10]], "commands": [[2000, "buy", "1", 2, 101], [2500, "checkpoint", "open"], [4000, "sell", "2", 3, 109], [6000, "checkpoint", "final"]]}
+    }
+  },
+  "nautilustrader": {
+    "version": "1.231.0",
+    "cases": {
+      "partial_cancel": {"book": [[0, "bid", 98, 100], [1, "ask", 101, 100], [20, "ask", 99.5, 5], [40, "ask", 99, 15]], "commands": [[10, "buy", "1", 20, 100], [25, "checkpoint", "partial"], [30, "cancel", "1"], [50, "checkpoint", "final"]]},
+      "post_only_rejection": {"quotes": [[0, 100, 101]], "commands": [[10, "buy", "1", 2, 102, true], [20, "checkpoint", "final"]]},
+      "round_trip": {"quotes": [[0, 100, 101], [30, 109, 111]], "commands": [[10, "buy", "1", 2, 101], [20, "checkpoint", "open"], [40, "sell", "2", 2, 109], [50, "checkpoint", "final"]]}
+    }
+  }
+}

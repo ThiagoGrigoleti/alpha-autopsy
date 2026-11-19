@@ -1,0 +1,441 @@
+{
+  "engine": "hftbacktest",
+  "python": "3.12.13",
+  "runs": {
+    "coincident_responses": {
+      "basis": "linear_average_cost",
+      "checkpoints": [
+        "final"
+      ],
+      "coverage": [
+        "Order 1 at 3001000000: leaves fell by 20, visible last fill is 15; response cannot be decomposed"
+      ],
+      "currency": "SYNTH",
+      "multiplier": "1",
+      "records": [
+        {
+          "kind": "submit",
+          "order": "1",
+          "qty": "20",
+          "side": 1,
+          "ts_ns": 2000000000
+        },
+        {
+          "kind": "accept",
+          "order": "1",
+          "ts_ns": 2002000000
+        },
+        {
+          "actual": {
+            "fees": "1.5",
+            "gross_flow": "-1500.0",
+            "orders": {
+              "1": {
+                "executed": "20",
+                "state": "FILLED"
+              }
+            },
+            "position": "15.0"
+          },
+          "id": "final",
+          "kind": "checkpoint",
+          "ts_ns": 6000000000
+        }
+      ],
+      "response_samples": [
+        {
+          "exchange_ns": 2001000000,
+          "last_qty": "0",
+          "leaves": "20",
+          "order": "1",
+          "receipt": [
+            2000000000,
+            2001000000,
+            2002000000
+          ],
+          "state": "OPEN",
+          "ts_ns": 2002000000
+        },
+        {
+          "exchange_ns": 3000000000,
+          "last_qty": "15",
+          "leaves": "0",
+          "order": "1",
+          "receipt": [
+            2000000000,
+            3000000000,
+            3001000000
+          ],
+          "state": "FILLED",
+          "ts_ns": 3001000000
+        }
+      ]
+    },
+    "partial_cancel": {
+      "basis": "linear_average_cost",
+      "checkpoints": [
+        "final"
+      ],
+      "coverage": [],
+      "currency": "SYNTH",
+      "multiplier": "1",
+      "records": [
+        {
+          "kind": "submit",
+          "order": "1",
+          "qty": "20",
+          "side": 1,
+          "ts_ns": 2000000000
+        },
+        {
+          "kind": "accept",
+          "order": "1",
+          "ts_ns": 2002000000
+        },
+        {
+          "currency": "SYNTH",
+          "event_ns": 3000000000,
+          "fee": "1/2",
+          "id": "1:3001000000",
+          "kind": "fill",
+          "order": "1",
+          "price": "100",
+          "qty": "5",
+          "side": 1,
+          "ts_ns": 3001000000
+        },
+        {
+          "kind": "cancel_request",
+          "order": "1",
+          "ts_ns": 4000000000
+        },
+        {
+          "kind": "cancel_ack",
+          "order": "1",
+          "ts_ns": 4002000000
+        },
+        {
+          "actual": {
+            "fees": "0.0",
+            "gross_flow": "0.0",
+            "orders": {
+              "1": {
+                "executed": "5",
+                "state": "CANCELED"
+              }
+            },
+            "position": "0.0"
+          },
+          "id": "final",
+          "kind": "checkpoint",
+          "ts_ns": 6000000000
+        }
+      ],
+      "response_samples": [
+        {
+          "exchange_ns": 2001000000,
+          "last_qty": "0",
+          "leaves": "20",
+          "order": "1",
+          "receipt": [
+            2000000000,
+            2001000000,
+            2002000000
+          ],
+          "state": "OPEN",
+          "ts_ns": 2002000000
+        },
+        {
+          "exchange_ns": 3000000000,
+          "last_qty": "5",
+          "leaves": "15",
+          "order": "1",
+          "receipt": [
+            2000000000,
+            3000000000,
+            3001000000
+          ],
+          "state": "PARTIAL",
+          "ts_ns": 3001000000
+        },
+        {
+          "exchange_ns": 4001000000,
+          "last_qty": "5",
+          "leaves": "15",
+          "order": "1",
+          "receipt": [
+            2000000000,
+            4001000000,
+            4002000000
+          ],
+          "state": "CANCELED",
+          "ts_ns": 4002000000
+        }
+      ]
+    },
+    "reversal": {
+      "basis": "linear_average_cost",
+      "checkpoints": [
+        "open",
+        "final"
+      ],
+      "coverage": [],
+      "currency": "SYNTH",
+      "multiplier": "1",
+      "records": [
+        {
+          "kind": "submit",
+          "order": "1",
+          "qty": "2",
+          "side": 1,
+          "ts_ns": 2000000000
+        },
+        {
+          "currency": "SYNTH",
+          "event_ns": 2001000000,
+          "fee": "201/500",
+          "id": "1:2002000000",
+          "kind": "fill",
+          "order": "1",
+          "price": "201/2",
+          "qty": "2",
+          "side": 1,
+          "ts_ns": 2002000000
+        },
+        {
+          "actual": {
+            "fees": "0.402",
+            "gross_flow": "-201.0",
+            "orders": {
+              "1": {
+                "executed": "2",
+                "state": "FILLED"
+              }
+            },
+            "position": "2.0"
+          },
+          "id": "open",
+          "kind": "checkpoint",
+          "ts_ns": 2500000000
+        },
+        {
+          "kind": "submit",
+          "order": "2",
+          "qty": "3",
+          "side": -1,
+          "ts_ns": 4000000000
+        },
+        {
+          "currency": "SYNTH",
+          "event_ns": 4001000000,
+          "fee": "327/500",
+          "id": "2:4002000000",
+          "kind": "fill",
+          "order": "2",
+          "price": "109",
+          "qty": "3",
+          "side": -1,
+          "ts_ns": 4002000000
+        },
+        {
+          "actual": {
+            "fees": "1.056",
+            "gross_flow": "126.0",
+            "orders": {
+              "1": {
+                "executed": "2",
+                "state": "FILLED"
+              },
+              "2": {
+                "executed": "3",
+                "state": "FILLED"
+              }
+            },
+            "position": "-1.0"
+          },
+          "id": "final",
+          "kind": "checkpoint",
+          "ts_ns": 6000000000
+        }
+      ],
+      "response_samples": [
+        {
+          "exchange_ns": 2001000000,
+          "last_qty": "2",
+          "leaves": "0",
+          "order": "1",
+          "receipt": [
+            2000000000,
+            2001000000,
+            2002000000
+          ],
+          "state": "FILLED",
+          "ts_ns": 2002000000
+        },
+        {
+          "exchange_ns": 2001000000,
+          "last_qty": "2",
+          "leaves": "0",
+          "order": "1",
+          "receipt": [
+            4000000000,
+            4001000000,
+            4002000000
+          ],
+          "state": "FILLED",
+          "ts_ns": 4002000000
+        },
+        {
+          "exchange_ns": 4001000000,
+          "last_qty": "3",
+          "leaves": "0",
+          "order": "2",
+          "receipt": [
+            4000000000,
+            4001000000,
+            4002000000
+          ],
+          "state": "FILLED",
+          "ts_ns": 4002000000
+        }
+      ]
+    },
+    "round_trip": {
+      "basis": "linear_average_cost",
+      "checkpoints": [
+        "open",
+        "final"
+      ],
+      "coverage": [],
+      "currency": "SYNTH",
+      "multiplier": "1",
+      "records": [
+        {
+          "kind": "submit",
+          "order": "1",
+          "qty": "2",
+          "side": 1,
+          "ts_ns": 2000000000
+        },
+        {
+          "currency": "SYNTH",
+          "event_ns": 2001000000,
+          "fee": "201/500",
+          "id": "1:2002000000",
+          "kind": "fill",
+          "order": "1",
+          "price": "201/2",
+          "qty": "2",
+          "side": 1,
+          "ts_ns": 2002000000
+        },
+        {
+          "actual": {
+            "fees": "0.402",
+            "gross_flow": "-201.0",
+            "orders": {
+              "1": {
+                "executed": "2",
+                "state": "FILLED"
+              }
+            },
+            "position": "2.0"
+          },
+          "id": "open",
+          "kind": "checkpoint",
+          "ts_ns": 2500000000
+        },
+        {
+          "kind": "submit",
+          "order": "2",
+          "qty": "2",
+          "side": -1,
+          "ts_ns": 4000000000
+        },
+        {
+          "currency": "SYNTH",
+          "event_ns": 4001000000,
+          "fee": "109/250",
+          "id": "2:4002000000",
+          "kind": "fill",
+          "order": "2",
+          "price": "109",
+          "qty": "2",
+          "side": -1,
+          "ts_ns": 4002000000
+        },
+        {
+          "actual": {
+            "fees": "0.8380000000000001",
+            "gross_flow": "17.0",
+            "orders": {
+              "1": {
+                "executed": "2",
+                "state": "FILLED"
+              },
+              "2": {
+                "executed": "2",
+                "state": "FILLED"
+              }
+            },
+            "position": "0.0"
+          },
+          "id": "final",
+          "kind": "checkpoint",
+          "ts_ns": 6000000000
+        }
+      ],
+      "response_samples": [
+        {
+          "exchange_ns": 2001000000,
+          "last_qty": "2",
+          "leaves": "0",
+          "order": "1",
+          "receipt": [
+            2000000000,
+            2001000000,
+            2002000000
+          ],
+          "state": "FILLED",
+          "ts_ns": 2002000000
+        },
+        {
+          "exchange_ns": 2001000000,
+          "last_qty": "2",
+          "leaves": "0",
+          "order": "1",
+          "receipt": [
+            4000000000,
+            4001000000,
+            4002000000
+          ],
+          "state": "FILLED",
+          "ts_ns": 4002000000
+        },
+        {
+          "exchange_ns": 4001000000,
+          "last_qty": "2",
+          "leaves": "0",
+          "order": "2",
+          "receipt": [
+            4000000000,
+            4001000000,
+            4002000000
+          ],
+          "state": "FILLED",
+          "ts_ns": 4002000000
+        }
+      ]
+    }
+  },
+  "seed": null,
+  "settings": {
+    "latency_each_way_ns": 1000000,
+    "lot_size": "1",
+    "maker_rate": "0.001",
+    "queue_power": 2,
+    "taker_rate": "0.002",
+    "tick_size": "0.5"
+  },
+  "version": "2.4.4"
+}
