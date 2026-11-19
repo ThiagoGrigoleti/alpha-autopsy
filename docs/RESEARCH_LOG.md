@@ -1,5 +1,9 @@
 # Research Log
 
+## 2026-11-19 — M1 core hardening
+
+Independent review reproduced temporal qualification and report boundary defects in PR #29. The packaged verifier now rejects fill times that precede submission or move backwards, and retains the earliest failing checkpoint when a later lifecycle violation ends replay. Accounting formulas and experiment sources remain intact. The synthetic quickstart uses a terminally reconciled control and a mutated earlier cash checkpoint to isolate the benefit of checking the complete captured trace. [Validation](ops/M1_VALIDATION.md) · [Evaluation brief](research/M1_EVALUATION.md)
+
 ## 2026-11-19 — Conformance foundation
 
 The approved CE-03 pivot focuses the product on simulator accounting and order lifecycles. The reusable verifier reproduced the nine archived CE-02/03 engine verdicts and retained the known native discrepancy, qualified controls, synthetic mutations and capture gaps as distinct evidence. The capture boundary adds structural validation before the byte-identical CE-02 oracle. [Architecture and falsifiers](architecture/OVERVIEW.md) · [Contract](architecture/CAPTURE_V1.md)

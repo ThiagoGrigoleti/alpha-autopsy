@@ -124,14 +124,26 @@ def _audit(run):
             "Execution observation is incomplete",
             coverage=run["coverage"],
         )
-    if run["basis"] != "linear_average_cost" or Fraction(run["multiplier"]) <= 0:
-        return result("INCOMPARABLE", "Unsupported accounting convention")
+    if run["basis"] != "linear_average_cost":
+        return result(
+            "INCOMPARABLE",
+            f"Accounting basis {run['basis']!r} differs from linear_average_cost",
+        )
+    if Fraction(run["multiplier"]) <= 0:
+        return result("INCOMPARABLE", "The instrument multiplier must be positive")
     records = run["records"]
-    if any(
-        record["kind"] == "fill" and record["currency"] != run["currency"]
-        for record in records
-    ):
-        return result("INCOMPARABLE", "Mixed fee currencies")
+    other_currencies = sorted(
+        {
+            record["currency"]
+            for record in records
+            if record["kind"] == "fill" and record["currency"] != run["currency"]
+        }
+    )
+    if other_currencies:
+        return result(
+            "INCOMPARABLE",
+            f"Fill fee currencies {other_currencies!r} differ from quote currency {run['currency']!r}",
+        )
     if [row["id"] for row in records if row["kind"] == "checkpoint"] != run[
         "checkpoints"
     ] or not run["checkpoints"]:

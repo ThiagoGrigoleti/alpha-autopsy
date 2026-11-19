@@ -1,5 +1,6 @@
 """Command-line entry point for RIFT-Bench."""
 
+import sys
 from argparse import ArgumentParser
 from importlib.metadata import version
 from pathlib import Path
@@ -35,5 +36,8 @@ def main() -> int:
             write_report(args.output, report, description)
     except OSError as error:
         parser.exit(2, f"rift verify: {error}\n")
-    print(description, end="")
+    encoding = sys.stdout.encoding or "utf-8"
+    print(
+        description.encode(encoding, errors="backslashreplace").decode(encoding), end=""
+    )
     return {"PASS": 0, "FAIL": 1}.get(report["status"], 2)
