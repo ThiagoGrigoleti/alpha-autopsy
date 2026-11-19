@@ -28,6 +28,7 @@ jobs:
       - run: uv sync --locked
       - run: uv run --locked ruff check .
       - run: uv run --locked ruff format --check .
-      - run: uv run --locked pytest
+      - run: uv run --locked python -m pytest
       - run: uv run --locked rift --version
+      - run: uv run --locked rift verify --trace experiments/ce03/evidence/backtrader.json --scenario round_trip
       - run: uv build

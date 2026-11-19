@@ -1,6 +1,6 @@
 # Competitor Matrix
 
-**Status:** RIFT-002 covers all ten planned competitors as of 2026-11-19. Three have technical audits with local probes. Seven have pinned source triage focused on accounting conformance. The [Sprint 1 gate](../PHASE_0.md#sprint-1--research-baseline) also requires approved research hypotheses and data terms. Backtrader is the independent [CE-03 backend](../../experiments/ce03/README.md) outside the ten-candidate list.
+**Status:** RIFT-002 covers all ten planned competitors as of 2026-11-19. Three have technical audits with local probes. Seven have pinned source triage focused on accounting conformance. The results support the approved [scope pivot](../adr/0003-conformance-core.md). Backtrader is the independent [CE-03 backend](../../experiments/ce03/README.md) outside the ten-candidate list.
 
 ## Technical audits
 

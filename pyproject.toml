@@ -1,7 +1,7 @@
 [project]
 name = "rift-bench"
 version = "0.1.0.dev0"
-description = "A reliability benchmark for quantitative research and simulated trading systems."
+description = "Independent accounting and order-lifecycle conformance for quantitative simulators."
 readme = "README.md"
 requires-python = ">=3.12,<3.14"
 dependencies = []

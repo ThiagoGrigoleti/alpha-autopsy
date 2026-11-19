@@ -2,6 +2,8 @@
 
 **Status:** Accepted
 
+The product scope described below is superseded by [ADR 0003](0003-conformance-core.md). The package layout and offline execution decisions remain applicable.
+
 ## Context
 
 The initial research question centered on forecasting and simulated execution for a single historical market. The revised project evaluates the sensitivity of conclusions to assumptions about data, execution, and market regimes. It needs reproducible controls and can start without a venue-specific dataset.
