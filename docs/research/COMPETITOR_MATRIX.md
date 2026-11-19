@@ -10,16 +10,14 @@
 | ABIDES | Simulated agents, exchange behavior, and latency |
 | TickChaos | Feed perturbations and scenario reproducibility |
 | LOB-Bench | Benchmark design and statistical comparisons |
-| LOB-Impact | Impact benchmarks and simulator evaluation |
 | Qlib | Research workflow and evaluation protocols |
 | LEAN | Backtest semantics and engine interfaces |
-| backtest-guard | Research validation and audit capabilities |
-| alphaOS | Research verification and experiment lineage |
-| Metamorphic testing libraries | Expected relations and differential comparisons |
+| Backtest Guard | Research validation and audit capabilities |
+| QuantBacktest | Backtest scope, experiment setup, and reporting |
 
-For each verified candidate, fill the dimensions below and link evidence. Distinguish documented features, examples that require custom code, and unverified claims. Resolve the last row to specific projects before counting it toward coverage.
+Consider LOB-Impact, alphaOS, and concrete metamorphic testing projects as additional candidates. For each reviewed candidate, cite the implementation or technical documentation and verify its license. Record which behavior was exercised and the result. Distinguish documented features, examples that require custom code, and unverified claims.
 
-| Candidate and version | Adapter contract | Declarative interventions | Cross-engine comparison | Policy ranking stability | Reliability envelope | Evidence and date |
-| --- | --- | --- | --- | --- | --- | --- |
+| Candidate and version | License | Adapter contract | Declarative interventions | Cross-engine comparison | Policy ranking stability | Reliability envelope | Evidence, test status, and date |
+| --- | --- | --- | --- | --- | --- | --- | --- |
 
 Review at least ten concrete candidates. Reassess the design if a tool already integrates the same adapter, intervention, differential testing, ranking, and envelope workflow.

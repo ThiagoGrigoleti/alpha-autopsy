@@ -2,6 +2,8 @@
 
 Plan for 12–18 hours per week. Record supporting evidence in the [project state](PROJECT_STATE.md) and [research log](RESEARCH_LOG.md).
 
+The [Phase 0 plan](PHASE_0.md) contains the issue-level backlog, dependencies, and acceptance gates for Weeks 1–4.
+
 | Week | Focus | Acceptance criterion |
 | --- | --- | --- |
 | 1 | Competitor landscape and intervention taxonomy | Review at least ten concrete tools with primary evidence and complete the first research specification. |
