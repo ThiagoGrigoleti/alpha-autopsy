@@ -1,0 +1,136 @@
+{
+  "config": {
+    "balance_basis": "net",
+    "clock": "epoch ns",
+    "fee_currency": "USDT",
+    "latency_ns": 0,
+    "liquidity_consumption": true,
+    "matching": "crossing L2 depth offers",
+    "seed": 73,
+    "starting_balance": "1000000",
+    "trade_execution": false
+  },
+  "engine": "nautilustrader",
+  "python": "3.12.13",
+  "runs": {
+    "full_cross": {
+      "checkpoints": [
+        {
+          "balance": "1000000",
+          "fees": "0",
+          "order_filled": "0",
+          "order_status": "OPEN",
+          "position": "0",
+          "ts_ns": 1704067200025000000
+        },
+        {
+          "balance": "997998",
+          "fees": "2",
+          "order_filled": "20",
+          "order_status": "FILLED",
+          "position": "20",
+          "ts_ns": 1704067200035000000
+        }
+      ],
+      "coverage_issues": [],
+      "fills": [
+        {
+          "event_ns": 1704067200030000000,
+          "fee": "2",
+          "fee_currency": "USDT",
+          "fee_source": "fill_callback",
+          "observed_ns": 1704067200030000000,
+          "order_id": "one",
+          "price": "100",
+          "quantity": "20"
+        }
+      ],
+      "native_report": {
+        "name": "ReportProvider.generate_fills_report",
+        "rows": [
+          {
+            "commission": "2.00000000 USDT",
+            "event_ns": 1704067200030000000,
+            "price": "100.00",
+            "quantity": "20.000000"
+          }
+        ]
+      },
+      "order": {
+        "id": "one",
+        "limit_price": "100",
+        "quantity": "20",
+        "side": "BUY",
+        "submitted_ns": 1704067200010000000
+      }
+    },
+    "split": {
+      "checkpoints": [
+        {
+          "balance": "999499.5",
+          "fees": "0.5",
+          "order_filled": "5",
+          "order_status": "PARTIAL",
+          "position": "5",
+          "ts_ns": 1704067200025000000
+        },
+        {
+          "balance": "997998",
+          "fees": "2",
+          "order_filled": "20",
+          "order_status": "FILLED",
+          "position": "20",
+          "ts_ns": 1704067200035000000
+        }
+      ],
+      "coverage_issues": [],
+      "fills": [
+        {
+          "event_ns": 1704067200020000000,
+          "fee": "0.5",
+          "fee_currency": "USDT",
+          "fee_source": "fill_callback",
+          "observed_ns": 1704067200020000000,
+          "order_id": "one",
+          "price": "100",
+          "quantity": "5"
+        },
+        {
+          "event_ns": 1704067200030000000,
+          "fee": "1.5",
+          "fee_currency": "USDT",
+          "fee_source": "fill_callback",
+          "observed_ns": 1704067200030000000,
+          "order_id": "one",
+          "price": "100",
+          "quantity": "15"
+        }
+      ],
+      "native_report": {
+        "name": "ReportProvider.generate_fills_report",
+        "rows": [
+          {
+            "commission": "0.50000000 USDT",
+            "event_ns": 1704067200020000000,
+            "price": "100.00",
+            "quantity": "5.000000"
+          },
+          {
+            "commission": "1.50000000 USDT",
+            "event_ns": 1704067200030000000,
+            "price": "100.00",
+            "quantity": "15.000000"
+          }
+        ]
+      },
+      "order": {
+        "id": "one",
+        "limit_price": "100",
+        "quantity": "20",
+        "side": "BUY",
+        "submitted_ns": 1704067200010000000
+      }
+    }
+  },
+  "version": "1.231.0"
+}

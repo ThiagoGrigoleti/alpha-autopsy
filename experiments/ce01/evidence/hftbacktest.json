@@ -1,0 +1,208 @@
+{
+  "config": {
+    "balance_basis": "gross",
+    "clock": "relative ns",
+    "entry_and_response_latency_ns": 1000000,
+    "fee_currency": "SYNTH",
+    "lot_size": "1",
+    "maker_fee_rate": "0.001",
+    "matching": "queue trade then ask cross",
+    "queue_power": 2,
+    "seed": null,
+    "starting_balance": "0",
+    "taker_fee_rate": "0.002",
+    "tick_size": "0.5"
+  },
+  "engine": "hftbacktest",
+  "python": "3.12.13",
+  "runs": {
+    "full_cross": {
+      "checkpoints": [
+        {
+          "balance": "0",
+          "fees": "0",
+          "order_filled": "0",
+          "order_status": "OPEN",
+          "position": "0",
+          "ts_ns": 4000000000
+        },
+        {
+          "balance": "-2000",
+          "fees": "2",
+          "order_filled": "20",
+          "order_status": "FILLED",
+          "position": "20",
+          "ts_ns": 6000000000
+        }
+      ],
+      "coverage_issues": [],
+      "fills": [
+        {
+          "event_ns": 5000000000,
+          "fee": "2",
+          "fee_currency": "SYNTH",
+          "fee_source": "configured_maker_rate",
+          "observed_ns": 5001000000,
+          "order_id": "one",
+          "price": "100",
+          "quantity": "20"
+        }
+      ],
+      "native_report": {
+        "name": "Recorder",
+        "rows": [
+          {
+            "balance": "0",
+            "fee": "0",
+            "num_trades": 0,
+            "position": "0",
+            "timestamp": 4000000000
+          },
+          {
+            "balance": "-2000",
+            "fee": "2",
+            "num_trades": 1,
+            "position": "20",
+            "timestamp": 6000000000
+          }
+        ]
+      },
+      "order": {
+        "id": "one",
+        "limit_price": "100",
+        "quantity": "20",
+        "side": "BUY",
+        "submitted_ns": 2000000000
+      }
+    },
+    "full_trade": {
+      "checkpoints": [
+        {
+          "balance": "-500",
+          "fees": "0.5",
+          "order_filled": "5",
+          "order_status": "FILLED",
+          "position": "5",
+          "ts_ns": 4000000000
+        },
+        {
+          "balance": "-500",
+          "fees": "0.5",
+          "order_filled": "5",
+          "order_status": "FILLED",
+          "position": "5",
+          "ts_ns": 6000000000
+        }
+      ],
+      "coverage_issues": [],
+      "fills": [
+        {
+          "event_ns": 3000000000,
+          "fee": "0.5",
+          "fee_currency": "SYNTH",
+          "fee_source": "configured_maker_rate",
+          "observed_ns": 3001000000,
+          "order_id": "one",
+          "price": "100",
+          "quantity": "5"
+        }
+      ],
+      "native_report": {
+        "name": "Recorder",
+        "rows": [
+          {
+            "balance": "-500",
+            "fee": "0.5",
+            "num_trades": 1,
+            "position": "5",
+            "timestamp": 4000000000
+          },
+          {
+            "balance": "-500",
+            "fee": "0.5",
+            "num_trades": 1,
+            "position": "5",
+            "timestamp": 6000000000
+          }
+        ]
+      },
+      "order": {
+        "id": "one",
+        "limit_price": "100",
+        "quantity": "5",
+        "side": "BUY",
+        "submitted_ns": 2000000000
+      }
+    },
+    "split": {
+      "checkpoints": [
+        {
+          "balance": "0",
+          "fees": "0",
+          "order_filled": "5",
+          "order_status": "PARTIAL",
+          "position": "0",
+          "ts_ns": 4000000000
+        },
+        {
+          "balance": "-1500",
+          "fees": "1.5",
+          "order_filled": "20",
+          "order_status": "FILLED",
+          "position": "15",
+          "ts_ns": 6000000000
+        }
+      ],
+      "coverage_issues": [],
+      "fills": [
+        {
+          "event_ns": 3000000000,
+          "fee": "0.5",
+          "fee_currency": "SYNTH",
+          "fee_source": "configured_maker_rate",
+          "observed_ns": 3001000000,
+          "order_id": "one",
+          "price": "100",
+          "quantity": "5"
+        },
+        {
+          "event_ns": 5000000000,
+          "fee": "1.5",
+          "fee_currency": "SYNTH",
+          "fee_source": "configured_maker_rate",
+          "observed_ns": 5001000000,
+          "order_id": "one",
+          "price": "100",
+          "quantity": "15"
+        }
+      ],
+      "native_report": {
+        "name": "Recorder",
+        "rows": [
+          {
+            "balance": "0",
+            "fee": "0",
+            "num_trades": 0,
+            "position": "0",
+            "timestamp": 4000000000
+          },
+          {
+            "balance": "-1500",
+            "fee": "1.5",
+            "num_trades": 1,
+            "position": "15",
+            "timestamp": 6000000000
+          }
+        ]
+      },
+      "order": {
+        "id": "one",
+        "limit_price": "100",
+        "quantity": "20",
+        "side": "BUY",
+        "submitted_ns": 2000000000
+      }
+    }
+  },
+  "version": "2.4.4"
+}

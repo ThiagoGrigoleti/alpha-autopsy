@@ -1,0 +1,20 @@
+{
+  "inputs": {
+    "docs/competitive/hftbacktest-probe.py": "7e576714c3b792e3f980c69ec6079ae99e389bc8fb734a47cee714a4b8c03431",
+    "docs/competitive/nautilustrader/fixture.json": "c52f7fcb79220322aeecfc0d0cc4b30d5ca49610655e0cd6db1bfd9885f6b6f1",
+    "docs/competitive/nautilustrader/probe.py": "a3dcea198d22af7e4a7c93d7063083b2d29e4c5da4428df974ee4b443c0209c7",
+    "docs/competitive/nautilustrader/requirements.txt": "9e6da9b47e4f6ce5d44e6df722667e61bc68bdc808bdb86750fac9a8102dd51b",
+    "experiments/ce01/collect.py": "6fb64754e5e7ed462b2b409f26230045a12f56d670204ceca6c6bb91791d3285",
+    "experiments/ce01/evaluate.py": "1947a96b263a1fe526c6c37f579abfd878879a4f838521fb1616fd7d8709b463",
+    "experiments/ce01/fixture.json": "c5539d3fb2a818bc7fc051e11ffdb53aff39c907f63c770b253a1d91b351ad59",
+    "experiments/ce01/hftbacktest-requirements.txt": "fc180375b039b34f9dcb36e2272149c6374570990ddbf06fb3c52e70c4407751",
+    "experiments/ce01/run.py": "da95cd8121f2ee859d54bb791dd7c4d3d6a2a8e1b2cd922a7cc953fbf419ba61"
+  },
+  "outputs": {
+    "hftbacktest-logs.json": "d56c6d6b65f21feb9c962a2095500dd820f23ab17fd8d9cf5da731b420c85079",
+    "hftbacktest.json": "84e0f316090066b7b673428d879a080f4a1a21c2a24864c37b9b0cf0cd76f1d5",
+    "nautilustrader-logs.json": "c6e2a2a5c1bc9ac17cc15cc36c2775bd43032b2dc8926f12f3c1a5ae99ea5dda",
+    "nautilustrader.json": "933ae2e4fadef7e353a48b023c7484f2fc879da784ef85f7c9b41fec089db474",
+    "verdicts.json": "3bfd470e79c62cac2c48810e7735a4406b448ed29db25a9ad2ab45dea614c53e"
+  }
+}

@@ -14,6 +14,8 @@ At TickChaos `6288bbb`, 119 upstream tests passed locally under WSL with one per
 
 At NautilusTrader `1.231.0` (`27a8e54`), NT-01 through NT-04 passed in the separate Windows Python 3.12.13 environment. Two fresh processes produced identical JSON traces. [Reproduction](competitive/nautilustrader-audit.md#reproduction)
 
+CE-01 verified a portable accounting invariant in isolated HftBacktest and NautilusTrader runs. The known HftBacktest partial-fill discrepancy was detected and four controls reconciled. The recommendation is REFINE. [Experiment and evidence](../experiments/ce01/README.md)
+
 ## Decisions
 
 - Start with one synthetic trace, one policy, and a paired stale-feed intervention. Historical adapters can follow once data provenance and terms are established.

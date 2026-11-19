@@ -1,0 +1,15 @@
+{
+  "hftbacktest": {
+    "version": "2.4.4",
+    "submission_ns": 2000000000,
+    "checkpoints_ns": [4000000000, 6000000000],
+    "base_book": [["bid", 1000000000, 100, 10], ["ask", 1000000000, 100.5, 10], ["ask", 8000000000, 101, 4]],
+    "batch_trigger": ["sell_trade", 3000000000, 100, 15],
+    "cross_trigger": ["ask", 5000000000, 100, 7],
+    "limit_price": "100",
+    "maker_fee_rate": "0.001",
+    "taker_fee_rate": "0.002",
+    "cases": [["split", 20, true, true], ["full_trade", 5, true, false], ["full_cross", 20, false, true]]
+  },
+  "nautilustrader": {"version": "1.231.0", "cases": ["split", "full_cross"], "fixture": "docs/competitive/nautilustrader/fixture.json#partial_fill"}
+}
