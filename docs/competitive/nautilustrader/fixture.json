@@ -1,0 +1,32 @@
+{
+  "epoch_ns": 1704067200000000000,
+  "cash": 1000000,
+  "seed": 73,
+  "latency_ns": 0,
+  "threshold": 100,
+  "max_age_ms": 10,
+  "equal_timestamp_signals": [["tie", 1, 8, 10], ["tie", 2, 7, 10], ["later", 3, 11, 12]],
+  "batch_quotes": [[0, 100, 101], [20, 99, 100]],
+  "batch_end_ms": [10, 30],
+  "staleness": {
+    "market": [[0, 102], [20, 95]],
+    "delayed_event_ms": 20,
+    "delay_ms": 25,
+    "decision_ms": [10, 30, 50]
+  },
+  "partial_fill": {
+    "quantity": 20,
+    "limit": 100,
+    "book": [[0, "bid", 98, 100], [1, "ask", 101, 100]],
+    "partial_offers": [[20, "ask", 99.5, 5], [30, "ask", 99, 15]],
+    "control_offers": [[30, "ask", 99, 20]],
+    "signals": [["submit", 0, 10, 10], ["snapshot", 0, 25, 25], ["snapshot", 0, 35, 35]]
+  },
+  "risk": {
+    "limit": 102,
+    "quotes": [[0, 100, 101]],
+    "fresh_signal": ["observation", 100, 17, 18],
+    "stale_signal": ["observation", 100, 0, 18],
+    "signals": [["submit", 0, 20, 20], ["snapshot", 0, 30, 30]]
+  }
+}
