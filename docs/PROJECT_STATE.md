@@ -2,7 +2,9 @@
 
 ## Current milestone
 
-Repository bootstrap for Week 1 is complete. The local development workflow uses `uv`, Ruff, and pytest. The GitHub Actions workflow is configured for Windows and Linux. Hosted verification is pending a repository remote.
+Repository bootstrap for Week 1 is complete. The local development workflow uses `uv`, Ruff, and pytest. The private GitHub repository hosts `main`. [Alpha Autopsy](https://github.com/ThiagoGrigoleti/alpha-autopsy)
+
+Hosted checks cover Windows and Linux. [GitHub Actions](https://github.com/ThiagoGrigoleti/alpha-autopsy/actions)
 
 ## Verification
 
