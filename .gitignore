@@ -1,0 +1,30 @@
+# Python environments and build products
+/.venv/
+/.venv-*/
+__pycache__/
+*.py[cod]
+*.egg-info/
+/.pytest_cache/
+/.ruff_cache/
+/.mypy_cache/
+/.coverage
+/htmlcov/
+/build/
+/dist/
+
+# Local datasets and experiment artifacts
+/data/*
+!/data/README.md
+/artifacts/
+*.duckdb
+*.duckdb.wal
+.ipynb_checkpoints/
+
+# Local environment settings and editor files
+.env
+.env.*
+!.env.example
+/.idea/
+/.vscode/
+.DS_Store
+Thumbs.db
