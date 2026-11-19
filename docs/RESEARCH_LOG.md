@@ -1,5 +1,7 @@
 # Research Log
 
-The research starts with a data feasibility check. The initial question is whether a historical BTC/USDT L2 archive contains the snapshots, updates, and ordering information needed to reconstruct selected sessions reliably. Bybit is the first candidate. There are no empirical results yet.
+## 2026-11-19 — RIFT-Bench scope
 
-Record each investigation with its date, question or hypothesis, references, data identifier, procedure, commands or run ID, observed result, limitations, and next decision. Retain inconclusive and negative results alongside favorable results.
+The project now studies how quantitative conclusions change under controlled observation, execution, and regime interventions. The first research gate calls for a verified competitor comparison and falsifiable hypotheses. No benchmark experiments or provider license reviews have been completed.
+
+For each study, record the question, target metric, hypothesis status, code and data identifiers, protocol, run references, evidence, limitations, and resulting decision. Retain unsuccessful runs and negative results.

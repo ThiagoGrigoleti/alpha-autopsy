@@ -2,26 +2,23 @@
 
 ## Current milestone
 
-Repository bootstrap for Week 1 is complete. The local development workflow uses `uv`, Ruff, and pytest. The private GitHub repository hosts `main`. [Alpha Autopsy](https://github.com/ThiagoGrigoleti/alpha-autopsy)
-
-Hosted checks cover Windows and Linux. [GitHub Actions](https://github.com/ThiagoGrigoleti/alpha-autopsy/actions)
+The repository foundation has moved to RIFT-Bench. The installable distribution is `rift-bench` and the import and CLI are `rift`. The CLI currently exposes help and version information. The benchmark, canonical schemas, and simulator are planned.
 
 ## Verification
 
-On 2026-11-19, `uv sync --locked`, `ruff check .`, `ruff format --check .`, and `pytest` passed on Windows with Python 3.12.13 and 3.13.5. The suite contains one package installation test and uses no database. `uv build` produced a source archive and a wheel, and the wheel imported in a separate environment. `actionlint` 1.7.12 validated the workflow file.
+On 2026-11-19, the package installation test and `rift --version` passed on Windows with Python 3.12.13 and 3.13.5. Ruff and actionlint passed. `uv build` produced a source archive and wheel, and the CLI ran from the wheel in an isolated environment. These checks used no databases or market data. Hosted results are tracked on [GitHub Actions](https://github.com/ThiagoGrigoleti/alpha-autopsy/actions).
 
 ## Decisions
 
-- Begin with a single Python package and add dependencies when their role is established. See [ADR 0001](adr/0001-project-foundation.md).
-- Preserve source data locally and track the code, configuration, and provenance required to reproduce experiments.
-- Evaluate a Bybit BTC/USDT historical L2 archive first. Venue product, source, and coverage remain research decisions.
+- Start with one synthetic trace, one policy, and a paired stale-feed intervention. Historical adapters can follow once data provenance and terms are established.
+- Keep the source layout and the Python 3.12–3.13 toolchain. Record canonical suites under `benchmark/` and generated outputs under `artifacts/`. [ADR 0002](adr/0002-rift-bench-scope.md)
+- Use the existing private repository and Git history for continuity. [GitHub repository](https://github.com/ThiagoGrigoleti/alpha-autopsy)
 
 ## Next task
 
-Audit a concrete historical order book source using the [data source review](research/DATA_SOURCE_REVIEW.md). Inspect a small real sample, capture its checksum and provenance, and test the source format before defining ingestion. Use the available feed semantics to inform Research Specification v0.1.
+Finish the [competitor matrix](research/COMPETITOR_MATRIX.md) and settle the intervention taxonomy, primary metrics, and acceptance criteria in the [research specification](research/RESEARCH_SPEC.md). Define the canonical contracts in Week 2 before implementing the first replay in Week 3.
 
-## Pending decisions
+## Open decisions
 
-- Confirm source suitability and dataset usage terms, including redistribution.
-- Select a source-code license before publication.
-- Select the baseline models, label construction, horizons, and temporal validation protocol in the research specification.
+- Validate the differentiation against at least ten competitors and review it at the Week 4 go/no-go gate.
+- Define benchmark data terms and choose the code license and citation metadata before a public release.

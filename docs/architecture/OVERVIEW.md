@@ -1,11 +1,11 @@
 # Architecture Overview
 
-The initial system is a single Python package. Add the modules as their contracts are established. Keep the research and simulation components callable independently of the presentation layer.
+RIFT-Bench uses one Python package. Start with the scenario protocol and an offline replay pipeline. Add modules as their contracts are implemented.
 
-1. **Market data** acquires historical files, records provenance, normalizes events, and validates the input. The order book module consumes ordered snapshots and updates and produces reconstructed states through deterministic replay.
-2. **Features** consume reconstructed states and trades with explicit information availability times. Their outputs feed statistical research and model evaluation.
-3. **Models and validation** define forecast targets and evaluate predictions on chronological splits. Each run records its configuration, data identity, and metrics.
-4. **Execution and falsification** combine out-of-sample predictions with historical replay and explicit assumptions for fees, latency, liquidity, and fills. Reports separate statistical forecast quality from simulated economic outcomes.
-5. **Dashboard** reads the recorded experiment artifacts and presents the data, estimates, and assumptions needed to inspect each run.
+1. **Canonical contracts** define market events, policy observations, order intents, fills, and scenarios. The contracts will specify timestamps, units, ordering, and identifiers.
+2. **Data and scenario inputs** supply a reference market trace, nominal assumptions, intervention parameters, and seeds. Start with authored synthetic data.
+3. **Interventions** define which part of the experiment changes. An observation intervention derives the input visible to the policy without altering the reference trace. An execution intervention changes the engine assumptions. A regime intervention may change the reference trace itself.
+4. **Policies and engines** convert available observations into simulated order intents and fills through explicit interfaces. The reference simulator supplies controlled behavior. An adapter for one external engine is part of the MVP.
+5. **Evaluation and reporting** align nominal and intervened runs, compute decision and ranking changes, and report risk constraints and uncertainty. The report references the code, data identity, engine, configuration, and seeds.
 
-Define event, timestamp, and sequence semantics after inspecting the candidate feed. Persist normalized data only after the source ordering and gap behavior are understood. See the [data source review](../research/DATA_SOURCE_REVIEW.md).
+Use deterministic tie-breaking and explicit input availability times. Each paired run starts from a fresh policy and engine state. Document any semantic differences between engines before interpreting their divergence. The CLI and Python SDK will run suites against the same contracts. The explorer will consume the versioned reports.

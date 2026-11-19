@@ -1,6 +1,6 @@
 # ADR 0001 — Project Foundation
 
-**Status:** Accepted
+**Status:** Accepted for tooling. The research scope is superseded by [ADR 0002](0002-rift-bench-scope.md).
 
 ## Context
 
