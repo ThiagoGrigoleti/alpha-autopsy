@@ -1,0 +1,245 @@
+{
+  "engine": "nautilustrader",
+  "python": "3.12.13",
+  "runs": {
+    "partial_cancel": {
+      "basis": "linear_average_cost",
+      "checkpoints": [
+        "partial",
+        "final"
+      ],
+      "coverage": [],
+      "currency": "USDT",
+      "multiplier": "1",
+      "records": [
+        {
+          "kind": "submit",
+          "order": "1",
+          "qty": "20",
+          "side": 1,
+          "ts_ns": 1704067200010000000
+        },
+        {
+          "event_ns": 1704067200010000000,
+          "kind": "accept",
+          "order": "1",
+          "ts_ns": 1704067200010000000
+        },
+        {
+          "currency": "USDT",
+          "event_ns": 1704067200020000000,
+          "fee": "0.5",
+          "id": "T-52629893d12052f7-001",
+          "kind": "fill",
+          "order": "1",
+          "price": "100.00",
+          "qty": "5.000000",
+          "side": 1,
+          "ts_ns": 1704067200020000000
+        },
+        {
+          "actual": {
+            "fees": "0.5",
+            "gross_flow": "-500.0",
+            "orders": {
+              "1": {
+                "executed": "5.000000",
+                "state": "PARTIAL"
+              }
+            },
+            "position": "5.000000",
+            "realized_gross": "0.0",
+            "realized_net": "-0.5"
+          },
+          "id": "partial",
+          "kind": "checkpoint",
+          "ts_ns": 1704067200025000000
+        },
+        {
+          "kind": "cancel_request",
+          "order": "1",
+          "ts_ns": 1704067200030000000
+        },
+        {
+          "event_ns": 1704067200030000000,
+          "kind": "cancel_ack",
+          "order": "1",
+          "ts_ns": 1704067200030000000
+        },
+        {
+          "actual": {
+            "fees": "0.5",
+            "gross_flow": "-500.0",
+            "orders": {
+              "1": {
+                "executed": "5.000000",
+                "state": "CANCELED"
+              }
+            },
+            "position": "5.000000",
+            "realized_gross": "0.0",
+            "realized_net": "-0.5"
+          },
+          "id": "final",
+          "kind": "checkpoint",
+          "ts_ns": 1704067200050000000
+        }
+      ]
+    },
+    "post_only_rejection": {
+      "basis": "linear_average_cost",
+      "checkpoints": [
+        "final"
+      ],
+      "coverage": [],
+      "currency": "USDT",
+      "multiplier": "1",
+      "records": [
+        {
+          "kind": "submit",
+          "order": "1",
+          "qty": "2",
+          "side": 1,
+          "ts_ns": 1704067200010000000
+        },
+        {
+          "event_ns": 1704067200010000000,
+          "kind": "reject",
+          "order": "1",
+          "ts_ns": 1704067200010000000
+        },
+        {
+          "actual": {
+            "fees": "0",
+            "gross_flow": "0",
+            "orders": {
+              "1": {
+                "executed": "0.000000",
+                "state": "REJECTED"
+              }
+            },
+            "position": "0",
+            "realized_gross": "0",
+            "realized_net": "0"
+          },
+          "id": "final",
+          "kind": "checkpoint",
+          "ts_ns": 1704067200020000000
+        }
+      ]
+    },
+    "round_trip": {
+      "basis": "linear_average_cost",
+      "checkpoints": [
+        "open",
+        "final"
+      ],
+      "coverage": [],
+      "currency": "USDT",
+      "multiplier": "1",
+      "records": [
+        {
+          "kind": "submit",
+          "order": "1",
+          "qty": "2",
+          "side": 1,
+          "ts_ns": 1704067200010000000
+        },
+        {
+          "event_ns": 1704067200010000000,
+          "kind": "accept",
+          "order": "1",
+          "ts_ns": 1704067200010000000
+        },
+        {
+          "currency": "USDT",
+          "event_ns": 1704067200010000000,
+          "fee": "0.202",
+          "id": "T-5a9582eb2dadc834-001",
+          "kind": "fill",
+          "order": "1",
+          "price": "101.00",
+          "qty": "2.000000",
+          "side": 1,
+          "ts_ns": 1704067200010000000
+        },
+        {
+          "actual": {
+            "fees": "0.202",
+            "gross_flow": "-202.000",
+            "orders": {
+              "1": {
+                "executed": "2.000000",
+                "state": "FILLED"
+              }
+            },
+            "position": "2.000000",
+            "realized_gross": "0.000",
+            "realized_net": "-0.202"
+          },
+          "id": "open",
+          "kind": "checkpoint",
+          "ts_ns": 1704067200020000000
+        },
+        {
+          "kind": "submit",
+          "order": "2",
+          "qty": "2",
+          "side": -1,
+          "ts_ns": 1704067200040000000
+        },
+        {
+          "event_ns": 1704067200040000000,
+          "kind": "accept",
+          "order": "2",
+          "ts_ns": 1704067200040000000
+        },
+        {
+          "currency": "USDT",
+          "event_ns": 1704067200040000000,
+          "fee": "0.218",
+          "id": "T-8260209dae8e3718-002",
+          "kind": "fill",
+          "order": "2",
+          "price": "109.00",
+          "qty": "2.000000",
+          "side": -1,
+          "ts_ns": 1704067200040000000
+        },
+        {
+          "actual": {
+            "fees": "0.42",
+            "gross_flow": "16.00",
+            "orders": {
+              "1": {
+                "executed": "2.000000",
+                "state": "FILLED"
+              },
+              "2": {
+                "executed": "2.000000",
+                "state": "FILLED"
+              }
+            },
+            "position": "0",
+            "realized_gross": "16.00",
+            "realized_net": "15.58"
+          },
+          "id": "final",
+          "kind": "checkpoint",
+          "ts_ns": 1704067200050000000
+        }
+      ]
+    }
+  },
+  "seed": 73,
+  "settings": {
+    "cash": 1000000,
+    "instrument": "BTCUSDT.BINANCE",
+    "latency_ns": 0,
+    "liquidity_consumption": true,
+    "maker_rate": "0.001",
+    "taker_rate": "0.001",
+    "trade_execution": false
+  },
+  "version": "1.231.0"
+}

@@ -1,0 +1,24 @@
+{
+  "inputs": {
+    "docs/competitive/hftbacktest-probe.py": "7e576714c3b792e3f980c69ec6079ae99e389bc8fb734a47cee714a4b8c03431",
+    "docs/competitive/nautilustrader/fixture.json": "c52f7fcb79220322aeecfc0d0cc4b30d5ca49610655e0cd6db1bfd9885f6b6f1",
+    "docs/competitive/nautilustrader/probe.py": "a3dcea198d22af7e4a7c93d7063083b2d29e4c5da4428df974ee4b443c0209c7",
+    "docs/competitive/nautilustrader/requirements.txt": "9e6da9b47e4f6ce5d44e6df722667e61bc68bdc808bdb86750fac9a8102dd51b",
+    "experiments/ce01/hftbacktest-requirements.txt": "fc180375b039b34f9dcb36e2272149c6374570990ddbf06fb3c52e70c4407751",
+    "experiments/ce02/collect.py": "e16c5daaeeb7699ae3bb2a6c37e94a28b173c93b954d26a128cf0b25d3bd3c61",
+    "experiments/ce02/fixture.json": "1b3c555c1b13375f8f62fea3dec47e2f3c886b16c5e933de763c92bdcb0b9f6d",
+    "experiments/ce02/mutations.py": "84b97fa9da390b7086f6a5901e7bb482343eaa84424d82326d5b94660091fb08",
+    "experiments/ce02/oracle-fixture.json": "2cd214d0210dce01910c255cc1b4d9e361232621640af14d3038ea3501d9a3f6",
+    "experiments/ce02/oracle.py": "94bd918567e4de3556d916b2203a99a432e2b6f21c248e98bc819fe69c2b766a",
+    "experiments/ce02/requirements-test.txt": "458e35c74b83461045d1cbda5b394128498f86a73ed5de946e9f749c35258755",
+    "experiments/ce02/run.py": "ffe362173489edd9516c347224e9724666e20b50025cebaa30ff4d2df07eed2c",
+    "experiments/ce02/test_oracle.py": "f9db4cf67ddc67d8146a703017d13d692ce9e6c2db6771af24d128d9068cb56f"
+  },
+  "outputs": {
+    "hftbacktest-stderr.json": "d56c6d6b65f21feb9c962a2095500dd820f23ab17fd8d9cf5da731b420c85079",
+    "hftbacktest.json": "2b31d8475c1d5b35ca0eb95715cb339910611aa602127344d2796eb4fa2a9376",
+    "nautilustrader-stderr.json": "734a3a703540a40fbbb892e3c8b9f9e198422f01f1b259678918db66b5a2bf19",
+    "nautilustrader.json": "f57e6c0222bcaf26c4deed4421e2ae2a300be8034b2022c02bb234c446c42b02",
+    "summary.json": "5991d7565eb0a585ea7a9e3df08d1e68b7b2701ce307336421b812037a50f79e"
+  }
+}

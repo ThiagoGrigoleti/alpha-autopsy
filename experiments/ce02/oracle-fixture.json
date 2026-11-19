@@ -1,0 +1,20 @@
+{
+  "basis": "linear_average_cost", "multiplier": "1", "currency": "UNIT", "coverage": [],
+  "checkpoints": ["open", "reversed", "flat"],
+  "records": [
+    {"kind": "submit", "order": "a", "ts_ns": 1, "side": 1, "qty": "4"},
+    {"kind": "accept", "order": "a", "ts_ns": 2},
+    {"kind": "fill", "order": "a", "ts_ns": 3, "event_ns": 3, "id": "f1", "side": 1, "qty": "3", "price": "100", "fee": "0.30", "currency": "UNIT"},
+    {"kind": "cancel_request", "order": "a", "ts_ns": 4},
+    {"kind": "cancel_ack", "order": "a", "ts_ns": 5},
+    {"kind": "checkpoint", "id": "open", "ts_ns": 6, "actual": {"position": "3", "gross_flow": "-300", "fees": "0.30", "realized_gross": "0", "realized_net": "-0.30", "orders": {"a": {"state": "CANCELED", "executed": "3"}}}},
+    {"kind": "submit", "order": "b", "ts_ns": 7, "side": -1, "qty": "5"},
+    {"kind": "fill", "order": "b", "ts_ns": 8, "event_ns": 8, "id": "f2", "side": -1, "qty": "5", "price": "110", "fee": "0.55", "currency": "UNIT"},
+    {"kind": "checkpoint", "id": "reversed", "ts_ns": 9, "actual": {"position": "-2", "gross_flow": "250", "fees": "0.85", "realized_gross": "30", "realized_net": "29.15", "orders": {"a": {"state": "CANCELED", "executed": "3"}, "b": {"state": "FILLED", "executed": "5"}}}},
+    {"kind": "submit", "order": "c", "ts_ns": 10, "side": 1, "qty": "2"},
+    {"kind": "fill", "order": "c", "ts_ns": 11, "event_ns": 11, "id": "f3", "side": 1, "qty": "2", "price": "105", "fee": "0.21", "currency": "UNIT"},
+    {"kind": "submit", "order": "d", "ts_ns": 12, "side": 1, "qty": "7"},
+    {"kind": "reject", "order": "d", "ts_ns": 13},
+    {"kind": "checkpoint", "id": "flat", "ts_ns": 14, "actual": {"position": "0", "gross_flow": "40", "fees": "1.06", "realized_gross": "40", "realized_net": "38.94", "orders": {"a": {"state": "CANCELED", "executed": "3"}, "b": {"state": "FILLED", "executed": "5"}, "c": {"state": "FILLED", "executed": "2"}, "d": {"state": "REJECTED", "executed": "0"}}}}
+  ]
+}
