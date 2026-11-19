@@ -1,0 +1,181 @@
+import json
+import subprocess
+import sys
+from hashlib import sha256
+from pathlib import Path
+
+import pytest
+
+from experiments.ce02.mutations import cases
+from experiments.ce03.run import mutations
+from rift.conformance import verify_capture, verify_run
+from rift.conformance.report import serialize
+
+ROOT = Path(__file__).resolve().parents[2]
+CE02 = ROOT / "experiments/ce02"
+CE03 = ROOT / "experiments/ce03"
+
+
+def read(path):
+    return json.loads(path.read_bytes())
+
+
+@pytest.mark.parametrize(
+    ("fixture", "stored", "scenario_results"),
+    [
+        (
+            CE02 / "evidence/hftbacktest.json",
+            CE02 / "evidence/summary.json",
+            ("engine_runs", "hftbacktest"),
+        ),
+        (
+            CE02 / "evidence/nautilustrader.json",
+            CE02 / "evidence/summary.json",
+            ("engine_runs", "nautilustrader"),
+        ),
+        (
+            CE03 / "evidence/backtrader.json",
+            CE03 / "evidence/summary.json",
+            ("controls",),
+        ),
+    ],
+)
+def test_saved_engine_captures(fixture, stored, scenario_results):
+    expected = read(stored)
+    for key in scenario_results:
+        expected = expected[key]
+    capture = fixture.read_bytes()
+    report = verify_capture(capture)
+    assert report["scenarios"] == expected
+    assert report["trace_sha256"] == sha256(capture).hexdigest()
+
+
+@pytest.mark.parametrize(
+    ("name", "run", "expected"),
+    list(cases()),
+    ids=lambda x: x if isinstance(x, str) else None,
+)
+def test_ce02_mutations(name, run, expected):
+    assert verify_run(run)["status"] == expected, name
+
+
+def test_ce03_mutations():
+    runs = read(CE03 / "evidence/backtrader.json")["runs"]
+    for name, run, expected in mutations(runs["round_trip"], runs["partial_cancel"]):
+        assert verify_run(run)["status"] == expected, name
+
+
+@pytest.fixture
+def control():
+    return read(CE02 / "oracle-fixture.json")
+
+
+def test_rejects_unreconciled_tail(control):
+    control["records"].append(
+        {"kind": "submit", "order": "unreconciled", "qty": 1, "side": 1, "ts_ns": 99}
+    )
+    assert verify_run(control)["status"] == "INCONCLUSIVE"
+
+
+def test_malformed_snapshot_qualified_before_lifecycle(control):
+    control["records"][0]["qty"] = "0"
+    del control["records"][-1]["actual"]
+    assert verify_run(control)["status"] == "INCONCLUSIVE"
+
+
+@pytest.mark.parametrize(
+    ("field", "value"), [("ts_ns", "1"), ("ts_ns", True), ("qty", 1.0), ("side", True)]
+)
+def test_rejects_implicit_coercion(control, field, value):
+    control["records"][0][field] = value
+    assert verify_run(control)["status"] == "INCONCLUSIVE"
+
+
+def test_rejects_duplicate_checkpoint_ids(control):
+    control["checkpoints"][-1] = control["checkpoints"][0]
+    control["records"][-1]["id"] = control["checkpoints"][0]
+    assert verify_run(control)["status"] == "INCONCLUSIVE"
+
+
+def test_rejects_nonflat_semantics(control):
+    control["initial_position"] = "2"
+    assert verify_run(control)["status"] == "INCOMPARABLE"
+
+
+def test_rejects_mixed_instruments(control):
+    control["instrument"] = "SYNTH"
+    next(row for row in control["records"] if row["kind"] == "fill")["instrument"] = (
+        "OTHER"
+    )
+    assert verify_run(control)["status"] == "INCOMPARABLE"
+
+
+@pytest.mark.parametrize(
+    "payload",
+    [
+        b'{"engine":"a","engine":"b"}',
+        b'{"seed":1e900}',
+        b'{"seed":NaN}',
+        b"\xff",
+        b'{"runs":{}}',
+        b'{"engine":"a","backend":"a different engine"}',
+    ],
+)
+def test_malformed_capture_cannot_claim_verdict(payload):
+    report = verify_capture(payload)
+    assert report["status"] == "INCONCLUSIVE"
+    assert report["scenarios"] == {}
+
+
+def test_scenario_selection_and_missing_name():
+    capture = (CE03 / "evidence/backtrader.json").read_bytes()
+    selected = verify_capture(capture, scenario="round_trip")
+    assert selected["status"] == "PASS"
+    assert list(selected["scenarios"]) == ["round_trip"]
+    assert selected["source"]["engine"] == "backtrader"
+    assert verify_capture(capture, scenario="absent")["status"] == "INCONCLUSIVE"
+
+
+def test_cli_reports_identical_across_processes(tmp_path):
+    capture = CE03 / "evidence/backtrader.json"
+    reports = [tmp_path / name for name in ("first", "second")]
+    for output in reports:
+        run = subprocess.run(
+            [
+                sys.executable,
+                "-c",
+                "from rift.cli import main; raise SystemExit(main())",
+                "verify",
+                "--trace",
+                str(capture),
+                "--output",
+                str(output),
+            ],
+            check=True,
+            capture_output=True,
+            encoding="utf-8",
+            timeout=20,
+        )
+        assert "round_trip" in run.stdout and "PASS" in run.stdout
+    manifest = read(reports[0] / "manifest.json")
+    for name, digest in manifest["outputs"].items():
+        first, second = [(directory / name).read_bytes() for directory in reports]
+        assert first == second
+        assert sha256(first).hexdigest() == digest
+    assert (reports[0] / "report.json").read_bytes() == serialize(
+        verify_capture(capture.read_bytes())
+    )
+
+
+@pytest.mark.parametrize(
+    ("scenario", "expected"),
+    [("partial_cancel", 1), ("coincident_responses", 2)],
+)
+def test_cli_exit_codes(monkeypatch, scenario, expected):
+    from rift.cli import main
+
+    capture = CE02 / "evidence/hftbacktest.json"
+    monkeypatch.setattr(
+        sys, "argv", ["rift", "verify", "--trace", str(capture), "--scenario", scenario]
+    )
+    assert main() == expected

@@ -1,6 +1,6 @@
 # Research Specification
 
-**Status:** Week 1 draft. Confirm metrics, thresholds, and test cases before running the benchmark.
+**Historical Week 1 draft.** The simulator conformance scope supersedes the paired-policy proposal below. See the [current scope and falsifiers](../architecture/OVERVIEW.md) and the [CE-03 decision](../../experiments/ce03/README.md).
 
 ## Research question
 

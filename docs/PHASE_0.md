@@ -1,5 +1,7 @@
 # Phase 0 — Discovery, Architecture, and Proof of Concept
 
+**Historical plan.** CE-03 led to an approved scope pivot. Use the [current roadmap](ROADMAP.md) for active milestones. The original research gates and rationale remain below for reference.
+
 Prepare four weekly sprints leading to the M0 decision. The issue estimates total 62 hours. Start Week 1 after the project owner gives the go-ahead. Schedule later work only after the preceding sprint meets its gate.
 
 Use one active issue at a time. Each issue records its evidence, dependencies, and acceptance check. Use Python 3.12 as the reference interpreter for the proof of concept and retain the current 3.13 compatibility check. The installed Python package and CLI are both named `rift`.

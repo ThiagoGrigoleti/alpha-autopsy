@@ -1,11 +1,20 @@
-# Architecture Overview
+# Product and Architecture
 
-RIFT-Bench uses one Python package. Start with the scenario protocol and an offline replay pipeline. Add modules as their contracts are implemented.
+RIFT-Bench verifies accounting and order-lifecycle conformance in quantitative simulation engines. It consumes normalized evidence, independently replays recorded execution, reconciles native checkpoints, and emits auditable verdicts. Capture qualification is part of the result.
 
-1. **Canonical contracts** define market events, policy observations, order intents, fills, and scenarios. The contracts will specify timestamps, units, ordering, and identifiers.
-2. **Data and scenario inputs** supply a reference market trace, nominal assumptions, intervention parameters, and seeds. Start with authored synthetic data.
-3. **Interventions** define which part of the experiment changes. An observation intervention derives the input visible to the policy without altering the reference trace. An execution intervention changes the engine assumptions. A regime intervention may change the reference trace itself.
-4. **Policies and engines** convert available observations into simulated order intents and fills through explicit interfaces. The reference simulator supplies controlled behavior. An adapter for one external engine is part of the MVP.
-5. **Evaluation and reporting** align nominal and intervened runs, compute decision and ranking changes, and report risk constraints and uncertainty. The report references the code, data identity, engine, configuration, and seeds.
+| Component | Responsibility |
+| --- | --- |
+| Engine collectors | Build synthetic scenarios and record engine-specific evidence in isolated environments. Declare missing or coalesced observations. |
+| Capture contract | Identify source, scenario, ordered records, accounting assumptions, and required checkpoints. Validate structure before evaluation. |
+| Independent oracle | Replay signed quantities, gross cash flow, fees, average-cost realized PnL, and supported lifecycle transitions. |
+| Reports and provenance | Preserve scenario verdicts, exact expected and observed values, capture gaps and SHA-256 digests. |
+| Regression tests | Replay preserved engine evidence and controlled mutations. Separate a reproduced native discrepancy from injected trace errors. |
 
-Use deterministic tie-breaking and explicit input availability times. Each paired run starts from a fresh policy and engine state. Document any semantic differences between engines before interpreting their divergence. The CLI and Python SDK will run suites against the same contracts. The explorer will consume the versioned reports.
+The first release scope includes partial fills, cancellations, rejections, round trips, reversals, mutations and reproducibility. Counterexample minimization is planned where event dependencies permit it. Strategy discovery, forecasting, exchange simulation, dashboards, autonomous financial decisions and large-scale infrastructure are outside this release scope. [ADR 0003](../adr/0003-conformance-core.md)
+
+## Research claims and falsifiers
+
+1. **Portability.** One ledger and lifecycle rule set can reproduce the predeclared verdicts on all supported scenarios from distinct engines. Compare each scenario's status and independently derived checkpoints with its committed reference. A supported control requiring engine-specific mathematics or producing a wrong verdict falsifies this claim for that case.
+2. **Evidence qualification.** The verifier detects declared, independently observable trace inconsistencies while preserving valid controls and withholding verdicts for known capture gaps. Measure verdict agreement on held-out controls, mutations and missing observations. One wrong conclusive verdict on a qualified control or a known capture gap, or an undetected predeclared observable fault, falsifies the claim for that suite.
+
+The existing CE-01 through CE-03 results are exploratory evidence. The tested cases do not establish correctness for arbitrary instruments, realistic matching, independent correctness of all source data, or market outcomes. [Competitive matrix](../research/COMPETITOR_MATRIX.md) · [Capture contract](CAPTURE_V1.md)
