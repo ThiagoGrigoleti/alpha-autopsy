@@ -1,0 +1,188 @@
+{
+  "matching_comparison": {
+    "reason": "Queue and trade-driven fills versus crossing L2 depth, different clock and liquidity semantics.",
+    "status": "INCOMPARABLE"
+  },
+  "reproducibility": {
+    "hftbacktest": {
+      "identical": true,
+      "returncodes": [
+        0,
+        0
+      ],
+      "stdout_sha256": [
+        "84e0f316090066b7b673428d879a080f4a1a21c2a24864c37b9b0cf0cd76f1d5",
+        "84e0f316090066b7b673428d879a080f4a1a21c2a24864c37b9b0cf0cd76f1d5"
+      ]
+    },
+    "nautilustrader": {
+      "identical": true,
+      "returncodes": [
+        0,
+        0
+      ],
+      "stdout_sha256": [
+        "933ae2e4fadef7e353a48b023c7484f2fc879da784ef85f7c9b41fec089db474",
+        "933ae2e4fadef7e353a48b023c7484f2fc879da784ef85f7c9b41fec089db474"
+      ]
+    }
+  },
+  "runs": {
+    "hftbacktest": {
+      "full_cross": {
+        "expected": [
+          {
+            "balance": "0",
+            "fees": "0",
+            "order_filled": "0",
+            "order_status": "OPEN",
+            "position": "0",
+            "ts_ns": 4000000000
+          },
+          {
+            "balance": "-2000",
+            "fees": "2",
+            "order_filled": "20",
+            "order_status": "FILLED",
+            "position": "20",
+            "ts_ns": 6000000000
+          }
+        ],
+        "findings": [],
+        "reason": "Event-derived values reconcile at every checkpoint.",
+        "status": "PASS"
+      },
+      "full_trade": {
+        "expected": [
+          {
+            "balance": "-500",
+            "fees": "0.5",
+            "order_filled": "5",
+            "order_status": "FILLED",
+            "position": "5",
+            "ts_ns": 4000000000
+          },
+          {
+            "balance": "-500",
+            "fees": "0.5",
+            "order_filled": "5",
+            "order_status": "FILLED",
+            "position": "5",
+            "ts_ns": 6000000000
+          }
+        ],
+        "findings": [],
+        "reason": "Event-derived values reconcile at every checkpoint.",
+        "status": "PASS"
+      },
+      "split": {
+        "expected": [
+          {
+            "balance": "-500",
+            "fees": "0.5",
+            "order_filled": "5",
+            "order_status": "PARTIAL",
+            "position": "5",
+            "ts_ns": 4000000000
+          },
+          {
+            "balance": "-2000",
+            "fees": "2.0",
+            "order_filled": "20",
+            "order_status": "FILLED",
+            "position": "20",
+            "ts_ns": 6000000000
+          }
+        ],
+        "findings": [
+          {
+            "actual": "0",
+            "expected": "5",
+            "field": "position",
+            "ts_ns": 4000000000
+          },
+          {
+            "actual": "0",
+            "expected": "-500",
+            "field": "balance",
+            "ts_ns": 4000000000
+          },
+          {
+            "actual": "0",
+            "expected": "0.5",
+            "field": "fees",
+            "ts_ns": 4000000000
+          },
+          {
+            "actual": "15",
+            "expected": "20",
+            "field": "position",
+            "ts_ns": 6000000000
+          },
+          {
+            "actual": "-1500",
+            "expected": "-2000",
+            "field": "balance",
+            "ts_ns": 6000000000
+          },
+          {
+            "actual": "1.5",
+            "expected": "2.0",
+            "field": "fees",
+            "ts_ns": 6000000000
+          }
+        ],
+        "reason": "Event-derived values disagree with reported state.",
+        "status": "FAIL"
+      }
+    },
+    "nautilustrader": {
+      "full_cross": {
+        "expected": [
+          {
+            "balance": "1000000",
+            "fees": "0",
+            "order_filled": "0",
+            "order_status": "OPEN",
+            "position": "0",
+            "ts_ns": 1704067200025000000
+          },
+          {
+            "balance": "997998",
+            "fees": "2",
+            "order_filled": "20",
+            "order_status": "FILLED",
+            "position": "20",
+            "ts_ns": 1704067200035000000
+          }
+        ],
+        "findings": [],
+        "reason": "Event-derived values reconcile at every checkpoint.",
+        "status": "PASS"
+      },
+      "split": {
+        "expected": [
+          {
+            "balance": "999499.5",
+            "fees": "0.5",
+            "order_filled": "5",
+            "order_status": "PARTIAL",
+            "position": "5",
+            "ts_ns": 1704067200025000000
+          },
+          {
+            "balance": "997998.0",
+            "fees": "2.0",
+            "order_filled": "20",
+            "order_status": "FILLED",
+            "position": "20",
+            "ts_ns": 1704067200035000000
+          }
+        ],
+        "findings": [],
+        "reason": "Event-derived values reconcile at every checkpoint.",
+        "status": "PASS"
+      }
+    }
+  }
+}

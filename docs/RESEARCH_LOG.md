@@ -1,5 +1,9 @@
 # Research Log
 
+## 2026-11-19 — CE-01 Accounting Conservation
+
+One independent evaluator reconciled fills, cash and fees in HftBacktest and NautilusTrader. HftBacktest's known split-fill case failed at both checkpoints. Four controls passed. A NautilusTrader balance mutation was detected using only that engine's trace. Matching equivalence was classified INCOMPARABLE because the triggers and model settings differ. The result supports refining the hypothesis around portable accounting checks before building a broader benchmark. [CE-01 specification, evidence and decision](../experiments/ce01/README.md)
+
 ## 2026-11-19 — NautilusTrader audit
 
 Four local probes passed against `1.231.0` (`27a8e54`) in an isolated Python 3.12.13 environment. The native node ran two configs. Stable arrival-order ties, a custom observation delay, 5+15 fills with reconciled commissions and cash, and explicit `HALTED` risk denial all reproduced. The fill model also changed shared Python RNG state and custom strategy state survived engine reset. Two fresh processes produced identical captured traces. [Audit and evidence](competitive/nautilustrader-audit.md)
