@@ -158,6 +158,15 @@ def _audit(run):
             try:
                 ledger.apply(record)
             except Violation as error:
+                if findings:
+                    return result(
+                        "FAIL",
+                        str(error),
+                        record=record,
+                        findings=findings,
+                        snapshots=snapshots,
+                        unavailable=sorted(missing),
+                    )
                 return result("FAIL", str(error), record=record)
             continue
         expected = ledger.metrics()

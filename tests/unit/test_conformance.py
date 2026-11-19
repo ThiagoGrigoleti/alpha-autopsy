@@ -9,7 +9,7 @@ import pytest
 from experiments.ce02.mutations import cases
 from experiments.ce03.run import mutations
 from rift.conformance import verify_capture, verify_run
-from rift.conformance.report import serialize
+from rift.conformance.report import describe, serialize
 
 ROOT = Path(__file__).resolve().parents[2]
 CE02 = ROOT / "experiments/ce02"
@@ -108,6 +108,62 @@ def test_rejects_mixed_instruments(control):
         "OTHER"
     )
     assert verify_run(control)["status"] == "INCOMPARABLE"
+
+
+def test_rejects_fill_before_its_submission(control):
+    fill = next(row for row in control["records"] if row["kind"] == "fill")
+    fill["event_ns"] = control["records"][0]["ts_ns"] - 1
+    verdict = verify_run(control)
+    assert verdict["status"] == "INCONCLUSIVE"
+    assert "precedes its submission" in verdict["reason"]
+
+
+def test_rejects_unqualified_fill_posting_order(control):
+    capture = read(CE03 / "evidence/backtrader.json")
+    run = capture["runs"]["partial_cancel"]
+    first, second = (row for row in run["records"] if row["kind"] == "fill")
+    second["event_ns"] = first["event_ns"] - 1
+    verdict = verify_run(run)
+    assert verdict["status"] == "INCONCLUSIVE"
+    assert "out of order" in verdict["reason"]
+
+
+@pytest.mark.parametrize("invalid", ["1e1000000000", "1/0", "1_000", "Infinity", "²"])
+def test_rejects_invalid_exact_numbers(control, invalid):
+    fill = next(row for row in control["records"] if row["kind"] == "fill")
+    fill["price"] = invalid
+    assert verify_run(control)["status"] == "INCONCLUSIVE"
+
+
+def test_reports_first_checkpoint_even_with_later_lifecycle_fault():
+    capture = read(CE03 / "evidence/backtrader.json")
+    capture["runs"].pop("partial_cancel")
+    records = capture["runs"]["round_trip"]["records"]
+    opened = next(row for row in records if row.get("id") == "opened")
+    opened["actual"]["position"] = 7
+    records.insert(
+        -1, {"kind": "accept", "order": "absent", "ts_ns": records[-1]["ts_ns"]}
+    )
+    report = verify_capture(serialize(capture))
+    verdict = report["scenarios"]["round_trip"]
+    assert verdict["status"] == "FAIL"
+    assert verdict["findings"][0]["checkpoint"] == "opened"
+    assert verdict["record"]["order"] == "absent"
+    assert "'opened' position: expected '2', observed '7'" in describe(report)
+
+
+def test_capture_nesting_is_qualified_before_report_serialization():
+    payload = (
+        b'{"engine":"test","version":"1","runs":{"test":null},"provenance":'
+        + b"[" * 100
+        + b"0"
+        + b"]" * 100
+        + b"}"
+    )
+    report = verify_capture(payload)
+    assert report["status"] == "INCONCLUSIVE"
+    assert "nesting" in report["reason"]
+    assert serialize(report)
 
 
 @pytest.mark.parametrize(

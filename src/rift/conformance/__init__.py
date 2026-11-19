@@ -12,6 +12,7 @@ from .contracts import Run, Status, Verdict, is_name, run_error
 
 __all__ = ["CaptureReport", "Run", "Status", "Verdict", "verify_capture", "verify_run"]
 SCHEMA_VERSION = 1
+MAX_JSON_DEPTH = 64
 
 
 class CaptureReport(TypedDict):
@@ -76,6 +77,16 @@ def finite_float(value):
     return number
 
 
+def allowed_depth(value, depth=0):
+    if depth > MAX_JSON_DEPTH:
+        return False
+    if isinstance(value, dict):
+        return all(allowed_depth(child, depth + 1) for child in value.values())
+    if isinstance(value, list):
+        return all(allowed_depth(child, depth + 1) for child in value)
+    return True
+
+
 def verify_capture(data: bytes, *, scenario: str | None = None) -> CaptureReport:
     """Verify a UTF-8 JSON capture and identify its original bytes by SHA-256."""
     report: CaptureReport = {
@@ -97,6 +108,9 @@ def verify_capture(data: bytes, *, scenario: str | None = None) -> CaptureReport
         )
     except (ValueError, RecursionError) as error:
         report["reason"] = f"Invalid capture JSON: {error}"
+        return report
+    if not allowed_depth(capture):
+        report["reason"] = f"Capture JSON exceeds {MAX_JSON_DEPTH} levels of nesting"
         return report
     if not isinstance(capture, dict):
         return report

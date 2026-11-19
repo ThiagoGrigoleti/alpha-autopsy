@@ -1,5 +1,6 @@
 """Structure and semantics for a normalized, ordered simulator capture."""
 
+import re
 from fractions import Fraction
 from typing import Any, Literal, NotRequired, TypedDict, get_args
 
@@ -19,6 +20,10 @@ EventKind = Literal[
 EVENTS = set(get_args(EventKind))
 ORDER_STATES = {"SUBMITTED", "OPEN", "REJECTED", "PARTIAL", "FILLED", "CANCELED"}
 ExactNumber = str | int
+NUMBER_LIMIT = 256
+EXACT_NUMBER = re.compile(
+    r"[+-]?(?:(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE]([+-]?[0-9]+))?|[0-9]+/[0-9]+)"
+)
 
 
 class Record(TypedDict):
@@ -62,7 +67,12 @@ def is_name(value: object) -> bool:
 
 
 def is_exact(value: object) -> bool:
-    if type(value) not in (str, int):
+    if type(value) is int:
+        return abs(value) < 10**NUMBER_LIMIT
+    if not isinstance(value, str) or len(value) > NUMBER_LIMIT:
+        return False
+    match = EXACT_NUMBER.fullmatch(value)
+    if match is None or abs(int(match[1] or 0)) > NUMBER_LIMIT:
         return False
     try:
         Fraction(value)
@@ -151,10 +161,23 @@ def run_error(run: dict) -> str | None:
     records = run.get("records")
     if not isinstance(records, list) or not records:
         return "Ordered evidence records are missing"
+    submissions = {}
+    last_fill_time = None
     for index, record in enumerate(records):
         error = record_error(record)
         if error is not None:
             return f"Record {index}: {error}"
+        if record["kind"] == "submit":
+            submissions.setdefault(
+                record["order"], record.get("event_ns", record["ts_ns"])
+            )
+        elif record["kind"] == "fill":
+            event_time = record["event_ns"]
+            if event_time < submissions.get(record["order"], event_time):
+                return f"Record {index}: Fill event time precedes its submission"
+            if last_fill_time is not None and event_time < last_fill_time:
+                return f"Record {index}: Fill event times are out of order"
+            last_fill_time = event_time
     if records[-1]["kind"] != "checkpoint":
         return "The evidence horizon must end at a required checkpoint"
     return None
