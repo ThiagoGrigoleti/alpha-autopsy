@@ -1,0 +1,15 @@
+{
+  "inputs": {
+    "experiments/ce02/oracle.py": "94bd918567e4de3556d916b2203a99a432e2b6f21c248e98bc819fe69c2b766a",
+    "experiments/ce03/bars.csv": "8006074c13408e2372f96c4dca6a3837ce1c1dba557e752deefe5b051bd3aff7",
+    "experiments/ce03/collect.py": "4508aad199e33b5935646fd7a0d447a043e3d589421b39a348f9ef3faecb97ce",
+    "experiments/ce03/fixture.json": "1ba9a264a4138248cdfc04eebf5c67a59c045dc57f15ef63d215a43dae9b6584",
+    "experiments/ce03/requirements.txt": "753a66b8511ee1e54ced584ca9aa59ae7365f9c0f83dd20e42659b66141a6995",
+    "experiments/ce03/run.py": "cecb44d8d19213b421a27646b154449474274844643eb826cdbaba6d7dda625c"
+  },
+  "outputs": {
+    "backtrader.json": "49ce86373aab2ec1f61c9d1f7767aa530fe401549951fe842b167fae6c590d5d",
+    "stderr.json": "105b8c4ce61913e8623118c0ebb3608f25958df3ea3710361e0a7afa01bc735b",
+    "summary.json": "9f3a443ad8b3d1443aba5bdab51c29f08c88a10e8fa4b3f11b58f474d35192c7"
+  }
+}

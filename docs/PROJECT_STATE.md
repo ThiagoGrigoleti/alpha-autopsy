@@ -2,7 +2,7 @@
 
 ## Current milestone
 
-Phase 0, Sprint 1. RIFT-002 has three completed technical audits. ABIDES and QuantReplay have initial source triage. The benchmark, canonical schemas, and simulator remain planned. [Four-sprint plan](PHASE_0.md) · [Competitor matrix](research/COMPETITOR_MATRIX.md) · [NautilusTrader audit](competitive/nautilustrader-audit.md)
+Phase 0, Sprint 1. RIFT-002 covers all ten planned competitors through three technical audits and seven source triages. CE-03 concludes the exploratory experiments with a **PIVOT DE ESCOPO** recommendation. The original Sprint 2 gate remains pending. [Four-sprint plan](PHASE_0.md) · [Competitor matrix](research/COMPETITOR_MATRIX.md)
 
 ## Verification
 
@@ -16,23 +16,24 @@ At NautilusTrader `1.231.0` (`27a8e54`), NT-01 through NT-04 passed in the separ
 
 CE-01 verified a portable accounting invariant in isolated HftBacktest and NautilusTrader runs. The known HftBacktest partial-fill discrepancy was detected and four controls reconciled. The recommendation is REFINE. [Experiment and evidence](../experiments/ce01/README.md)
 
-CE-02 extended the oracle to order lifecycle, reversal, and realized PnL. Synthetic mutations failed across multiple families and incomplete evidence remained inconclusive. Real engine probes verified supported paths and reproduced coalesced HftBacktest responses that prevent full Python-side capture. The recommendation stays REFINE around simulator auditing in Sprint 1. [CE-02 evidence and limitations](../experiments/ce02/README.md)
+CE-02 extended the oracle to order lifecycle, reversal, and realized PnL. Synthetic mutations failed across multiple families and incomplete evidence remained inconclusive. Real engine probes verified supported paths and reproduced coalesced HftBacktest responses that prevent full Python-side capture. CE-02 recommended REFINE. [CE-02 evidence and limitations](../experiments/ce02/README.md)
+
+CE-03 ran the unchanged oracle against Backtrader `1.9.78.123`. Both controls passed across five checkpoints, four fault families were detected, and two injected gaps were inconclusive. A live capture-loss test confirmed the collector can distinguish a missing observation from a missing native execution in the supported cases. Two fresh Windows/Python 3.12.13 processes returned identical traces. [CE-03 report and evidence](../experiments/ce03/README.md)
 
 ## Decisions
 
-- Start with one synthetic trace, one policy, and a paired stale-feed intervention. Historical adapters can follow once data provenance and terms are established.
+- Recommend a portable simulator conformance tool focused on accounting, order lifecycle, capture qualification, and auditable verdicts. The original paired stale-feed and broad robustness roadmap is a prior Phase 0 proposal. Scope approval is pending. [CE-03 recommendation](../experiments/ce03/README.md)
 - Keep the source layout and the Python 3.12–3.13 toolchain. Record canonical suites under `benchmark/` and generated outputs under `artifacts/`. [ADR 0002](adr/0002-rift-bench-scope.md)
 - Use the existing private repository and Git history for continuity. [GitHub repository](https://github.com/ThiagoGrigoleti/alpha-autopsy)
 - Retain TickChaos as a candidate transport fixture. Preserve the 5-unit partial plus 15-unit final fill from HftBacktest #316 as a future conformance case under matched engine assumptions. [Comparison](competitive/tickchaos-audit.md#overlap-and-integration)
-- Evaluate a narrower differentiator based on portable, evidence-backed invariants across engines. Qualification requires measurable value over the native NautilusTrader run and reporting APIs. [Cross-engine comparison](competitive/nautilustrader-audit.md#cross-engine-comparison)
 
 ## Next task
 
-Continue [RIFT-002](https://github.com/ThiagoGrigoleti/alpha-autopsy/issues/2) with evidence on ABIDES and QuantReplay at the appropriate depth. Test the differentiation claim against the remaining candidates before closing the Sprint 1 gate. [Triage](competitive/tickchaos-audit.md#initial-triage-for-the-next-deep-audit)
+Review the Phase 0 scope recommendation against the [RIFT-002](https://github.com/ThiagoGrigoleti/alpha-autopsy/issues/2) evidence. After scope approval, revise the research hypotheses and gate to match the accepted scope.
 
 ## Open decisions
 
-- Validate the differentiation against at least ten competitors and review it at the Week 4 go/no-go gate.
-- Review benchmark data terms and the source-code license in Sprint 1. Confirm citation metadata before a public release.
+- Verify practitioner demand and recurring adapter maintenance costs. Competitive differentiation is bounded by the surfaces and pins in the matrix.
+- Review benchmark data terms, the source-code license, and Backtrader's GPLv3+ terms before any public release. Confirm citation metadata.
 - The current CLI credential lacks GitHub Projects access. The private repository's current GitHub plan does not permit branch protection. Use the issue milestones and PR workflow while these items remain open. [RIFT-001](https://github.com/ThiagoGrigoleti/alpha-autopsy/issues/1)
 - Diagnose hosted startup failures in [infrastructure issue #22](https://github.com/ThiagoGrigoleti/alpha-autopsy/issues/22), linked to the Sprint 2 CI work in [RIFT-009](https://github.com/ThiagoGrigoleti/alpha-autopsy/issues/9).

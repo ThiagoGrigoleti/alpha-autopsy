@@ -1,5 +1,9 @@
 # Research Log
 
+## 2026-11-19 — CE-03 Independent Backend Challenge
+
+Backtrader reconciled a full round trip and two partial fills followed by cancellation using the unchanged CE-02 oracle. Two isolated processes emitted identical traces. Quantity, price, commission, and a repeated fill ID triggered accounting or lifecycle failures. Missing fill coverage and a missing checkpoint were inconclusive. Compared with the native closed-trade summary, the common evaluator adds open-trade checkpoints and verdicts for inconsistent or insufficient evidence. The seven pinned RIFT-002 source triages sharpen the distinction between native verification, engine-independent statistical auditing, and portable event accounting. Recommend **PIVOT DE ESCOPO** to simulator accounting and lifecycle conformance. [Experiment and evidence](../experiments/ce03/README.md) · [Competitive matrix](research/COMPETITOR_MATRIX.md)
+
 ## 2026-11-19 — CE-01 Accounting Conservation
 
 One independent evaluator reconciled fills, cash and fees in HftBacktest and NautilusTrader. HftBacktest's known split-fill case failed at both checkpoints. Four controls passed. A NautilusTrader balance mutation was detected using only that engine's trace. Matching equivalence was classified INCOMPARABLE because the triggers and model settings differ. The result supports refining the hypothesis around portable accounting checks before building a broader benchmark. [CE-01 specification, evidence and decision](../experiments/ce01/README.md)
