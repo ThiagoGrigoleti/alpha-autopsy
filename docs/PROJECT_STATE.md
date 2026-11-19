@@ -2,7 +2,7 @@
 
 ## Current milestone
 
-Phase 0, Sprint 1. RIFT-002 has two completed technical audits and three initial source triages. The benchmark, canonical schemas, and simulator remain planned. [Four-sprint plan](PHASE_0.md) · [Competitor matrix](research/COMPETITOR_MATRIX.md) · [TickChaos audit](competitive/tickchaos-audit.md)
+Phase 0, Sprint 1. RIFT-002 has three completed technical audits. ABIDES and QuantReplay have initial source triage. The benchmark, canonical schemas, and simulator remain planned. [Four-sprint plan](PHASE_0.md) · [Competitor matrix](research/COMPETITOR_MATRIX.md) · [NautilusTrader audit](competitive/nautilustrader-audit.md)
 
 ## Verification
 
@@ -12,16 +12,19 @@ The audit reproduced issue #316 in the published HftBacktest `2.3.0` and `2.4.4`
 
 At TickChaos `6288bbb`, 119 upstream tests passed locally under WSL with one performance test ignored. Three additional in-memory probes verified the arrival-time counterexample, continuation after a sequence operator forwards, and the paired decision result. [Reproduction](competitive/tickchaos-audit.md#reproduction-and-limits)
 
+At NautilusTrader `1.231.0` (`27a8e54`), NT-01 through NT-04 passed in the separate Windows Python 3.12.13 environment. Two fresh processes produced identical JSON traces. [Reproduction](competitive/nautilustrader-audit.md#reproduction)
+
 ## Decisions
 
 - Start with one synthetic trace, one policy, and a paired stale-feed intervention. Historical adapters can follow once data provenance and terms are established.
 - Keep the source layout and the Python 3.12–3.13 toolchain. Record canonical suites under `benchmark/` and generated outputs under `artifacts/`. [ADR 0002](adr/0002-rift-bench-scope.md)
 - Use the existing private repository and Git history for continuity. [GitHub repository](https://github.com/ThiagoGrigoleti/alpha-autopsy)
 - Retain TickChaos as a candidate transport fixture. Preserve the 5-unit partial plus 15-unit final fill from HftBacktest #316 as a future conformance case under matched engine assumptions. [Comparison](competitive/tickchaos-audit.md#overlap-and-integration)
+- Evaluate a narrower differentiator based on portable, evidence-backed invariants across engines. Qualification requires measurable value over the native NautilusTrader run and reporting APIs. [Cross-engine comparison](competitive/nautilustrader-audit.md#cross-engine-comparison)
 
 ## Next task
 
-Continue [RIFT-002](https://github.com/ThiagoGrigoleti/alpha-autopsy/issues/2) with a deep audit of NautilusTrader. Check whether its configured runs and risk events can deliver the paired workflow and serve the partial-fill conformance case. ABIDES and QuantReplay follow the initial triage. Finish the Sprint 1 gate before starting canonical contracts. [Triage](competitive/tickchaos-audit.md#initial-triage-for-the-next-deep-audit)
+Continue [RIFT-002](https://github.com/ThiagoGrigoleti/alpha-autopsy/issues/2) with evidence on ABIDES and QuantReplay at the appropriate depth. Test the differentiation claim against the remaining candidates before closing the Sprint 1 gate. [Triage](competitive/tickchaos-audit.md#initial-triage-for-the-next-deep-audit)
 
 ## Open decisions
 

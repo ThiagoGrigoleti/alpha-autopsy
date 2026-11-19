@@ -1,5 +1,11 @@
 # Research Log
 
+## 2026-11-19 — NautilusTrader audit
+
+Four local probes passed against `1.231.0` (`27a8e54`) in an isolated Python 3.12.13 environment. The native node ran two configs. Stable arrival-order ties, a custom observation delay, 5+15 fills with reconciled commissions and cash, and explicit `HALTED` risk denial all reproduced. The fill model also changed shared Python RNG state and custom strategy state survived engine reset. Two fresh processes produced identical captured traces. [Audit and evidence](competitive/nautilustrader-audit.md)
+
+Native batch runs, intervention hooks, reporting, and risk enforcement substantially overlap with a generic benchmark. A common cross-engine protocol remains conditional on demonstrating additional, reproducible evidence over a thin NautilusTrader wrapper. The executed partial-fill fixtures compare the accounting invariant under matched fills, with distinct matching triggers. [Cross-engine comparison](competitive/nautilustrader-audit.md#cross-engine-comparison)
+
 ## 2026-11-19 — TickChaos audit
 
 RIFT-002 examined TickChaos at `6288bbb391430c2886672709adc4b0bf96ad8524` (Cargo `0.1.0`). Rust `1.96.0` on WSL passed 119 upstream tests with one performance test ignored. Three in-memory audit probes passed. A seed-only replay claim failed for the rate limiter when arrival timing changed. On a fixed four-slot synthetic trace, a missing observation caused one quote outside the declared constraint. An external freshness guard paused at that slot and preserved the nominal decisions on the no-fault control. [Audit, fixture, and evidence levels](competitive/tickchaos-audit.md)
