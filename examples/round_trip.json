@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "engine": "synthetic-demo",
+  "version": "1",
+  "seed": null,
+  "settings": {
+    "instrument": "RIFT-DEMO",
+    "description": "Original deterministic fixture. The cash_mismatch scenario changes only the first native-style cash checkpoint."
+  },
+  "runs": {
+    "clean": {
+      "basis": "linear_average_cost",
+      "multiplier": 10,
+      "currency": "USD",
+      "instrument": "RIFT-DEMO",
+      "coverage": [],
+      "checkpoints": ["opened", "closed"],
+      "records": [
+        {"kind": "submit", "order": "buy", "side": 1, "qty": 2, "ts_ns": 1},
+        {"kind": "fill", "id": "1", "order": "buy", "side": 1, "qty": 2, "price": 100, "fee": "1", "currency": "USD", "event_ns": 2, "ts_ns": 2},
+        {"kind": "checkpoint", "id": "opened", "ts_ns": 3, "actual": {"position": 2, "gross_flow": -2000, "fees": "1", "realized_gross": 0, "realized_net": "-1", "orders": {"buy": {"state": "FILLED", "executed": 2}}}},
+        {"kind": "submit", "order": "sell", "side": -1, "qty": 2, "ts_ns": 4},
+        {"kind": "fill", "id": "2", "order": "sell", "side": -1, "qty": 2, "price": 103, "fee": "1.25", "currency": "USD", "event_ns": 5, "ts_ns": 5},
+        {"kind": "checkpoint", "id": "closed", "ts_ns": 6, "actual": {"position": 0, "gross_flow": 60, "fees": "2.25", "realized_gross": 60, "realized_net": "57.75", "orders": {"buy": {"state": "FILLED", "executed": 2}, "sell": {"state": "FILLED", "executed": 2}}}}
+      ]
+    },
+    "cash_mismatch": {
+      "basis": "linear_average_cost",
+      "multiplier": 10,
+      "currency": "USD",
+      "instrument": "RIFT-DEMO",
+      "coverage": [],
+      "checkpoints": ["opened", "closed"],
+      "records": [
+        {"kind": "submit", "order": "buy", "side": 1, "qty": 2, "ts_ns": 1},
+        {"kind": "fill", "id": "1", "order": "buy", "side": 1, "qty": 2, "price": 100, "fee": "1", "currency": "USD", "event_ns": 2, "ts_ns": 2},
+        {"kind": "checkpoint", "id": "opened", "ts_ns": 3, "actual": {"position": 2, "gross_flow": -1800, "fees": "1", "realized_gross": 0, "realized_net": "-1", "orders": {"buy": {"state": "FILLED", "executed": 2}}}},
+        {"kind": "submit", "order": "sell", "side": -1, "qty": 2, "ts_ns": 4},
+        {"kind": "fill", "id": "2", "order": "sell", "side": -1, "qty": 2, "price": 103, "fee": "1.25", "currency": "USD", "event_ns": 5, "ts_ns": 5},
+        {"kind": "checkpoint", "id": "closed", "ts_ns": 6, "actual": {"position": 0, "gross_flow": 60, "fees": "2.25", "realized_gross": 60, "realized_net": "57.75", "orders": {"buy": {"state": "FILLED", "executed": 2}, "sell": {"state": "FILLED", "executed": 2}}}}
+      ]
+    }
+  }
+}

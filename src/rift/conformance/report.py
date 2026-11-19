@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 
 from . import CaptureReport
+from ._oracle import METRICS
 
 
 def serialize(value: object) -> bytes:
@@ -25,7 +26,15 @@ def describe(report: CaptureReport) -> str:
         lines.append(f"Source: {source['engine']!r} {source['version']!r}")
     for name, verdict in sorted(report["scenarios"].items()):
         lines.append(f"\n{name!r}: {verdict['status']} - {verdict['reason']}")
-        for finding in verdict.get("findings", []):
+        if verdict["status"] == "PASS":
+            measures = ", ".join((*METRICS, "order states and executed quantities"))
+            lines.append(
+                f"  Verified at {len(verdict['snapshots'])} checkpoint(s): {measures}"
+            )
+        findings = verdict.get("findings", [])
+        if findings:
+            lines.append(f"  First failing checkpoint: {findings[0]['checkpoint']!r}")
+        for finding in findings:
             lines.append(
                 f"  {finding['checkpoint']!r} {finding['field']}: "
                 f"expected {finding['expected']!r}, observed {finding['actual']!r}"

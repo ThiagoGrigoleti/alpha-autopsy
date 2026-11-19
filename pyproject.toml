@@ -1,6 +1,6 @@
 [project]
 name = "rift-bench"
-version = "0.1.0.dev0"
+version = "0.1.0a1"
 description = "Independent accounting and order-lifecycle conformance for quantitative simulators."
 readme = "README.md"
 requires-python = ">=3.12,<3.14"
@@ -15,6 +15,7 @@ build-backend = "uv_build"
 
 [dependency-groups]
 dev = [
+    "hypothesis==6.170.16",
     "pytest>=9,<10",
     "ruff>=0.14,<1",
 ]

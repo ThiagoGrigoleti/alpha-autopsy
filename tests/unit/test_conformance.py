@@ -1,3 +1,4 @@
+import io
 import json
 import subprocess
 import sys
@@ -118,7 +119,7 @@ def test_rejects_fill_before_its_submission(control):
     assert "precedes its submission" in verdict["reason"]
 
 
-def test_rejects_unqualified_fill_posting_order(control):
+def test_rejects_unqualified_fill_posting_order():
     capture = read(CE03 / "evidence/backtrader.json")
     run = capture["runs"]["partial_cancel"]
     first, second = (row for row in run["records"] if row["kind"] == "fill")
@@ -164,6 +165,151 @@ def test_capture_nesting_is_qualified_before_report_serialization():
     assert report["status"] == "INCONCLUSIVE"
     assert "nesting" in report["reason"]
     assert serialize(report)
+
+
+def test_missing_execution_requires_capture_qualification(control):
+    records = control["records"]
+    del records[next(i for i, row in enumerate(records) if row["kind"] == "fill")]
+    qualified = verify_run(control)
+    assert qualified["status"] == "FAIL"
+    assert qualified["findings"][0]["checkpoint"] == "open"
+    control["coverage"] = ["Execution callback missing from capture"]
+    assert verify_run(control)["status"] == "INCONCLUSIVE"
+
+
+def test_conflicting_fill_id_across_orders_fails(control):
+    first, second, _ = (row for row in control["records"] if row["kind"] == "fill")
+    second["id"] = first["id"]
+    report = verify_run(control)
+    assert report["status"] == "FAIL"
+    assert report["reason"] == "Duplicate fill ID"
+    assert report["record"] == second
+
+
+def test_hftbacktest_coalesced_receipt_has_no_inferred_fill():
+    trace = (CE02 / "evidence/hftbacktest.json").read_bytes()
+    run = json.loads(trace)["runs"]["coincident_responses"]
+    opened, coalesced = run["response_samples"]
+    assert (opened["leaves"], coalesced["leaves"], coalesced["last_qty"]) == (
+        "20",
+        "0",
+        "15",
+    )
+    assert not any(row["kind"] == "fill" for row in run["records"])
+    report = verify_capture(trace, scenario="coincident_responses")
+    assert report["status"] == "INCONCLUSIVE"
+    assert (
+        "response cannot be decomposed"
+        in report["scenarios"]["coincident_responses"]["coverage"][0]
+    )
+
+
+@pytest.mark.parametrize(
+    ("field", "value", "message"),
+    [
+        ("basis", "linear_fifo", "linear_fifo"),
+        ("multiplier", "0", "multiplier"),
+        ("currency", "OTHER", "quote currency"),
+    ],
+)
+def test_incompatible_semantics_identify_the_assumption(control, field, value, message):
+    control[field] = value
+    verdict = verify_run(control)
+    assert verdict["status"] == "INCOMPARABLE"
+    assert message in verdict["reason"]
+
+
+def test_observation_order_regression_is_inconclusive(control):
+    control["records"][1]["ts_ns"] = 0
+    assert verify_run(control)["reason"] == "Invalid observation clock"
+
+
+def test_unknown_record_kind_is_qualified_before_ledger(control):
+    control["records"][1]["kind"] = "replace"
+    verdict = verify_run(control)
+    assert verdict["status"] == "INCONCLUSIVE"
+    assert "Unknown or missing record kind" in verdict["reason"]
+
+
+def test_fill_may_arrive_while_cancel_is_pending(control):
+    records = control["records"]
+    request = records.pop(3)
+    request["ts_ns"] = records[2]["ts_ns"]
+    records.insert(2, request)
+    report = verify_run(control)
+    assert report["status"] == "PASS"
+    assert report["snapshots"][0]["orders"]["a"] == {
+        "state": "CANCELED",
+        "executed": "3",
+    }
+
+
+def test_fill_after_rejection_is_a_lifecycle_failure(control):
+    records = control["records"]
+    rejected = records[-2]
+    first_fill = records[2]
+    records.insert(
+        -1,
+        {
+            **first_fill,
+            "order": rejected["order"],
+            "id": "after-reject",
+            "ts_ns": rejected["ts_ns"],
+            "event_ns": rejected["ts_ns"],
+        },
+    )
+    report = verify_run(control)
+    assert report["status"] == "FAIL"
+    assert report["reason"] == "Invalid fill from REJECTED"
+
+
+def test_quickstart_exposes_intermediate_disagreement():
+    payload = (ROOT / "examples/round_trip.json").read_bytes()
+    report = verify_capture(payload)
+    clean = report["scenarios"]["clean"]
+    fault = report["scenarios"]["cash_mismatch"]
+    assert clean["status"] == "PASS"
+    assert fault["status"] == "FAIL"
+    assert clean["snapshots"][-1] == fault["snapshots"][-1]
+    assert clean["snapshots"][-1]["realized_net"] == "231/4"
+    assert fault["findings"] == [
+        {
+            "checkpoint": "opened",
+            "field": "gross_flow",
+            "expected": "-2000",
+            "actual": "-1800",
+        }
+    ]
+    assert "First failing checkpoint: 'opened'" in describe(report)
+
+
+def test_cli_preserves_unicode_report_even_with_an_ascii_console(monkeypatch, tmp_path):
+    from rift.cli import main
+
+    capture = read(ROOT / "examples/round_trip.json")
+    capture["runs"] = {"検証": capture["runs"]["clean"]}
+    trace = tmp_path / "trace.json"
+    trace.write_bytes(serialize(capture))
+    out = tmp_path / "out"
+    monkeypatch.setattr(
+        sys, "argv", ["rift", "verify", "--trace", str(trace), "--output", str(out)]
+    )
+    sink = io.BytesIO()
+    with io.TextIOWrapper(sink, encoding="ascii") as console:
+        with monkeypatch.context() as patch:
+            patch.setattr(sys, "stdout", console)
+            assert main() == 0
+        console.flush()
+        assert rb"\u691c\u8a3c" in sink.getvalue()
+    assert "検証" in (out / "report.txt").read_text(encoding="utf-8")
+
+
+def test_future_schema_is_incomparable():
+    capture = read(ROOT / "examples/round_trip.json")
+    capture["schema_version"] = 2
+    report = verify_capture(serialize(capture))
+    assert report["status"] == "INCOMPARABLE"
+    assert "Unsupported capture schema 2" == report["reason"]
 
 
 @pytest.mark.parametrize(
