@@ -1,5 +1,11 @@
 # Research Log
 
+## 2026-11-19 — TickChaos audit
+
+RIFT-002 examined TickChaos at `6288bbb391430c2886672709adc4b0bf96ad8524` (Cargo `0.1.0`). Rust `1.96.0` on WSL passed 119 upstream tests with one performance test ignored. Three in-memory audit probes passed. A seed-only replay claim failed for the rate limiter when arrival timing changed. On a fixed four-slot synthetic trace, a missing observation caused one quote outside the declared constraint. An external freshness guard paused at that slot and preserved the nominal decisions on the no-fault control. [Audit, fixture, and evidence levels](competitive/tickchaos-audit.md)
+
+The result supports treating TickChaos as a candidate for transport perturbations and HftBacktest as a candidate for replay and execution. The comparative claim to test is whether a common protocol can tie observation faults to aligned decisions and known controls across engines. The first source triage prioritizes NautilusTrader, followed by ABIDES and QuantReplay. Preserve the existing HftBacktest #316 reproduction as an execution-accounting conformance candidate. [Triage](competitive/tickchaos-audit.md#initial-triage-for-the-next-deep-audit)
+
 ## 2026-11-19 — HftBacktest audit
 
 RIFT-002 reviewed `py-v2.4.4` / `rust-v0.9.4` at `a244a14250b42d97fc305569c93c4117cd5e1dff` and used synthetic events to exercise observation and fill behavior. The engine accepted native feed delay and local-only dropped, reordered, and altered updates on fixed exchange inputs. The audit wrapper measured divergence on matched decision timestamps. The issue #316 probe confirmed missing local partial accounting on `2.3.0` and `2.4.4`. Full-fill controls passed, including their maker fees. The result applies to the tested L2 configuration and fixtures. [Audit and reproduction](competitive/hftbacktest-audit.md)
