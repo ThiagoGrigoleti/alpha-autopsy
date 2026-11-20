@@ -8,6 +8,7 @@ Independent accounting and order-lifecycle conformance for quantitative simulato
 | In review | M1 candidate branch `feat/M1-alpha-readiness`. Validated code commit `6563b5c43bc538fea90ab2a63d21c7353e659b95` passed 91 tests on Python 3.12 and 59 core tests on 3.13. Both clean wheel installations produced the expected diagnostics and stable report bytes. [Validation](ops/M1_VALIDATION.md) · [Open PRs](https://github.com/ThiagoGrigoleti/alpha-autopsy/pulls) |
 | Blocked | Hosted CI is rejected before job creation by the billing lock in #22. Public distribution also requires an approved project license and notices, tracked in #4. [Diagnosis](ops/CI_DIAGNOSIS.md) · [Compliance](ops/RELEASE_COMPLIANCE.md) |
 | Active | Review the M1 PR, complete hosted verification in #9, and review release gates in #20. |
+| Experimental | RIFT-M2-01 compares two normalized Capture v1 traces for one scenario under declared controls. [Contract and reproduction](architecture/DIFFERENTIAL_V1.md) |
 | Planned | Obtain authorization for independent researcher evaluation in #19, then use findings to prioritize collection and diagnostic improvements. [Evaluation brief](research/M1_EVALUATION.md) |
 | Superseded | Paired stale-feed, generic replay and policy-ranking product milestones. [Historical plan](PHASE_0.md) |
 
