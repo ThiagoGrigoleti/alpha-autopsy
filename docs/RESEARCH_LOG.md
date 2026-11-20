@@ -1,5 +1,9 @@
 # Research Log
 
+## 2026-11-20 — RIFT-M2-01 differential validation
+
+Synthetic controls exercise equivalent traces, qualified economic and accounting divergences, and uncertainty when comparison declarations are missing or execution assumptions differ. The comparison retains each independent verifier verdict and stops at the first structural mismatch. A matching scenario supports a conclusion about the aligned observations. [Contract and reproduction](architecture/DIFFERENTIAL_V1.md)
+
 ## 2026-11-19 — M1 core hardening
 
 Independent review reproduced temporal qualification and report boundary defects in PR #29. The packaged verifier now rejects fill times that precede submission or move backwards, and retains the earliest failing checkpoint when a later lifecycle violation ends replay. Accounting formulas and experiment sources remain intact. The synthetic quickstart uses a terminally reconciled control and a mutated earlier cash checkpoint to isolate the benefit of checking the complete captured trace. [Validation](ops/M1_VALIDATION.md) · [Evaluation brief](research/M1_EVALUATION.md)
