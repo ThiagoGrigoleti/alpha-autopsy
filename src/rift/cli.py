@@ -104,14 +104,14 @@ def main() -> int:
     )
     rep_cmd = commands.add_parser(
         "report",
-        help="Format a campaign, verify, or compare JSON report as text or markdown",
+        help="Format a campaign, verify, minimizer, or native bundle JSON report as text, markdown, or static HTML",
     )
     rep_cmd.add_argument(
         "--input", required=True, type=Path, help="Input report JSON file"
     )
     rep_cmd.add_argument(
         "--format",
-        choices=("text", "markdown"),
+        choices=("text", "markdown", "html"),
         default="text",
         help="Output format (default: text)",
     )

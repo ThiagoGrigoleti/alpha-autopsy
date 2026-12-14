@@ -1568,6 +1568,10 @@ def verify_campaign_artifacts(output_dir: Path) -> dict[str, Any]:
 
 def format_report(data: dict[str, Any], *, fmt: str = "text") -> str:
     """Format a campaign summary, verify report, or comparison report deterministically."""
+    if fmt == "html":
+        from .html_report import render_html_report
+
+        return render_html_report(data)
     if "campaign_name" in data:
         if fmt == "markdown":
             lines = [
