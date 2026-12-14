@@ -471,7 +471,7 @@ def test_campaign_report_and_verify_artifacts_cli_end_to_end(tmp_path):
 
 def test_enforce_disjoint_seeds_auto_widens_retry_stride_above_count(tmp_path):
     """Regression test for M4.8 Rev 1 finding: retry_stride >= count prevents within-cohort collisions."""
-    from rift.campaign import compute_code_identity, expand_campaign_tasks
+    from rift.campaign import _build_tasks, compute_code_identity
 
     cfg = {
         "schema_version": 1,
@@ -496,7 +496,7 @@ def test_enforce_disjoint_seeds_auto_widens_retry_stride_above_count(tmp_path):
             },
         ],
     }
-    tasks = expand_campaign_tasks(cfg, tmp_path, code_identity=compute_code_identity())
+    tasks = _build_tasks(cfg, tmp_path, compute_code_identity())
     for t in tasks:
         assert t["retry_stride"] >= 1050
     # Verify pairwise disjointness of residue classes across first 5 retry offsets
@@ -509,7 +509,7 @@ def test_enforce_disjoint_seeds_auto_widens_retry_stride_above_count(tmp_path):
 
 
 def test_enforce_disjoint_seeds_rejects_too_small_explicit_retry_stride(tmp_path):
-    from rift.campaign import compute_code_identity, expand_campaign_tasks
+    from rift.campaign import _build_tasks, compute_code_identity
 
     cfg = {
         "schema_version": 1,
@@ -528,4 +528,4 @@ def test_enforce_disjoint_seeds_rejects_too_small_explicit_retry_stride(tmp_path
         ],
     }
     with pytest.raises(CampaignIntegrityError, match="retry_stride"):
-        expand_campaign_tasks(cfg, tmp_path, code_identity=compute_code_identity())
+        _build_tasks(cfg, tmp_path, compute_code_identity())
