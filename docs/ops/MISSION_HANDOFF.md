@@ -2,10 +2,10 @@
 
 ## Active State
 
-- **Current milestone:** M3.0 completed; starting M3.1 (Oracle audit and independent reference specification)
+- **Current milestone:** M3.1 completed; starting M3.2 (Stateful fuzzing and mutation laboratory)
 - **Active branch:** `feat/RIFT-M3-adversarial-conformance`
 - **Base branch and commit:** `origin/feat/RIFT-M2-02-controlled-cross-engine` (`6e7d9178b6c5745623883e0ffba73f7c06577289`, PR #32)
-- **Last validated commit:** `6e7d9178b6c5745623883e0ffba73f7c06577289`
+- **Last validated commit:** Pending M3.1 commit (201 passed, 2 skipped on Python 3.12; ruff clean)
 - **Local workspace path:** `D:\Projetos\alpha` (reused existing clean canonical clone of `https://github.com/ThiagoGrigoleti/alpha-autopsy.git` instead of creating a duplicate clone)
 - **External artifacts path:** `D:\Projetos\_artifacts\rift-bench`
 
