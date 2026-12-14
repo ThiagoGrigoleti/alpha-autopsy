@@ -39,3 +39,44 @@
 - **Issue #4 (License & Distribution):** Public release remains gated on an owner license decision and third-party notices.
 - **External Disclosure:** All M4 forensic dossiers (`DISC-HFT-01/02/03`), private candidate patches, and technical reports remain strictly private pending owner authorization.
 - **PR Stack Review:** Review PRs #30, #31, #32, #33, and the M4 Draft PR sequentially without force-pushing or merging into `main` until authorized.
+
+
+---
+
+## M5 Checkpoint (Pause / Resume Point — 2026-12-14)
+
+- **Active branch:** `feat/RIFT-M5-microstructure-integrity` (local commits only — do **not** push or open PR without explicit authorization)
+- **Base commit:** `feat/RIFT-M4-scientific-assurance` (`751246c66d68d81aaf068f16663f3918de69e143`, Draft PR #34)
+- **Baseline revalidation:** `286 passed, 13 subtests passed` (Python 3.12), M4 repro bundle `valid: true`, PRs #30–#34 untouched.
+
+### Completed So Far in M5
+
+1. **M5.0 — Adversarial Prototype Audit (`adad762`, `08ed461`):**
+   - Preserved `experiments/m5_microstructure/prototype_microstructure_checker.py` unmodified.
+   - Created `experiments/m5_microstructure/m50_prototype_audit.py` and `docs/research/M5_0_PROTOTYPE_AUDIT.md`.
+   - Confirmed **19 / 19** hand-derived weaknesses (`5` false PASS, `6` unqualified PASS, `3` false FAIL, `4` silent coercions, `1` misattribution).
+   - Evidence saved to `D:\Projetos\_artifacts\rift-bench\m5\m50-audit\m50_prototype_audit.json`.
+2. **M5.1 — Primary Literature & Simulator Specs (DOIs Verified):**
+   - Verified primary DOIs and specifications ready for `docs/research/M5_1_MICROSTRUCTURE_LITERATURE_AND_TAXONOMY.md`:
+     - Huang, Lehalle & Rosenbaum, *JASA* 2015 (`10.1080/01621459.2014.982278`)
+     - Cont, Stoikov & Talreja, *Operations Research* 2010 (`10.1287/opre.1090.0780`)
+     - Cont, Kukanov & Stoikov, *Journal of Financial Econometrics* 2014 (`10.1093/jjfinec/nbt003`)
+     - Budish, Cramton & Shim, *QJE* 2015 (`10.1093/qje/qjv027`)
+     - Hasbrouck & Saar, *Journal of Financial Markets* 2013 (`10.1016/j.finmar.2013.05.003`)
+     - Lamport, *CACM* 1978 (`10.1145/359545.359563`)
+     - Manski, *Partial Identification of Probability Distributions*, Springer 2003 (`10.1007/b97478`)
+     - MiFID II RTS 25 — Commission Delegated Regulation `(EU) 2017/574` (100 µs UTC / 1 µs granularity)
+     - SEC Regulation NMS Rule 610 (Release No. `34-51808`, locked/crossed markets)
+     - Nasdaq TotalView-ITCH 5.0 (`A/F/E/C/X/D/U`), CME Globex FIFO / Pro-Rata / TOP matching & priority-loss rules, FIX Tag 59 (`GTC/IOC/FOK`) & Tag 18 (`6=Participate don't initiate`)
+     - HftBacktest (`exch_ts`/`local_ts`, `ConstantLatency`/`IntpOrderLatency`, `PowerProbQueueModel`/`L3FIFOQueueModel`) and NautilusTrader (`ts_event`/`ts_init`, `LatencyModel`/`FillModel`, `liquidity_consumption`, `L2_MBP`/`L3_MBO`)
+     - Free data license audit: LOBSTER (academic waiver, non-commercial, no redistribution), Tardis.dev (1st-of-month free CSV samples), Binance Vision (`CC BY-NC-SA 4.0`, non-commercial only)
+3. **M5.2 — MicroTrace v1-experimental Contract (In Progress):**
+   - Implemented strict contract parser in `experiments/m5_microstructure/microtrace/contract.py` (`SCHEMA_ID = "rift.microtrace/1-experimental"`, 24 typed events across explicit `exchange`/`local` clock domains, strict int timestamps/sequences, exact `Fraction` parsing, explicit semantics flags, dangling-reference tracking).
+
+### Resume Plan (Next Steps)
+
+1. **M5.1 doc:** Write `docs/research/M5_1_MICROSTRUCTURE_LITERATURE_AND_TAXONOMY.md` (literature matrix + per-invariant observability taxonomy).
+2. **M5.2–M5.5 implementation:** Implement `experiments/m5_microstructure/microtrace/verifier.py` (causal DAG, information availability / look-ahead checks, capability-qualified book/execution invariants, MBO exact queue & L2 partial-identification bounds + optional Z3 feasibility check) + `tests/unit/test_microtrace.py` regressing all 19 M5.0 weaknesses (`W01..W18`).
+3. **M5.6:** Run controlled native experiments on isolated `HftBacktest 2.4.4` and `NautilusTrader 1.231.0` environments (feed/order latency, sweeps, IOC/FOK, queue models, cancel races, replay vs `liquidity_consumption`).
+4. **M5.7–M5.8:** Bounded independent reference model, microstructure mutation registry, and realistic deterministic synthetic workloads.
+5. **M5.9–M5.11:** End-to-end architecture + ADR-0007, frozen M5 evaluation protocol & execution, private M4 HftBacktest forensic evidence package (`D:\Projetos\_artifacts\rift-bench\forensics\m4-evidence-package\`) + private maintainer disclosure draft (not sent), M5 technical report, and full Python 3.12/3.13 validation (keeping branch local until push authorization).
