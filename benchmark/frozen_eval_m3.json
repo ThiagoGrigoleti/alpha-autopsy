@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "name": "frozen-confirmatory-eval-m3",
+  "seed_namespace": "frozen_confirmatory_900000",
+  "adapter_capability_filter": {
+    "required_checkpoint_fields": ["position", "gross_flow", "fees", "orders"],
+    "requires_partial_fills": true
+  },
+  "cohorts": [
+    {
+      "name": "frozen_clean_controls",
+      "type": "generated_clean",
+      "seed_start": 900000,
+      "count": 1000,
+      "scenario_config": {
+        "min_orders": 2,
+        "max_orders": 8,
+        "min_checkpoints": 1,
+        "max_checkpoints": 4
+      }
+    },
+    {
+      "name": "frozen_fail_mutations",
+      "type": "generated_mutated",
+      "seed_start": 901000,
+      "count": 1050,
+      "mutation_ids": [
+        "MUT-DUP-FILL",
+        "MUT-DROP-FILL-UNQUAL",
+        "MUT-FILL-QTY",
+        "MUT-FILL-PRICE",
+        "MUT-FILL-FEE",
+        "MUT-FILL-SIDE-INV",
+        "MUT-FILL-OVERFILL",
+        "MUT-FILL-AFTER-CANCEL",
+        "MUT-FILL-AFTER-REJECT",
+        "MUT-FILL-AFTER-FILLED",
+        "MUT-CANCEL-ACK-WITHOUT-REQ",
+        "MUT-DOUBLE-SUBMIT",
+        "MUT-UNKNOWN-ORDER-FILL",
+        "MUT-CKPT-POSITION",
+        "MUT-CKPT-GROSS-FLOW",
+        "MUT-CKPT-FEES",
+        "MUT-CKPT-REALIZED-GROSS",
+        "MUT-CKPT-REALIZED-NET",
+        "MUT-CKPT-ORDER-STATE",
+        "MUT-CKPT-ORDER-EXEC",
+        "MUT-CKPT-GHOST-ORDER"
+      ],
+      "scenario_config": {
+        "min_orders": 4,
+        "max_orders": 8,
+        "min_checkpoints": 2,
+        "max_checkpoints": 3
+      }
+    },
+    {
+      "name": "frozen_inconclusive_abstentions",
+      "type": "generated_mutated",
+      "seed_start": 902100,
+      "count": 450,
+      "mutation_ids": [
+        "MUT-DROP-CHECKPOINT",
+        "MUT-REORDER-CHECKPOINTS",
+        "MUT-UNRECONCILED-TAIL",
+        "MUT-TS-REGRESSION",
+        "MUT-FILL-EVENT-BEFORE-SUBMIT",
+        "MUT-EVENT-AFTER-OBS",
+        "MUT-MISSING-CKPT-FIELD",
+        "MUT-DECLARED-COVERAGE-GAP",
+        "MUT-FLOAT-COERCION"
+      ],
+      "scenario_config": {
+        "min_orders": 4,
+        "max_orders": 8,
+        "min_checkpoints": 2,
+        "max_checkpoints": 3
+      }
+    },
+    {
+      "name": "frozen_incomparable_semantics",
+      "type": "generated_mutated",
+      "seed_start": 902600,
+      "count": 250,
+      "mutation_ids": [
+        "MUT-MIXED-CURRENCY",
+        "MUT-NONPOS-MULTIPLIER",
+        "MUT-UNSUPPORTED-BASIS",
+        "MUT-NONFLAT-INIT",
+        "MUT-MIXED-INSTRUMENT"
+      ],
+      "scenario_config": {
+        "min_orders": 3,
+        "max_orders": 6,
+        "min_checkpoints": 1,
+        "max_checkpoints": 3
+      }
+    },
+    {
+      "name": "frozen_metamorphic_controls",
+      "type": "generated_metamorphic",
+      "seed_start": 903000,
+      "count": 450,
+      "relations": ["affine_time", "qty_fee_scale", "sign_reflection"],
+      "scenario_config": {
+        "min_orders": 2,
+        "max_orders": 7,
+        "min_checkpoints": 1,
+        "max_checkpoints": 3
+      }
+    },
+    {
+      "name": "historical_ce02_hftbacktest",
+      "type": "capture_file",
+      "path": "../experiments/ce02/evidence/hftbacktest.json",
+      "expected_scenarios": {
+        "coincident_responses": "INCONCLUSIVE",
+        "partial_cancel": "FAIL",
+        "reversal": "INCONCLUSIVE",
+        "round_trip": "INCONCLUSIVE"
+      }
+    },
+    {
+      "name": "historical_ce02_nautilustrader",
+      "type": "capture_file",
+      "path": "../experiments/ce02/evidence/nautilustrader.json",
+      "expected_scenarios": {
+        "partial_cancel": "PASS",
+        "post_only_rejection": "PASS",
+        "round_trip": "PASS"
+      }
+    },
+    {
+      "name": "historical_ce03_backtrader",
+      "type": "capture_file",
+      "path": "../experiments/ce03/evidence/backtrader.json",
+      "expected_scenarios": {
+        "partial_cancel": "PASS",
+        "round_trip": "PASS"
+      }
+    },
+    {
+      "name": "quickstart_controls",
+      "type": "capture_file",
+      "path": "../examples/round_trip.json",
+      "expected_scenarios": {
+        "cash_mismatch": "FAIL",
+        "clean": "PASS"
+      }
+    }
+  ]
+}

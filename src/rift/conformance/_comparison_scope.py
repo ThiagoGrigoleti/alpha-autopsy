@@ -75,7 +75,42 @@ def _report(status, reason, inputs, controls, contrast=False, pair=None):
     return context, pair
 
 
-def qualify(left: bytes, right: bytes, scenario: str):
+def _coherence_error(capture, declared, run, side):
+    """Detect internal contradictions between provenance declarations and run/settings."""
+    decl_inst = declared.get("instrument")
+    run_inst = run.get("instrument")
+    if (
+        isinstance(decl_inst, str)
+        and decl_inst.strip()
+        and isinstance(run_inst, str)
+        and decl_inst != run_inst
+    ):
+        return (
+            f"{side} comparison declaration instrument {decl_inst!r} "
+            f"contradicts run instrument {run_inst!r}"
+        )
+    settings = capture.get("settings")
+    if isinstance(settings, dict):
+        ds_sha = settings.get("dataset_sha256")
+        if (
+            isinstance(ds_sha, str)
+            and ds_sha.strip()
+            and ds_sha != declared["input_sha256"]
+        ):
+            return (
+                f"{side} comparison input_sha256 {declared['input_sha256']!r} "
+                f"contradicts settings.dataset_sha256 {ds_sha!r}"
+            )
+    return None
+
+
+def qualify(
+    left: bytes,
+    right: bytes,
+    scenario: str,
+    *,
+    expected_input_sha256: str | None = None,
+):
     """Qualify two captures for the declared scenario and return a comparison pair."""
     left_report = verify_capture(left, scenario=scenario)
     right_report = verify_capture(right, scenario=scenario)
@@ -86,12 +121,17 @@ def qualify(left: bytes, right: bytes, scenario: str):
         "right": _entry(right_report, right_verdict),
     }
     controls = {}
-    for side, verdict in (("left", left_verdict), ("right", right_verdict)):
-        if verdict["status"] == "FAIL":
-            reason = (
-                f"{side.capitalize()} capture has an independently verified violation"
-            )
-            return _report("FAIL", reason, inputs, controls)
+    failed_sides = [
+        side
+        for side, verdict in (("left", left_verdict), ("right", right_verdict))
+        if verdict["status"] == "FAIL"
+    ]
+    if failed_sides:
+        if len(failed_sides) == 2:
+            reason = "Both captures have independently verified violations"
+        else:
+            reason = f"{failed_sides[0].capitalize()} capture has an independently verified violation"
+        return _report("FAIL", reason, inputs, controls)
     non_pass = [
         f"{side} is {verdict['status']}"
         for side, verdict in (("left", left_verdict), ("right", right_verdict))
@@ -115,11 +155,25 @@ def qualify(left: bytes, right: bytes, scenario: str):
 
     left_run = left_capture["runs"][scenario]
     right_run = right_capture["runs"][scenario]
+    for side, cap, decl, run in (
+        ("left", left_capture, left_declared, left_run),
+        ("right", right_capture, right_declared, right_run),
+    ):
+        coherence_err = _coherence_error(cap, decl, run, side)
+        if coherence_err is not None:
+            return _report("INCONCLUSIVE", coherence_err, inputs, controls)
+
     controls = {
         name: {"left": left_declared[name], "right": right_declared[name]}
         for name in _FIELDS
     }
     problems = []
+    if expected_input_sha256 is not None:
+        controls["expected_input_sha256"] = expected_input_sha256
+        if left_declared["input_sha256"] != expected_input_sha256:
+            problems.append("left input_sha256 does not match expected manifest hash")
+        if right_declared["input_sha256"] != expected_input_sha256:
+            problems.append("right input_sha256 does not match expected manifest hash")
     for name in _SHARED:
         if left_declared[name] != right_declared[name]:
             problems.append(f"{name} differs")
@@ -129,6 +183,8 @@ def qualify(left: bytes, right: bytes, scenario: str):
         controls[name] = {"left": left_value, "right": right_value}
         if not isinstance(left_value, str) or not left_value.strip():
             problems.append(f"left run lacks a declared {name}")
+        elif not isinstance(right_value, str) or not right_value.strip():
+            problems.append(f"right run lacks a declared {name}")
         elif left_value != right_value:
             problems.append(f"{name} differs")
     controls["multiplier"] = {

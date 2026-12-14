@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rift-bench.local/schemas/campaign_v1.schema.json",
+  "title": "RIFT-Bench Declarative Campaign Configuration v1",
+  "type": "object",
+  "required": ["schema_version", "name", "cohorts"],
+  "properties": {
+    "schema_version": {"type": "integer", "const": 1},
+    "name": {"type": "string", "minLength": 1},
+    "seed_namespace": {"type": "string"},
+    "adapter_capability_filter": {
+      "type": "object",
+      "properties": {
+        "required_checkpoint_fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": ["position", "gross_flow", "fees", "realized_gross", "realized_net", "orders"]
+          }
+        },
+        "requires_partial_fills": {"type": "boolean"},
+        "requires_reversals": {"type": "boolean"},
+        "requires_short_selling": {"type": "boolean"},
+        "requires_post_only_reject": {"type": "boolean"}
+      }
+    },
+    "cohorts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["name", "type"],
+        "properties": {
+          "name": {"type": "string", "minLength": 1},
+          "type": {
+            "type": "string",
+            "enum": [
+              "generated_clean",
+              "generated_mutated",
+              "generated_metamorphic",
+              "capture_file",
+              "differential_pair"
+            ]
+          },
+          "seed_start": {"type": "integer"},
+          "count": {"type": "integer", "minimum": 1},
+          "mutation_ids": {"type": "array", "items": {"type": "string"}},
+          "relations": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": ["affine_time", "qty_fee_scale", "sign_reflection"]
+            }
+          },
+          "minimize": {"type": "boolean"},
+          "path": {"type": "string"},
+          "expected_scenarios": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "enum": ["PASS", "FAIL", "INCONCLUSIVE", "INCOMPARABLE"]
+            }
+          },
+          "left": {"type": "string"},
+          "right": {"type": "string"},
+          "scenario": {"type": "string"},
+          "expected_status": {
+            "type": "string",
+            "enum": ["PASS", "FAIL", "INCONCLUSIVE", "INCOMPARABLE"]
+          },
+          "expected_input_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      }
+    }
+  }
+}
