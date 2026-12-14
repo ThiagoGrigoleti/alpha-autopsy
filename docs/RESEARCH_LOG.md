@@ -63,3 +63,17 @@ For each study, record the question, target metric, hypothesis status, code and 
 - **M4.7 (`727ba8f`):** Verified 20 primary publications with DOIs and authored related-work matrix & positioning (`docs/research/M4_7_LITERATURE_AND_POSITIONING.md`).
 - **M4.8 (`50663e5`, `988fa3d`, `27b47fd`):** Pre-registered separate-process blind Gen-2 evaluation + 100k exploratory stress (`99,336/99,336` applicable in `62.44 s`). Gen-2 Rev 1 caught 1 within-cohort stride collision (`G8` failed; preserved unmodified), remediated in `campaign.py`; Gen-2 Rev 2 passed `10/10` gates (`6,450/6,450`, `0` collisions, `0` escapes, Wilson 95% CI `[99.9405%, 100%]`); `22/22` SW mutants killed.
 - **M4.9:** Added zero-dependency static HTML reporter (`rift report --format html`), single-command `benchmark/reproduce_m4.py` (`--profile core/full`, `--verify`), ADR-0006, and `docs/research/TECHNICAL_REPORT_M4.md`.
+
+
+---
+
+## M5 — Market Microstructure, Temporal Causality & Execution Integrity (`feat/RIFT-M5-microstructure-integrity`, local-only)
+
+- **M5.0 (`adad762`, `08ed461`):** Adversarially audited the M4 exploratory prototype (`prototype_microstructure_checker.py`, preserved unmodified), confirming `19/19` weaknesses (`5` false PASS, `6` unqualified PASS, `3` false FAIL, `4` silent coercions, `1` misattribution).
+- **M5.1 (`a40c3ac`):** Verified 17 primary DOIs, regulatory standards (RTS 25, Reg NMS 610), protocol specs (ITCH 5.0, CME Globex, FIX 59/18), and simulator semantics; published per-invariant observability taxonomy.
+- **M5.2–M5.5 (`712a82f`):** Implemented isolated `MicroTrace v1-experimental` (`experiments/m5_microstructure/microtrace/`) with 24 typed events, `exchange`/`local` clocks, `INV-CAUS-01..04`, `INV-MKT-01..06`, `INV-QUE-01` (L3 MBO FIFO), `INV-QUE-02` (L2 partial identification) + optional Z3 `QF_LRA` feasibility (`4/4` SAT/UNSAT) + `11/11` regression tests covering all `W01..W18`.
+- **M5.6 (`3b23866`):** Ran 12 unique native scenarios (24 executions, 100% cross-process byte-identical) across isolated `HftBacktest 2.4.4` and `NautilusTrader 1.231.0`, validating `liquidity_consumption` replay contrast and documenting HftBacktest continuous-time vs NautilusTrader tick-driven inflight latency semantics.
+- **M5.7–M5.8 (`4355125`):** Built structurally independent bounded reference checker + 18-op MicroTrace mutation registry + 7 synthetic regimes: `500/500` clean (`500/500` dual-oracle), `200/200` dual-clock translations, `450/450` mutations, `103,082.5 ev/s` on 10k bursty workload.
+- **M5.11 (`a8ea453`):** Audited upstream `nkaz001/hftbacktest` prior art, assembled & SHA-256-verified 21-file private M4 forensic package (`D:\Projetos\_artifacts\rift-bench\forensics\m4-evidence-package`), and wrote private unsent maintainer disclosure draft.
+- **M5.10 (`0a42dcc`, `d2ee2aa`):** Pre-registered and executed frozen M5 confirmatory evaluation (`9M` namespace): **10/10 gates PASS** (`3,900/3,900`, `0` FP/FN, `0` collisions, `0` escapes, Wilson 95% CI `[99.9016%, 100%]`, cross-process identical SHA-256 `14ef4758...` in `0.877 s`).
+- **M5.9:** Documented isolated research architecture in ADR-0007 and consolidated `docs/research/TECHNICAL_REPORT_M5.md` while keeping production `src/rift/` and zero-dep wheel completely unchanged.

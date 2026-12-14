@@ -43,40 +43,24 @@
 
 ---
 
-## M5 Checkpoint (Pause / Resume Point — 2026-12-14)
+## M5 Final Handoff (M5.0–M5.11 COMPLETED — Local Branch Only)
 
-- **Active branch:** `feat/RIFT-M5-microstructure-integrity` (local commits only — do **not** push or open PR without explicit authorization)
+- **Active branch:** `feat/RIFT-M5-microstructure-integrity` (**strictly local — NOT pushed pending owner authorization**)
 - **Base commit:** `feat/RIFT-M4-scientific-assurance` (`751246c66d68d81aaf068f16663f3918de69e143`, Draft PR #34)
-- **Baseline revalidation:** `286 passed, 13 subtests passed` (Python 3.12), M4 repro bundle `valid: true`, PRs #30–#34 untouched.
+- **Production core impact:** Zero modifications to `src/rift/`, `pyproject.toml`, `uv.lock`, or historical `CE-01/02/03`/`M2-02`/`M3`/`M4` evidence.
+- **All M5.0–M5.11 milestones completed:**
+  - `M5.0`: `19/19` M4 prototype weaknesses confirmed (`docs/research/M5_0_PROTOTYPE_AUDIT.md`).
+  - `M5.1`: 17 verified DOIs/specs + observability taxonomy (`docs/research/M5_1_MICROSTRUCTURE_LITERATURE_AND_TAXONOMY.md`).
+  - `M5.2–M5.5`: `MicroTrace v1-experimental` verifier + Z3 `QF_LRA` L2 queue feasibility (`11/11` tests, `4/4` Z3).
+  - `M5.6`: 12 native scenarios / 24 runs across `HftBacktest 2.4.4` and `NautilusTrader 1.231.0`, `100%` cross-process identical (`docs/research/M5_6_NATIVE_MICROSTRUCTURE_EXPERIMENTS.md`).
+  - `M5.7–M5.8`: Bounded reference model (`500/500` dual-oracle), `200/200` dual-clock translations, `450/450` 18-op mutations, `103,082.5 ev/s` on 10k bursty stream.
+  - `M5.9`: ADR-0007 (`docs/adr/0007-m5-microtrace-experimental-architecture.md`) & `docs/research/TECHNICAL_REPORT_M5.md`.
+  - `M5.10`: Frozen confirmatory evaluation (`9M` namespace, commit `d2ee2aa`): **10/10 gates PASS**, `3,900/3,900`, `0` FP/FN, `0` collisions, `0` escapes, cross-process SHA-256 `14ef4758...`.
+  - `M5.11`: 21-file SHA-256-verified private M4 HftBacktest forensic package (`D:\Projetos\_artifacts\rift-bench\forensics\m4-evidence-package`, `verified=True`) + unsent private disclosure draft (`docs/research/PRIVATE_HFTBACKTEST_DISCLOSURE_DRAFT.md`).
 
-### Completed So Far in M5
+### Next Concrete Action (Requires Owner Authorization)
 
-1. **M5.0 — Adversarial Prototype Audit (`adad762`, `08ed461`):**
-   - Preserved `experiments/m5_microstructure/prototype_microstructure_checker.py` unmodified.
-   - Created `experiments/m5_microstructure/m50_prototype_audit.py` and `docs/research/M5_0_PROTOTYPE_AUDIT.md`.
-   - Confirmed **19 / 19** hand-derived weaknesses (`5` false PASS, `6` unqualified PASS, `3` false FAIL, `4` silent coercions, `1` misattribution).
-   - Evidence saved to `D:\Projetos\_artifacts\rift-bench\m5\m50-audit\m50_prototype_audit.json`.
-2. **M5.1 — Primary Literature & Simulator Specs (DOIs Verified):**
-   - Verified primary DOIs and specifications ready for `docs/research/M5_1_MICROSTRUCTURE_LITERATURE_AND_TAXONOMY.md`:
-     - Huang, Lehalle & Rosenbaum, *JASA* 2015 (`10.1080/01621459.2014.982278`)
-     - Cont, Stoikov & Talreja, *Operations Research* 2010 (`10.1287/opre.1090.0780`)
-     - Cont, Kukanov & Stoikov, *Journal of Financial Econometrics* 2014 (`10.1093/jjfinec/nbt003`)
-     - Budish, Cramton & Shim, *QJE* 2015 (`10.1093/qje/qjv027`)
-     - Hasbrouck & Saar, *Journal of Financial Markets* 2013 (`10.1016/j.finmar.2013.05.003`)
-     - Lamport, *CACM* 1978 (`10.1145/359545.359563`)
-     - Manski, *Partial Identification of Probability Distributions*, Springer 2003 (`10.1007/b97478`)
-     - MiFID II RTS 25 — Commission Delegated Regulation `(EU) 2017/574` (100 µs UTC / 1 µs granularity)
-     - SEC Regulation NMS Rule 610 (Release No. `34-51808`, locked/crossed markets)
-     - Nasdaq TotalView-ITCH 5.0 (`A/F/E/C/X/D/U`), CME Globex FIFO / Pro-Rata / TOP matching & priority-loss rules, FIX Tag 59 (`GTC/IOC/FOK`) & Tag 18 (`6=Participate don't initiate`)
-     - HftBacktest (`exch_ts`/`local_ts`, `ConstantLatency`/`IntpOrderLatency`, `PowerProbQueueModel`/`L3FIFOQueueModel`) and NautilusTrader (`ts_event`/`ts_init`, `LatencyModel`/`FillModel`, `liquidity_consumption`, `L2_MBP`/`L3_MBO`)
-     - Free data license audit: LOBSTER (academic waiver, non-commercial, no redistribution), Tardis.dev (1st-of-month free CSV samples), Binance Vision (`CC BY-NC-SA 4.0`, non-commercial only)
-3. **M5.2 — MicroTrace v1-experimental Contract (In Progress):**
-   - Implemented strict contract parser in `experiments/m5_microstructure/microtrace/contract.py` (`SCHEMA_ID = "rift.microtrace/1-experimental"`, 24 typed events across explicit `exchange`/`local` clock domains, strict int timestamps/sequences, exact `Fraction` parsing, explicit semantics flags, dangling-reference tracking).
+1. Review `feat/RIFT-M5-microstructure-integrity` locally (`docs/research/TECHNICAL_REPORT_M5.md`).
+2. Upon owner authorization, push `feat/RIFT-M5-microstructure-integrity` to private `origin` and open a Draft PR targeting `feat/RIFT-M4-scientific-assurance`.
+3. Upstream disclosure of `DISC-HFT-01/02/03` remains strictly blocked pending explicit owner authorization.
 
-### Resume Plan (Next Steps)
-
-1. **M5.1 doc:** Write `docs/research/M5_1_MICROSTRUCTURE_LITERATURE_AND_TAXONOMY.md` (literature matrix + per-invariant observability taxonomy).
-2. **M5.2–M5.5 implementation:** Implement `experiments/m5_microstructure/microtrace/verifier.py` (causal DAG, information availability / look-ahead checks, capability-qualified book/execution invariants, MBO exact queue & L2 partial-identification bounds + optional Z3 feasibility check) + `tests/unit/test_microtrace.py` regressing all 19 M5.0 weaknesses (`W01..W18`).
-3. **M5.6:** Run controlled native experiments on isolated `HftBacktest 2.4.4` and `NautilusTrader 1.231.0` environments (feed/order latency, sweeps, IOC/FOK, queue models, cancel races, replay vs `liquidity_consumption`).
-4. **M5.7–M5.8:** Bounded independent reference model, microstructure mutation registry, and realistic deterministic synthetic workloads.
-5. **M5.9–M5.11:** End-to-end architecture + ADR-0007, frozen M5 evaluation protocol & execution, private M4 HftBacktest forensic evidence package (`D:\Projetos\_artifacts\rift-bench\forensics\m4-evidence-package\`) + private maintainer disclosure draft (not sent), M5 technical report, and full Python 3.12/3.13 validation (keeping branch local until push authorization).
