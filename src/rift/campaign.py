@@ -462,6 +462,8 @@ def _compute_task_fingerprint(task: dict[str, Any], code_id: dict[str, Any]) -> 
     elif ttype == "generated_metamorphic":
         payload["seed"] = task["seed"]
         payload["seed_bound_max"] = task.get("seed_bound_max")
+        payload["retry_stride"] = task.get("retry_stride", 1009)
+        payload["max_retries"] = task.get("max_retries", 20)
         payload["relation"] = task["relation"]
         payload["scenario_config"] = task.get("scenario_config", {})
         payload["scenarios_sha256"] = code_id["scenarios_sha256"]
@@ -582,7 +584,15 @@ def _build_tasks(
                     raise CampaignIntegrityError(
                         f"Cohort {cname!r} references unknown mutation_id: {mid!r}"
                     )
-            retry_stride = int(cohort.get("retry_stride", 1009))
+            if "retry_stride" in cohort:
+                retry_stride = int(cohort["retry_stride"])
+                if enforce_disjoint and retry_stride < count:
+                    raise CampaignIntegrityError(
+                        f"Cohort {cname!r} retry_stride={retry_stride} < count={count} "
+                        "can cause within-cohort seed collisions under enforce_disjoint_seeds"
+                    )
+            else:
+                retry_stride = max(1009, count) if enforce_disjoint else 1009
             max_retries = int(cohort.get("max_retries", 40))
             for i in range(count):
                 seed = start + i
@@ -621,6 +631,16 @@ def _build_tasks(
                     raise CampaignIntegrityError(
                         f"Cohort {cname!r} references unknown metamorphic relation: {rel!r}"
                     )
+            if "retry_stride" in cohort:
+                retry_stride = int(cohort["retry_stride"])
+                if enforce_disjoint and retry_stride < count:
+                    raise CampaignIntegrityError(
+                        f"Cohort {cname!r} retry_stride={retry_stride} < count={count} "
+                        "can cause within-cohort seed collisions under enforce_disjoint_seeds"
+                    )
+            else:
+                retry_stride = max(1009, count) if enforce_disjoint else 1009
+            max_retries = int(cohort.get("max_retries", 20))
             for i in range(count):
                 seed = start + i
                 rel = relations[i % len(relations)]
@@ -631,6 +651,8 @@ def _build_tasks(
                         "type": ctype,
                         "seed": seed,
                         "seed_bound_max": seed_end,
+                        "retry_stride": retry_stride,
+                        "max_retries": max_retries,
                         "relation": rel,
                         "expected_status": "PASS",
                         "scenario_config": cohort.get("scenario_config", {}),
@@ -795,10 +817,12 @@ def _execute_task(
             base = None
             trans = None
             rel_meta: dict[str, Any] = {}
+            stride = int(task.get("retry_stride", 1009))
+            max_retries = int(task.get("max_retries", 20))
             used_seed = task["seed"]
-            for offset in range(20):
+            for offset in range(max_retries):
                 _check_timeout()
-                cand_seed = task["seed"] + offset * 1009
+                cand_seed = task["seed"] + offset * stride
                 if bound_max is not None and cand_seed > bound_max:
                     break
                 cand_base = generate_qualified_run(cand_seed, cfg)

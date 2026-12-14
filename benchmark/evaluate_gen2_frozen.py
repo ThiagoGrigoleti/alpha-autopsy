@@ -68,7 +68,7 @@ def _wilson_95_ci(successes: int, total: int) -> dict[str, float]:
     }
 
 
-def _phase_generate(fixtures_dir: Path) -> None:
+def _phase_generate(fixtures_dir: Path, *, seed_base: int = 5_000_000) -> None:
     """Subprocess A: generate frozen unlabeled Capture v1 fixtures + sealed labels."""
     fixtures_dir.mkdir(parents=True, exist_ok=True)
     ood_runs: dict[str, Any] = {}
@@ -76,15 +76,17 @@ def _phase_generate(fixtures_dir: Path) -> None:
     labels: dict[str, dict[str, str]] = {"ood_clean": {}, "subtle_faults": {}}
     consumed_seeds: list[dict[str, Any]] = []
 
+    ood_start = seed_base + 100_000
+    subtle_start = seed_base + 200_000
     for i in range(1000):
-        seed = 5_100_000 + i
+        seed = ood_start + i
         sname = f"ood_clean_{seed}"
         ood_runs[sname] = generate_ood_clean_run(seed)
         labels["ood_clean"][sname] = "PASS"
         consumed_seeds.append({"cohort": "gen2_ood_independent_clean", "seed": seed})
 
     for i in range(1000):
-        seed = 5_200_000 + i
+        seed = subtle_start + i
         fid = SUBTLE_FAULT_IDS[i % len(SUBTLE_FAULT_IDS)]
         sname = f"subtle_{seed}_{fid}"
         run, exp = generate_subtle_fault_run(seed, fid)
@@ -95,10 +97,10 @@ def _phase_generate(fixtures_dir: Path) -> None:
         )
 
     ood_bytes = wrap_capture(
-        ood_runs, engine="ood-epoch-generator", version="2.0", seed=5_100_000
+        ood_runs, engine="ood-epoch-generator", version="2.0", seed=ood_start
     )
     subtle_bytes = wrap_capture(
-        subtle_runs, engine="ood-subtle-generator", version="2.0", seed=5_200_000
+        subtle_runs, engine="ood-subtle-generator", version="2.0", seed=subtle_start
     )
 
     (fixtures_dir / "unlabeled_ood_clean.json").write_bytes(ood_bytes)
@@ -241,7 +243,11 @@ def _heldout_v2_minimization(
 
 
 def _audit_consumed_seeds(
-    ckpt_path: Path, ood_seeds_path: Path, min_info: dict[str, Any]
+    ckpt_path: Path,
+    ood_seeds_path: Path,
+    min_info: dict[str, Any],
+    *,
+    seed_base: int = 5_000_000,
 ) -> dict[str, Any]:
     rows = [
         json.loads(line)
@@ -257,7 +263,9 @@ def _audit_consumed_seeds(
 
     counts = Counter(s for s, _ in all_used)
     collisions = {s: c for s, c in counts.items() if c > 1}
-    out_of_partition = [s for s, _ in all_used if not (5_000_000 <= s <= 5_999_999)]
+    out_of_partition = [
+        s for s, _ in all_used if not (seed_base <= s <= seed_base + 999_999)
+    ]
     return {
         "total_consumed_seeds": len(all_used),
         "unique_consumed_seeds": len(counts),
@@ -278,10 +286,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--config", type=Path, default=ROOT / "benchmark/frozen_eval_m4_gen2.json"
     )
+    parser.add_argument("--seed-base", type=int, default=5_000_000)
     args = parser.parse_args(argv)
 
     if args.mode == "generate":
-        _phase_generate(args.output)
+        _phase_generate(args.output, seed_base=args.seed_base)
         return 0
     if args.mode == "blind_eval":
         _phase_blind_eval(
@@ -296,7 +305,16 @@ def main(argv: list[str] | None = None) -> int:
     print(
         "=== 1. Subprocess A: Generating Frozen Unlabeled OOD & Subtle-Fault Fixtures (N=2,000) ==="
     )
-    _run_self(["--mode", "generate", "--output", str(args.output / "fixtures")])
+    _run_self(
+        [
+            "--mode",
+            "generate",
+            "--output",
+            str(args.output / "fixtures"),
+            "--seed-base",
+            str(args.seed_base),
+        ]
+    )
 
     # 2. Separate Process B: blind evaluation (never reads sealed_expected_labels.json)
     print("=== 2. Subprocess B: Blind Verification of Unlabeled Fixtures ===")
@@ -360,15 +378,19 @@ def main(argv: list[str] | None = None) -> int:
     s_crash = run_campaign(args.config, out_crash, workers=2, resume=True)
     art_crash = verify_campaign_artifacts(out_crash)
 
-    # 4. Held-out v2 minimization (N=105, seeds 5_700_000..5_799_999)
+    # 4. Held-out v2 minimization (N=105, seeds seed_base+700_000..seed_base+799_999)
     print("=== 4. Held-Out v2 Discrepancy Minimization (N=105) ===")
-    min_eval = _heldout_v2_minimization()
+    min_eval = _heldout_v2_minimization(
+        seed_start=args.seed_base + 700_000,
+        seed_end=args.seed_base + 799_999,
+    )
 
     # 5. Complete consumed-seed & zero-collision audit
     seed_audit = _audit_consumed_seeds(
         out_w1 / "checkpoint.jsonl",
         args.output / "fixtures/ood_consumed_seeds.json",
         min_eval,
+        seed_base=args.seed_base,
     )
 
     total_tasks_all = (

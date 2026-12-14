@@ -54,3 +54,16 @@ Sample sizes are chosen for exact Wilson 95% binomial confidence bounds rather t
 - `G8`: Zero consumed-seed collisions and zero partition escapes across all consumed seeds
 - `G9`: Identical `canonical_results_sha256` across `workers=1`, `workers=4`, and crash-truncated resume, with `verify_campaign_artifacts` passing on all 3 runs
 - `G10`: `105/105` held-out v2 `discrepancy`-mode signature preservation during minimization
+
+---
+
+## Revision 2 Addendum (Pre-Registered After Rev 1 G8 Defect Discovery)
+
+Execution of Revision 1 (commit `50663e5`, namespace `5_000_000..5_999_999`) achieved `6,450 / 6,450` verdict accuracy (`0` incorrect conclusive verdicts) and passed 9/10 gates, but **failed Gate `G8`** due to **1 within-cohort seed collision**:
+- `gen2_fail_mutations:seed_5300028:MUT-FILL-AFTER-CANCEL` advanced by `offset=1 * retry_stride=1009` to `used_seed = 5301037`, colliding with the base seed of `gen2_fail_mutations:seed_5301037:MUT-FILL-AFTER-REJECT` because `count = 1050 > retry_stride = 1009`.
+
+Per the scientific protocol, Revision 1's artifacts (`frozen-eval-m4-gen2`) are **preserved unmodified**. The root cause was fixed in `src/rift/campaign.py` (enforcing `retry_stride >= count` whenever `enforce_disjoint_seeds=True`, mathematically guaranteeing pairwise-disjoint residue classes modulo `retry_stride` across all tasks in a cohort), covered by unit regression tests, and **Revision 2** is pre-registered below on a fresh, strictly disjoint seed namespace `6_000_000..6_999_999`:
+
+- Config: `benchmark/frozen_eval_m4_gen2_rev2.json` (`retry_stride = 2003 > 1050`)
+- Namespace: `6_000_000..6_999_999` (disjoint from M3 dev `10_000..19_999`, M3 frozen `900_000..919_999`, M4.8 exploratory `2_000_000..2_999_999`, and Gen-2 Rev 1 `5_000_000..5_999_999`)
+- Acceptance gates `G1..G10` remain identical.

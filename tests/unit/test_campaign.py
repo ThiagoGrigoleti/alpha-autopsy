@@ -467,3 +467,65 @@ def test_campaign_report_and_verify_artifacts_cli_end_to_end(tmp_path):
     assert "RIFT-Bench Report: PASS" in format_report(
         {"status": "PASS", "reason": "ok"}, fmt="text"
     )
+
+
+def test_enforce_disjoint_seeds_auto_widens_retry_stride_above_count(tmp_path):
+    """Regression test for M4.8 Rev 1 finding: retry_stride >= count prevents within-cohort collisions."""
+    from rift.campaign import compute_code_identity, expand_campaign_tasks
+
+    cfg = {
+        "schema_version": 1,
+        "campaign_name": "wide-cohort-stride-check",
+        "enforce_disjoint_seeds": True,
+        "cohorts": [
+            {
+                "name": "large_mut",
+                "type": "generated_mutated",
+                "seed_start": 6000000,
+                "seed_end": 6099999,
+                "count": 1050,
+                "mutation_ids": ["MUT-FILL-AFTER-CANCEL", "MUT-FILL-AFTER-REJECT"],
+            },
+            {
+                "name": "large_meta",
+                "type": "generated_metamorphic",
+                "seed_start": 6100000,
+                "seed_end": 6199999,
+                "count": 1050,
+                "relations": ["affine_time"],
+            },
+        ],
+    }
+    tasks = expand_campaign_tasks(cfg, tmp_path, code_identity=compute_code_identity())
+    for t in tasks:
+        assert t["retry_stride"] >= 1050
+    # Verify pairwise disjointness of residue classes across first 5 retry offsets
+    all_candidates: set[int] = set()
+    for t in tasks:
+        for offset in range(5):
+            cand = t["seed"] + offset * t["retry_stride"]
+            assert cand not in all_candidates
+            all_candidates.add(cand)
+
+
+def test_enforce_disjoint_seeds_rejects_too_small_explicit_retry_stride(tmp_path):
+    from rift.campaign import compute_code_identity, expand_campaign_tasks
+
+    cfg = {
+        "schema_version": 1,
+        "campaign_name": "bad-explicit-stride",
+        "enforce_disjoint_seeds": True,
+        "cohorts": [
+            {
+                "name": "mut",
+                "type": "generated_mutated",
+                "seed_start": 6000000,
+                "seed_end": 6099999,
+                "count": 150,
+                "retry_stride": 100,
+                "mutation_ids": ["MUT-DUP-FILL"],
+            }
+        ],
+    }
+    with pytest.raises(CampaignIntegrityError, match="retry_stride"):
+        expand_campaign_tasks(cfg, tmp_path, code_identity=compute_code_identity())
