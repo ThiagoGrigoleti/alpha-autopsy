@@ -5,7 +5,7 @@ from argparse import ArgumentParser
 from importlib.metadata import version
 from pathlib import Path
 
-from .campaign import format_report, run_campaign
+from .campaign import format_report, run_campaign, verify_campaign_artifacts
 from .conformance import verify_capture
 from .conformance.comparison import (
     compare_captures,
@@ -78,6 +78,19 @@ def main() -> int:
         action="store_true",
         help="Resume from existing checkpoint.jsonl in --output",
     )
+    campaign.add_argument(
+        "--task-timeout",
+        type=float,
+        default=None,
+        help="Optional per-task timeout in seconds",
+    )
+    verify_art = commands.add_parser(
+        "verify-artifacts",
+        help="Verify SHA-256 manifest, checkpoint checksums, and deduplicated artifacts",
+    )
+    verify_art.add_argument(
+        "--dir", required=True, type=Path, help="Campaign output directory to audit"
+    )
     rep_cmd = commands.add_parser(
         "report",
         help="Format a campaign, verify, or compare JSON report as text or markdown",
@@ -99,6 +112,13 @@ def main() -> int:
         parser.print_help()
         return 0
 
+    if args.command == "verify-artifacts":
+        import json
+
+        result = verify_campaign_artifacts(args.dir)
+        print(json.dumps(result, indent=2, sort_keys=True))
+        return 0 if result["valid"] else 1
+
     if args.command == "campaign":
         try:
             summary = run_campaign(
@@ -106,6 +126,7 @@ def main() -> int:
                 args.output,
                 workers=args.workers,
                 resume=args.resume,
+                task_timeout_sec=args.task_timeout,
             )
             description = format_report(summary, fmt="text")
         except (OSError, ValueError) as error:
