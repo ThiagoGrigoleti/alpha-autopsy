@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rift-bench.local/schemas/report_v1.schema.json",
+  "title": "RIFT-Bench Verification Report v1",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "tool_version",
+    "trace_sha256",
+    "status",
+    "reason",
+    "source",
+    "scenarios",
+    "assumptions"
+  ],
+  "properties": {
+    "schema_version": {"type": "integer", "const": 1},
+    "tool_version": {"type": "string", "minLength": 1},
+    "trace_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "status": {"type": "string", "enum": ["PASS", "FAIL", "INCONCLUSIVE", "INCOMPARABLE"]},
+    "reason": {"type": "string"},
+    "source": {"type": "object"},
+    "assumptions": {"type": "object"},
+    "scenarios": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["status", "reason"],
+        "properties": {
+          "status": {"type": "string", "enum": ["PASS", "FAIL", "INCONCLUSIVE", "INCOMPARABLE"]},
+          "reason": {"type": "string"},
+          "snapshots": {"type": "array", "items": {"type": "object"}},
+          "findings": {"type": "array", "items": {"type": "object"}},
+          "coverage": {"type": "array", "items": {"type": "string"}},
+          "unavailable": {"type": "array", "items": {"type": "string"}},
+          "record": {"type": "object"}
+        }
+      }
+    }
+  }
+}
