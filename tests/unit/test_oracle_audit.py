@@ -830,6 +830,78 @@ def test_huge_integer_in_json_rejected_gracefully():
     assert report["status"] == "INCONCLUSIVE"
 
 
+def test_reconciled_single_fill_overfill_fails_lifecycle():
+    """Kills SWM-04: even if checkpoint actuals match the overfilled qty, overfill must FAIL."""
+    records = [
+        {"kind": "submit", "order": "o1", "ts_ns": 1, "side": 1, "qty": "2"},
+        {"kind": "accept", "order": "o1", "ts_ns": 2},
+        {
+            "kind": "fill",
+            "order": "o1",
+            "id": "f1",
+            "ts_ns": 3,
+            "event_ns": 3,
+            "side": 1,
+            "qty": "3",
+            "price": "100",
+            "fee": "0",
+            "currency": "USD",
+        },
+        {
+            "kind": "checkpoint",
+            "id": "end",
+            "ts_ns": 4,
+            "actual": {
+                "position": "3",
+                "gross_flow": "-300",
+                "fees": "0",
+                "realized_gross": "0",
+                "realized_net": "0",
+                "orders": {"o1": {"state": "PARTIAL", "executed": "3"}},
+            },
+        },
+    ]
+    prod, ref = _assert_both_agree(_make_run(records, ["end"]), "FAIL")
+    assert prod["reason"] == "Order overfilled"
+    assert ref["reason"] == "Order overfilled"
+
+
+def test_future_event_ns_qualified_by_contract_before_basis_incomparability():
+    """Kills SWM-18: contract-layer clock validation rejects event_ns > ts_ns before basis check."""
+    records = [
+        {"kind": "submit", "order": "o1", "ts_ns": 1, "side": 1, "qty": "1"},
+        {
+            "kind": "fill",
+            "order": "o1",
+            "id": "f1",
+            "ts_ns": 2,
+            "event_ns": 5,
+            "side": 1,
+            "qty": "1",
+            "price": "100",
+            "fee": "0",
+            "currency": "USD",
+        },
+        {
+            "kind": "checkpoint",
+            "id": "end",
+            "ts_ns": 6,
+            "actual": {
+                "position": "1",
+                "gross_flow": "-100",
+                "fees": "0",
+                "realized_gross": "0",
+                "realized_net": "0",
+                "orders": {"o1": {"state": "FILLED", "executed": "1"}},
+            },
+        },
+    ]
+    run = _make_run(records, ["end"])
+    run["basis"] = "linear_fifo"
+    prod, _ = _assert_both_agree(run, "INCONCLUSIVE")
+    assert "event_ns <= ts_ns" in prod["reason"]
+
+
 # ---------------------------------------------------------------------------
 # 6. Full agreement on all preserved CE-02 and CE-03 captures and mutations
 # ---------------------------------------------------------------------------
