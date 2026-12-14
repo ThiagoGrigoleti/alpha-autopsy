@@ -71,8 +71,10 @@ def _fill(
 CASES: list[tuple[str, str, dict[str, Any], str, str]] = [
     (
         "W01-info-availability",
-        "Quote exchange event at 100 delivered locally at 150; decision/submit at 125 "
-        "references it. Event time precedes decision but information was NOT available.",
+        (
+            "Quote exchange event at 100 delivered locally at 150; decision/submit at 125 "
+            "references it. Event time precedes decision but information was NOT available."
+        ),
         {
             "records": [
                 _l2(obs=150, exe=100),
@@ -84,8 +86,10 @@ CASES: list[tuple[str, str, dict[str, Any], str, str]] = [
     ),
     (
         "W01b-records-in-local-order",
-        "Same as W01 but records emitted in local-time order (submit first). With no "
-        "observation regression to trip over, the information dependency goes undetected.",
+        (
+            "Same as W01 but records emitted in local-time order (submit first). With no "
+            "observation regression to trip over, the information dependency goes undetected."
+        ),
         {
             "records": [
                 _sub(obs=125, signal_quote_event_ns=100),
@@ -97,8 +101,10 @@ CASES: list[tuple[str, str, dict[str, Any], str, str]] = [
     ),
     (
         "W02-quote-ids-unused",
-        "Submit references a quote event timestamp that never appears in the trace. "
-        "Unknown reference cannot establish availability; must not PASS.",
+        (
+            "Submit references a quote event timestamp that never appears in the trace. "
+            "Unknown reference cannot establish availability; must not PASS."
+        ),
         {
             "records": [
                 _l2(obs=1000, exe=900),
@@ -110,8 +116,10 @@ CASES: list[tuple[str, str, dict[str, Any], str, str]] = [
     ),
     (
         "W03-match-quote-unimplemented",
-        "Fill declares match_quote_event_ns AFTER its own exec_ns (documented INV-MKT-04 "
-        "sub-condition) - matching against a quote that did not yet exist.",
+        (
+            "Fill declares match_quote_event_ns AFTER its own exec_ns (documented INV-MKT-04 "
+            "sub-condition) - matching against a quote that did not yet exist."
+        ),
         {
             "records": [
                 _l2(obs=1000, exe=900),
@@ -138,8 +146,10 @@ CASES: list[tuple[str, str, dict[str, Any], str, str]] = [
     ),
     (
         "W06-float-timestamp-truncation",
-        "Float timestamps silently truncated by int(): 1299.9 -> 1299 changes ordering "
-        "semantics without diagnosis.",
+        (
+            "Float timestamps silently truncated by int(): 1299.9 -> 1299 changes ordering "
+            "semantics without diagnosis."
+        ),
         {
             "records": [
                 _l2(1000, 900),
@@ -160,18 +170,22 @@ CASES: list[tuple[str, str, dict[str, Any], str, str]] = [
     ),
     (
         "W08-negative-fill-qty",
-        "Negative fill quantity accepted; also INCREASES displayed depth in the "
-        "depletion bookkeeping.",
+        (
+            "Negative fill quantity accepted; also INCREASES displayed depth in the "
+            "depletion bookkeeping."
+        ),
         {"records": [_l2(1000, 900), _sub(obs=1100), _fill(qty="-3")]},
         "INCOMPARABLE",
         "silent_coercion",
     ),
     (
         "W09-replay-depth-false-fail",
-        "Historical immutable replay with no market-impact model: two independent "
-        "simulated taker orders each fill 6 at a displayed ask of 10. Under replay the "
-        "simulated fills do not consume shared historical liquidity, so a depth "
-        "violation cannot be asserted.",
+        (
+            "Historical immutable replay with no market-impact model: two independent "
+            "simulated taker orders each fill 6 at a displayed ask of 10. Under replay the "
+            "simulated fills do not consume shared historical liquidity, so a depth "
+            "violation cannot be asserted."
+        ),
         {
             "records": [
                 _l2(1000, 900),
@@ -186,8 +200,10 @@ CASES: list[tuple[str, str, dict[str, Any], str, str]] = [
     ),
     (
         "W10-crossed-book-auction",
-        "Crossed book during an opening auction (indicative uncrossing). Valid market "
-        "state; continuous-market ordering does not apply.",
+        (
+            "Crossed book during an opening auction (indicative uncrossing). Valid market "
+            "state; continuous-market ordering does not apply."
+        ),
         {
             "records": [
                 {**_l2(1000, 900, bid="102", ask="101"), "market_state": "AUCTION"}
@@ -198,8 +214,10 @@ CASES: list[tuple[str, str, dict[str, Any], str, str]] = [
     ),
     (
         "W11-locked-book-consolidated",
-        "Locked book (bid == ask) in a consolidated multi-venue feed. Locked markets can "
-        "transiently occur across venues / under feed skew.",
+        (
+            "Locked book (bid == ask) in a consolidated multi-venue feed. Locked markets can "
+            "transiently occur across venues / under feed skew."
+        ),
         {
             "records": [
                 {**_l2(1000, 900, bid="101", ask="101"), "book_scope": "consolidated"}
@@ -264,8 +282,10 @@ CASES: list[tuple[str, str, dict[str, Any], str, str]] = [
     ),
     (
         "W16-missing-exec-clock-defaults",
-        "Fill without exec_ns: prototype silently uses obs_ns as exchange time, which "
-        "then satisfies obs>=exec trivially and feeds the latency check.",
+        (
+            "Fill without exec_ns: prototype silently uses obs_ns as exchange time, which "
+            "then satisfies obs>=exec trivially and feeds the latency check."
+        ),
         {
             "records": [
                 _l2(1000, 900),
@@ -279,8 +299,10 @@ CASES: list[tuple[str, str, dict[str, Any], str, str]] = [
     ),
     (
         "W17-clock-domain-mixing",
-        "Latency check compares local submit clock with exchange exec clock under an "
-        "undeclared 10_000 ns clock offset; result is not interpretable.",
+        (
+            "Latency check compares local submit clock with exchange exec clock under an "
+            "undeclared 10_000 ns clock offset; result is not interpretable."
+        ),
         {
             "records": [
                 _l2(1000, 900),
@@ -314,7 +336,7 @@ def run_audit() -> dict[str, Any]:
                 "findings": [f["invariant"] for f in out["findings"]],
                 "abstentions": [a["invariant"] for a in out["abstentions"]],
             }
-        except Exception as exc:  # crash is itself an outcome
+        except Exception as exc:  # noqa: BLE001 - a crash is itself an audit outcome
             observed = f"EXCEPTION:{type(exc).__name__}"
             detail = {"error": str(exc)}
         # A FAIL for the wrong reason is still a defect (misattribution).
