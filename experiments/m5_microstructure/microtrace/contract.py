@@ -109,7 +109,7 @@ class ContractError(ValueError):
 
 def exact(val: Any, what: str) -> Fraction:
     """Parse an exact number; reject bool/float/non-canonical strings."""
-    if isinstance(val, bool) or isinstance(val, float):
+    if isinstance(val, bool | float):
         raise ContractError(f"{what}: non-exact numeric literal {val!r}")
     if isinstance(val, int):
         return Fraction(val)
@@ -327,9 +327,11 @@ def parse_trace(doc: Any) -> Trace:
                 raise ContractError(f"{ev.eid}: negative level qty")
             if "book_seq" in r:
                 strict_int(r["book_seq"], f"{ev.eid}.book_seq", minimum=0)
-        if et in ("mkt_trade", "mbo_exec", "mbo_cancel"):
-            if exact(r["qty"], f"{ev.eid}.qty") <= 0:
-                raise ContractError(f"{ev.eid}: qty must be > 0")
+        if (
+            et in ("mkt_trade", "mbo_exec", "mbo_cancel")
+            and exact(r["qty"], f"{ev.eid}.qty") <= 0
+        ):
+            raise ContractError(f"{ev.eid}: qty must be > 0")
         if et == "mbo_add":
             if r["side"] not in ("bid", "ask"):
                 raise ContractError(f"{ev.eid}: side must be bid|ask")
