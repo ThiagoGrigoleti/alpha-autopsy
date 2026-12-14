@@ -2,10 +2,10 @@
 
 ## Active State
 
-- **Current milestone:** M3.3 completed; starting M3.4 (Native adapter consolidation, differential audit, and native discrepancy discovery)
+- **Current milestone:** M3.4 completed; starting M3.5 (Campaign runner and frozen confirmatory evaluation)
 - **Active branch:** `feat/RIFT-M3-adversarial-conformance`
 - **Base branch and commit:** `origin/feat/RIFT-M2-02-controlled-cross-engine` (`6e7d9178b6c5745623883e0ffba73f7c06577289`, PR #32)
-- **Last validated commit:** M3.3 validated (260 passed, 2 skipped on Python 3.12; 6-entry counterexample corpus with 93.8%–97.2% reduction on noisy fixtures)
+- **Last validated commit:** M3.4 validated (270 passed, 0 skipped with live Backtrader; 3-engine live adversarial matrix repeatable byte-for-byte; live HftBacktest native DDmin 8 -> 3 commands)
 - **Local workspace path:** `D:\Projetos\alpha` (reused existing clean canonical clone of `https://github.com/ThiagoGrigoleti/alpha-autopsy.git` instead of creating a duplicate clone)
 - **External artifacts path:** `D:\Projetos\_artifacts\rift-bench`
 

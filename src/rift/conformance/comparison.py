@@ -13,6 +13,7 @@ _LIMIT = TOLERANCE
 _LIMITATIONS = [
     "This comparison does not establish causality or engine equivalence.",
     "No cross-clock comparisons are made.",
+    "Matching provenance metadata is caller-declared unless bound to an independent input manifest.",
 ]
 
 
@@ -91,8 +92,16 @@ def _aligned_differences(left, right):
     return differences
 
 
-def compare_captures(left: bytes, right: bytes, *, scenario: str) -> dict:
-    ctx, pair = qualify(left, right, scenario)
+def compare_captures(
+    left: bytes,
+    right: bytes,
+    *,
+    scenario: str,
+    expected_input_sha256: str | None = None,
+) -> dict:
+    ctx, pair = qualify(
+        left, right, scenario, expected_input_sha256=expected_input_sha256
+    )
     report = dict(
         ctx,
         schema_version=1,
@@ -154,9 +163,11 @@ def describe_comparison(report: dict) -> str:
             [
                 f"Status: {report['status']}",
                 f"Reason: {report['reason']}",
+                f"Model contrast: {report.get('model_contrast', False)}",
                 f"First divergence: {divergence}",
                 *(
-                    f"{side} trace SHA-256: {report['inputs'][side]['trace_sha256']}"
+                    f"{side} ({report['inputs'][side]['status']}) trace SHA-256: "
+                    f"{report['inputs'][side]['trace_sha256']}"
                     for side in ("left", "right")
                 ),
                 *report["limitations"],
