@@ -13,7 +13,12 @@ from .conformance.comparison import (
     write_comparison,
 )
 from .conformance.report import describe, write_report
-from .minimizer import describe_minimized, minimize_capture, write_minimized
+from .minimizer import (
+    TRACE_MINIMIZER_MODES,
+    describe_minimized,
+    minimize_capture,
+    write_minimized,
+)
 
 
 def main() -> int:
@@ -56,6 +61,12 @@ def main() -> int:
         type=int,
         default=2000,
         help="Maximum verifier evaluations during reduction",
+    )
+    minimize.add_argument(
+        "--mode",
+        choices=TRACE_MINIMIZER_MODES,
+        default="discrepancy",
+        help="Signature preservation mode (default: discrepancy)",
     )
     campaign = commands.add_parser(
         "campaign",
@@ -164,6 +175,7 @@ def main() -> int:
                 args.trace.read_bytes(),
                 scenario=args.scenario,
                 max_evals=args.max_evals,
+                mode=args.mode,
             )
             description = describe_minimized(meta)
             if args.output is not None:

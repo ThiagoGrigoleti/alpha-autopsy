@@ -12,7 +12,10 @@ from unittest.mock import patch
 from rift import cli
 from rift.conformance import verify_capture, verify_run
 from rift.minimizer import (
+    PRESERVATION_MODES,
+    classify_verdict,
     extract_signature,
+    extract_signature_v1,
     minimize_capture,
     minimize_native_commands,
     minimize_run,
@@ -424,3 +427,246 @@ def test_cli_minimize_writes_verified_artifacts_and_reproduces(tmp_path):
         ],
     ):
         assert cli.main() == 1
+
+
+# ---------------------------------------------------------------------------
+# M4.3 — Adversarial Failure Signature Fidelity & Diagnostic Semantics Tests
+# ---------------------------------------------------------------------------
+
+
+def _minimal_cp(ts: int, cid: str = "end", **actual_overrides) -> dict:
+    actual = {
+        "position": "0",
+        "gross_flow": "0",
+        "fees": "0",
+        "realized_gross": "0",
+        "realized_net": "0",
+        "orders": {},
+        **actual_overrides,
+    }
+    return {"kind": "checkpoint", "id": cid, "ts_ns": ts, "actual": actual}
+
+
+def test_v2_signatures_distinguish_different_order_ids_and_fill_ids():
+    """Adversarial pairs 1 & 2: distinct order IDs and distinct fill IDs collide in v1, separated in v2 entity+."""
+    run_a = {
+        "basis": "linear_average_cost",
+        "multiplier": "1",
+        "currency": "USD",
+        "coverage": [],
+        "checkpoints": ["end"],
+        "records": [
+            {"kind": "submit", "order": "ord_A", "ts_ns": 1, "side": 1, "qty": "2"},
+            {"kind": "accept", "order": "ord_A", "ts_ns": 2},
+            {"kind": "cancel_ack", "order": "ord_A", "ts_ns": 3},
+            _minimal_cp(4),
+        ],
+    }
+    run_b = deepcopy(run_a)
+    for r in run_b["records"]:
+        if r.get("order") == "ord_A":
+            r["order"] = "ord_B"
+    va, vb = verify_run(run_a), verify_run(run_b)
+    assert extract_signature_v1(va) == extract_signature_v1(vb)  # v1 collides!
+    assert extract_signature(va, mode="entity") != extract_signature(vb, mode="entity")
+
+    # Different fill IDs on the same order
+    f_a = {
+        "basis": "linear_average_cost",
+        "multiplier": "1",
+        "currency": "USD",
+        "coverage": [],
+        "checkpoints": ["end"],
+        "records": [
+            {"kind": "submit", "order": "o1", "ts_ns": 1, "side": 1, "qty": "2"},
+            {
+                "kind": "fill",
+                "order": "o1",
+                "id": "fill_alpha",
+                "ts_ns": 2,
+                "event_ns": 2,
+                "side": 1,
+                "qty": "5",
+                "price": "10",
+                "fee": "0",
+                "currency": "USD",
+            },
+            _minimal_cp(3),
+        ],
+    }
+    f_b = deepcopy(f_a)
+    f_b["records"][1]["id"] = "fill_beta"
+    vfa, vfb = verify_run(f_a), verify_run(f_b)
+    assert extract_signature_v1(vfa) == extract_signature_v1(vfb)  # v1 collides!
+    assert extract_signature(vfa, mode="entity") != extract_signature(
+        vfb, mode="entity"
+    )
+
+
+def test_v2_signatures_distinguish_multiple_violations_and_discrepancy_magnitudes():
+    """Adversarial pairs 3, 6 & 7: simultaneous accounting faults, magnitude shifts, and multi-cp evidence."""
+    base = generate_qualified_run(
+        10_801,
+        ScenarioConfig(
+            min_orders=3, max_orders=4, min_checkpoints=2, max_checkpoints=2
+        ),
+    )
+    three_faults = deepcopy(base)
+    one_fault_diff_mag = deepcopy(base)
+    for rec in three_faults["records"]:
+        if rec["kind"] == "checkpoint":
+            rec["actual"]["position"] = "999"
+            rec["actual"]["gross_flow"] = "888"
+            rec["actual"]["fees"] = "777"
+            break
+    for rec in one_fault_diff_mag["records"]:
+        if rec["kind"] == "checkpoint":
+            rec["actual"]["position"] = "-12345"
+            break
+    v3, v1 = verify_run(three_faults), verify_run(one_fault_diff_mag)
+    assert extract_signature_v1(v3) == extract_signature_v1(v1)  # v1 collides!
+    assert extract_signature(v3, mode="invariant") != extract_signature(
+        v1, mode="invariant"
+    )
+
+    # Same single field (`position`) with different discrepancy magnitude
+    mag_a = deepcopy(base)
+    mag_b = deepcopy(base)
+    for rec in mag_a["records"]:
+        if rec["kind"] == "checkpoint":
+            rec["actual"]["position"] = "101"
+            break
+    for rec in mag_b["records"]:
+        if rec["kind"] == "checkpoint":
+            rec["actual"]["position"] = "202"
+            break
+    vma, vmb = verify_run(mag_a), verify_run(mag_b)
+    assert extract_signature(vma, mode="entity") == extract_signature(
+        vmb, mode="entity"
+    )
+    assert extract_signature(vma, mode="discrepancy") != extract_signature(
+        vmb, mode="discrepancy"
+    )
+
+    # Multi-checkpoint evidence:
+    # (a) Echoing same field (`position`) at cp2: discrepancy allows truncating echo, causal_witness distinguishes
+    multi_cp_echo = deepcopy(base)
+    multi_cp_one = deepcopy(base)
+    cps_echo = [r for r in multi_cp_echo["records"] if r["kind"] == "checkpoint"]
+    cps_one = [r for r in multi_cp_one["records"] if r["kind"] == "checkpoint"]
+    cps_echo[0]["actual"]["position"] = "500"
+    cps_echo[1]["actual"]["position"] = "500"
+    cps_one[0]["actual"]["position"] = "500"
+    ve_cp, vo_cp = verify_run(multi_cp_echo), verify_run(multi_cp_one)
+    assert extract_signature(ve_cp, mode="discrepancy") == extract_signature(
+        vo_cp, mode="discrepancy"
+    )
+    assert extract_signature(ve_cp, mode="causal_witness") != extract_signature(
+        vo_cp, mode="causal_witness"
+    )
+
+    # (b) Distinct new violation class (`fees`) at cp2: even `invariant`/`discrepancy` refuses to drop it!
+    multi_cp_new = deepcopy(base)
+    cps_new = [r for r in multi_cp_new["records"] if r["kind"] == "checkpoint"]
+    cps_new[0]["actual"]["position"] = "500"
+    cps_new[1]["actual"]["fees"] = "999"
+    vn_cp = verify_run(multi_cp_new)
+    assert extract_signature(vn_cp, mode="invariant") != extract_signature(
+        vo_cp, mode="invariant"
+    )
+
+
+def test_v2_classifier_refines_generic_reason_descriptions():
+    """Adversarial pair 8: generic 'Inconsistent fill side, price, or size' split into 3 distinct IDs."""
+
+    def _mk(side: int, qty: str, price: str) -> dict:
+        return {
+            "basis": "linear_average_cost",
+            "multiplier": "1",
+            "currency": "USD",
+            "coverage": [],
+            "checkpoints": ["end"],
+            "records": [
+                {"kind": "submit", "order": "o1", "ts_ns": 1, "side": 1, "qty": "5"},
+                {
+                    "kind": "fill",
+                    "order": "o1",
+                    "id": "f1",
+                    "ts_ns": 2,
+                    "event_ns": 2,
+                    "side": side,
+                    "qty": qty,
+                    "price": price,
+                    "fee": "0",
+                    "currency": "USD",
+                },
+                _minimal_cp(3),
+            ],
+        }
+
+    v_side = verify_run(_mk(-1, "1", "10"))
+    v_qty = verify_run(_mk(1, "0", "10"))
+    v_price = verify_run(_mk(1, "1", "-5"))
+    # Legacy v1 collapses all three under the identical generic reason!
+    assert (
+        extract_signature_v1(v_side)
+        == extract_signature_v1(v_qty)
+        == extract_signature_v1(v_price)
+    )
+    # Structured v2 classifier separates all three cleanly!
+    d_side = classify_verdict(v_side)["diagnostic_ids"]
+    d_qty = classify_verdict(v_qty)["diagnostic_ids"]
+    d_price = classify_verdict(v_price)["diagnostic_ids"]
+    assert d_side == ["DIAG-ORD-FILL-SIDE-MISMATCH"]
+    assert d_qty == ["DIAG-ORD-FILL-NONPOS-QTY"]
+    assert d_price == ["DIAG-ORD-FILL-NONPOS-PRICE"]
+    assert len({tuple(d_side), tuple(d_qty), tuple(d_price)}) == 3
+
+
+def test_minimizer_entity_mode_prevents_switching_between_duplicate_lifecycle_bugs():
+    """Adversarial pair 5: two orders with same lifecycle error; entity+ modes must keep the original failing order."""
+    run = {
+        "basis": "linear_average_cost",
+        "multiplier": "1",
+        "currency": "USD",
+        "coverage": [],
+        "checkpoints": ["end"],
+        "records": [
+            {"kind": "submit", "order": "ord_B", "ts_ns": 1, "side": 1, "qty": "2"},
+            {"kind": "accept", "order": "ord_B", "ts_ns": 2},
+            {"kind": "submit", "order": "ord_A", "ts_ns": 3, "side": 1, "qty": "2"},
+            {"kind": "accept", "order": "ord_A", "ts_ns": 4},
+            {
+                "kind": "cancel_ack",
+                "order": "ord_A",
+                "ts_ns": 5,
+            },  # First violation: ord_A
+            {
+                "kind": "cancel_ack",
+                "order": "ord_B",
+                "ts_ns": 6,
+            },  # Second violation: ord_B
+            _minimal_cp(7),
+        ],
+    }
+    for mode in ("entity", "discrepancy", "causal_witness"):
+        res = minimize_run(run, mode=mode)
+        v_red = verify_run(res["reduced_run"])
+        assert v_red["status"] == "FAIL"
+        assert v_red["record"]["order"] == "ord_A"
+        assert extract_signature(v_red, mode=mode) == res["preserved_signature"]
+
+
+def test_all_five_preservation_modes_work_on_noisy_failure():
+    noisy = _make_noisy_checkpoint_failure()
+    for mode in PRESERVATION_MODES:
+        res = minimize_run(noisy, mode=mode)
+        assert res["preservation_mode"] == mode
+        v_red = verify_run(res["reduced_run"])
+        assert v_red["status"] == "FAIL"
+        assert extract_signature(v_red, mode=mode) == res["preserved_signature"]
+        # causal_witness keeps both fault_cp and post because both have findings!
+        if mode == "causal_witness":
+            assert set(res["reduced_run"]["checkpoints"]) == {"fault_cp", "post"}
+        else:
+            assert res["reduced_run"]["checkpoints"] == ["fault_cp"]
