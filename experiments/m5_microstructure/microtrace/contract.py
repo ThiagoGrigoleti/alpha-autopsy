@@ -26,6 +26,7 @@ EVENT_SPECS: dict[str, tuple[str, tuple[str, ...]]] = {
     "mkt_book": ("exchange", ("bids", "asks")),
     "mkt_delta": ("exchange", ("side", "px", "qty")),
     "mkt_trade": ("exchange", ("px", "qty")),
+    "mkt_bar": ("exchange", ("bar_open_t", "bar_close_t")),
     "mbo_add": ("exchange", ("ref", "side", "px", "qty")),
     "mbo_exec": ("exchange", ("ref", "qty")),
     "mbo_cancel": ("exchange", ("ref", "qty")),
@@ -54,6 +55,7 @@ MARKET_EVENT_TYPES = frozenset(
         "mkt_book",
         "mkt_delta",
         "mkt_trade",
+        "mkt_bar",
         "mbo_add",
         "mbo_exec",
         "mbo_cancel",
@@ -320,6 +322,11 @@ def parse_trace(doc: Any) -> Trace:
                 raise ContractError(f"{ev.eid}: invalid market_state {ms!r}")
             if "book_seq" in r:
                 strict_int(r["book_seq"], f"{ev.eid}.book_seq", minimum=0)
+        if et == "mkt_bar":
+            bo = strict_int(r["bar_open_t"], f"{ev.eid}.bar_open_t", minimum=0)
+            bc = strict_int(r["bar_close_t"], f"{ev.eid}.bar_close_t", minimum=0)
+            if bc < bo:
+                raise ContractError(f"{ev.eid}: bar_close_t ({bc}) < bar_open_t ({bo})")
         if et == "mkt_delta":
             if r["side"] not in ("bid", "ask"):
                 raise ContractError(f"{ev.eid}: side must be bid|ask")

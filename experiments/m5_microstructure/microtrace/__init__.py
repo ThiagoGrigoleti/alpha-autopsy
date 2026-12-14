@@ -12,5 +12,13 @@ from experiments.m5_microstructure.microtrace.contract import (
     Trace,
     parse_trace,
 )
+from experiments.m5_microstructure.microtrace.verifier import verify_microtrace
 
-__all__ = ["SCHEMA_ID", "ContractError", "Event", "Trace", "parse_trace"]
+__all__ = [
+    "SCHEMA_ID",
+    "ContractError",
+    "Event",
+    "Trace",
+    "parse_trace",
+    "verify_microtrace",
+]
