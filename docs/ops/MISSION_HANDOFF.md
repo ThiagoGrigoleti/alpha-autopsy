@@ -64,3 +64,16 @@
 2. Upon owner authorization, push `feat/RIFT-M5-microstructure-integrity` to private `origin` and open a Draft PR targeting `feat/RIFT-M4-scientific-assurance`.
 3. Upstream disclosure of `DISC-HFT-01/02/03` remains strictly blocked pending explicit owner authorization.
 
+
+
+---
+
+## M6 Final Handoff (M6.0–M6.12 COMPLETED — Local Branch Only)
+
+- **Active branch:** `feat/RIFT-M6-alpha-integrity` (**strictly local — NOT pushed pending owner authorization**)
+- **Base commit:** `feat/RIFT-M5-microstructure-integrity` (`2f1a453`, Draft PR #35: https://github.com/ThiagoGrigoleti/alpha-autopsy/pull/35)
+- **Production core impact:** Zero modifications to `src/rift/`, `pyproject.toml`, `uv.lock`, or historical M1–M5 artifacts.
+- **External artifacts (`D:\Projetos\_artifacts\rift-bench\m6\`):**
+  - `m66-native-impact/` — Live `HftBacktest 2.4.4` `DISC-HFT-01` & `DISC-HFT-03` strategy-level impact study + SHA-256 manifest
+  - `m610-frozen-eval/` — Pre-registered M6.10 frozen evaluation (`7/7` gates PASS, cross-process SHA-256 `443ede24...`) + M6.11 offline inline-SVG HTML report (`m6_researcher_report.html`)
+- **Next Concrete Action (Requires Owner Authorization):** Review `docs/research/TECHNICAL_REPORT_M6.md` and authorize pushing `feat/RIFT-M6-alpha-integrity` to private `origin` / opening Draft PR #36 targeting `feat/RIFT-M5-microstructure-integrity`.

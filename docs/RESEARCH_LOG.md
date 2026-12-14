@@ -77,3 +77,13 @@ For each study, record the question, target metric, hypothesis status, code and 
 - **M5.11 (`a8ea453`):** Audited upstream `nkaz001/hftbacktest` prior art, assembled & SHA-256-verified 21-file private M4 forensic package (`D:\Projetos\_artifacts\rift-bench\forensics\m4-evidence-package`), and wrote private unsent maintainer disclosure draft.
 - **M5.10 (`0a42dcc`, `d2ee2aa`):** Pre-registered and executed frozen M5 confirmatory evaluation (`9M` namespace): **10/10 gates PASS** (`3,900/3,900`, `0` FP/FN, `0` collisions, `0` escapes, Wilson 95% CI `[99.9016%, 100%]`, cross-process identical SHA-256 `14ef4758...` in `0.877 s`).
 - **M5.9:** Documented isolated research architecture in ADR-0007 and consolidated `docs/research/TECHNICAL_REPORT_M5.md` while keeping production `src/rift/` and zero-dep wheel completely unchanged.
+
+
+---
+
+## M6 — Strategy Robustness & Alpha Integrity (`feat/RIFT-M6-alpha-integrity`, local-only)
+
+- **M5 preserved:** Pushed `feat/RIFT-M5-microstructure-integrity` (`2f1a453`) and opened private Draft PR #35 targeting `feat/RIFT-M4-scientific-assurance`.
+- **M6.0–M6.1 (`0090ea7`):** Recorded ADR-0008 and verified 10 primary quantitative-robustness DOIs with validity/misleading conditions (`docs/research/M6_1_ROBUSTNESS_LITERATURE_AND_STATISTICS.md`).
+- **M6.2–M6.9 (`be02278`):** Built isolated CRN paired intervention engine, 7 frozen deterministic policies, exact attribution (`identity_error == 0.0`), reliability envelopes, dependent statistical suite (circular block bootstrap, DSR, Holm-Bonferroni, CSCV PBO), live native `HftBacktest 2.4.4` defect-impact study (`DISC-HFT-01` native `+$20` vs post-hoc `+$45` vs counterfactual `+$25` with risk-limit breach; `DISC-HFT-03` `+$19.75` / `-$30.25` bidirectional distortion on default `NoPartialFillExchange`), and `8/8` adversarial alpha integrity challenges (`ALPHA-CH-01..08`).
+- **M6.10–M6.12 (`fc1c477` + HEAD):** Pre-registered and executed frozen evaluation (`11M` namespace): **`7/7` gates PASS** (`40/40` controls, significant `+$2.87` non-additive latency×fee interaction, `8/8` challenges, `0` collisions/escapes, byte-identical cross-process SHA-256 `443ede24...`), generated offline inline-SVG HTML researcher report (`m6_researcher_report.html`), and authored `docs/research/TECHNICAL_REPORT_M6.md`.
