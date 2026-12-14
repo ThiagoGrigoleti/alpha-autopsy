@@ -5,6 +5,7 @@ from argparse import ArgumentParser
 from importlib.metadata import version
 from pathlib import Path
 
+from .campaign import format_report, run_campaign
 from .conformance import verify_capture
 from .conformance.comparison import (
     compare_captures,
@@ -56,9 +57,84 @@ def main() -> int:
         default=2000,
         help="Maximum verifier evaluations during reduction",
     )
+    campaign = commands.add_parser(
+        "campaign",
+        help="Execute a declarative, reproducible local verification campaign",
+    )
+    campaign.add_argument(
+        "--config", required=True, type=Path, help="Declarative campaign JSON config"
+    )
+    campaign.add_argument(
+        "--output", required=True, type=Path, help="Campaign output directory"
+    )
+    campaign.add_argument(
+        "--workers",
+        type=int,
+        default=1,
+        help="Bounded local worker count (1..4, default 1)",
+    )
+    campaign.add_argument(
+        "--resume",
+        action="store_true",
+        help="Resume from existing checkpoint.jsonl in --output",
+    )
+    rep_cmd = commands.add_parser(
+        "report",
+        help="Format a campaign, verify, or compare JSON report as text or markdown",
+    )
+    rep_cmd.add_argument(
+        "--input", required=True, type=Path, help="Input report JSON file"
+    )
+    rep_cmd.add_argument(
+        "--format",
+        choices=("text", "markdown"),
+        default="text",
+        help="Output format (default: text)",
+    )
+    rep_cmd.add_argument(
+        "--output", type=Path, help="Optional output file path instead of stdout"
+    )
     args = parser.parse_args()
     if args.command is None:
         parser.print_help()
+        return 0
+
+    if args.command == "campaign":
+        try:
+            summary = run_campaign(
+                args.config,
+                args.output,
+                workers=args.workers,
+                resume=args.resume,
+            )
+            description = format_report(summary, fmt="text")
+        except (OSError, ValueError) as error:
+            parser.exit(2, f"rift campaign: {error}\n")
+        encoding = sys.stdout.encoding or "utf-8"
+        print(
+            description.encode(encoding, errors="backslashreplace").decode(encoding),
+            end="",
+        )
+        return 0 if summary["failure_count"] == 0 else 1
+
+    if args.command == "report":
+        import json
+
+        try:
+            payload = json.loads(args.input.read_text(encoding="utf-8"))
+            rendered = format_report(payload, fmt=args.format)
+            if args.output is not None:
+                args.output.write_text(rendered, encoding="utf-8")
+            else:
+                encoding = sys.stdout.encoding or "utf-8"
+                print(
+                    rendered.encode(encoding, errors="backslashreplace").decode(
+                        encoding
+                    ),
+                    end="",
+                )
+        except (OSError, ValueError) as error:
+            parser.exit(2, f"rift report: {error}\n")
         return 0
 
     if args.command == "minimize":
