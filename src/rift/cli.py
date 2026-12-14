@@ -12,6 +12,7 @@ from .conformance.comparison import (
     write_comparison,
 )
 from .conformance.report import describe, write_report
+from .minimizer import describe_minimized, minimize_capture, write_minimized
 
 
 def main() -> int:
@@ -38,10 +39,46 @@ def main() -> int:
     compare.add_argument(
         "--output", type=Path, help="New directory for comparison artifacts"
     )
+    minimize = commands.add_parser(
+        "minimize",
+        help="Dependency-aware reduction of a failing Capture v1 scenario",
+    )
+    minimize.add_argument(
+        "--trace", required=True, type=Path, help="Input capture JSON"
+    )
+    minimize.add_argument("--scenario", required=True, help="Failing scenario name")
+    minimize.add_argument(
+        "--output", type=Path, help="New directory for reduced counterexample artifacts"
+    )
+    minimize.add_argument(
+        "--max-evals",
+        type=int,
+        default=2000,
+        help="Maximum verifier evaluations during reduction",
+    )
     args = parser.parse_args()
     if args.command is None:
         parser.print_help()
         return 0
+
+    if args.command == "minimize":
+        try:
+            meta, reduced_bytes = minimize_capture(
+                args.trace.read_bytes(),
+                scenario=args.scenario,
+                max_evals=args.max_evals,
+            )
+            description = describe_minimized(meta)
+            if args.output is not None:
+                write_minimized(args.output, meta, reduced_bytes)
+        except OSError as error:
+            parser.exit(2, f"rift minimize: {error}\n")
+        encoding = sys.stdout.encoding or "utf-8"
+        print(
+            description.encode(encoding, errors="backslashreplace").decode(encoding),
+            end="",
+        )
+        return 0 if meta["preserved_signature"].get("status") == "FAIL" else 2
 
     if args.command == "compare":
         try:
