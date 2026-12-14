@@ -39,3 +39,28 @@
 - **Issue #4 (License & Distribution):** Public release remains gated on an owner license decision and third-party notices.
 - **External Disclosure:** All M4 forensic dossiers (`DISC-HFT-01/02/03`), private candidate patches, and technical reports remain strictly private pending owner authorization.
 - **PR Stack Review:** Review PRs #30, #31, #32, #33, and the M4 Draft PR sequentially without force-pushing or merging into `main` until authorized.
+
+
+---
+
+## M5 Final Handoff (M5.0–M5.11 COMPLETED — Local Branch Only)
+
+- **Active branch:** `feat/RIFT-M5-microstructure-integrity` (**strictly local — NOT pushed pending owner authorization**)
+- **Base commit:** `feat/RIFT-M4-scientific-assurance` (`751246c66d68d81aaf068f16663f3918de69e143`, Draft PR #34)
+- **Production core impact:** Zero modifications to `src/rift/`, `pyproject.toml`, `uv.lock`, or historical `CE-01/02/03`/`M2-02`/`M3`/`M4` evidence.
+- **All M5.0–M5.11 milestones completed:**
+  - `M5.0`: `19/19` M4 prototype weaknesses confirmed (`docs/research/M5_0_PROTOTYPE_AUDIT.md`).
+  - `M5.1`: 17 verified DOIs/specs + observability taxonomy (`docs/research/M5_1_MICROSTRUCTURE_LITERATURE_AND_TAXONOMY.md`).
+  - `M5.2–M5.5`: `MicroTrace v1-experimental` verifier + Z3 `QF_LRA` L2 queue feasibility (`11/11` tests, `4/4` Z3).
+  - `M5.6`: 12 native scenarios / 24 runs across `HftBacktest 2.4.4` and `NautilusTrader 1.231.0`, `100%` cross-process identical (`docs/research/M5_6_NATIVE_MICROSTRUCTURE_EXPERIMENTS.md`).
+  - `M5.7–M5.8`: Bounded reference model (`500/500` dual-oracle), `200/200` dual-clock translations, `450/450` 18-op mutations, `103,082.5 ev/s` on 10k bursty stream.
+  - `M5.9`: ADR-0007 (`docs/adr/0007-m5-microtrace-experimental-architecture.md`) & `docs/research/TECHNICAL_REPORT_M5.md`.
+  - `M5.10`: Frozen confirmatory evaluation (`9M` namespace, commit `d2ee2aa`): **10/10 gates PASS**, `3,900/3,900`, `0` FP/FN, `0` collisions, `0` escapes, cross-process SHA-256 `14ef4758...`.
+  - `M5.11`: 21-file SHA-256-verified private M4 HftBacktest forensic package (`D:\Projetos\_artifacts\rift-bench\forensics\m4-evidence-package`, `verified=True`) + unsent private disclosure draft (`docs/research/PRIVATE_HFTBACKTEST_DISCLOSURE_DRAFT.md`).
+
+### Next Concrete Action (Requires Owner Authorization)
+
+1. Review `feat/RIFT-M5-microstructure-integrity` locally (`docs/research/TECHNICAL_REPORT_M5.md`).
+2. Upon owner authorization, push `feat/RIFT-M5-microstructure-integrity` to private `origin` and open a Draft PR targeting `feat/RIFT-M4-scientific-assurance`.
+3. Upstream disclosure of `DISC-HFT-01/02/03` remains strictly blocked pending explicit owner authorization.
+
