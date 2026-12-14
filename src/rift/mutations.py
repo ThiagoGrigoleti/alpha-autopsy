@@ -457,7 +457,7 @@ def _mut_mixed_instrument(run: dict[str, Any]) -> dict[str, Any] | None:
 
 
 # ---------------------------------------------------------------------------
-# Canonical Mutation Registry (34 operators)
+# Canonical Mutation Registry (35 operators)
 # ---------------------------------------------------------------------------
 
 MUTATION_REGISTRY: tuple[MutationSpec, ...] = (

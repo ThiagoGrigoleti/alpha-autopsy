@@ -2,51 +2,40 @@
 
 ## Active State
 
-- **Current milestone:** M3.0 through M3.6 **COMPLETED** (all milestones validated locally)
-- **Active branch:** `feat/RIFT-M3-adversarial-conformance` (local commits only; not pushed pending owner confirmation)
-- **Base branch and commit:** `origin/feat/RIFT-M2-02-controlled-cross-engine` (`6e7d9178b6c5745623883e0ffba73f7c06577289`, PR #32)
-- **Local workspace path:** `D:\Projetos\alpha` (reused existing clean canonical clone of `https://github.com/ThiagoGrigoleti/alpha-autopsy.git`)
-- **External artifacts path:** `D:\Projetos\_artifacts\rift-bench`
+- **Current milestone:** M4.0 through M4.9 **COMPLETED** (all milestones implemented, experimentally validated, and documented)
+- **Active branch:** `feat/RIFT-M4-scientific-assurance`
+- **Base branch and commit:** `feat/RIFT-M3-adversarial-conformance` (`f0cbc8daf70f88086b00c28d0186855e7587e1cf`, PR #33)
+- **Local workspace path:** `D:\Projetos\alpha` (canonical private repo `https://github.com/ThiagoGrigoleti/alpha-autopsy.git`)
+- **External artifacts path:** `D:\Projetos\_artifacts\rift-bench` (strictly outside canonical repo; includes upstream HftBacktest forensic source & private candidate patch)
 
-## Completed Milestones (M3.0–M3.6)
+## Completed Milestones (M4.0 – M4.9)
 
-1. **M3.0 — Baseline Recovery (`1c9e194`):** Verified clean ancestry `main (514e596)` -> PR #30 (`9d58594`) -> PR #31 (`629693b`) -> PR #32 (`6e7d917`), created `feat/RIFT-M3-adversarial-conformance`, recorded baseline manifest (`D:\Projetos\_artifacts\rift-bench\baseline\baseline-manifest.json`).
-2. **M3.1 — Oracle Audit & Reference Specification (`ec56d8f`):** Formalized `linear_average_cost`, `INV-ACC-07`, 9-state order FSM, stable invariant IDs, and 8 audit findings (`AUD-01..08`) in `docs/architecture/INVARIANT_CATALOG.md`; built structurally isolated functional lot-pool reference oracle (`tests/reference/reference_oracle.py`, zero `rift`/`experiments` imports verified via AST) and 94 analytical/FSM/tolerance/historical cross-check tests.
-3. **M3.2 — Stateful Fuzzing & Mutation Laboratory (`03c3959`):** Implemented stdlib-only scenario generator (`src/rift/scenarios.py`) with disjoint dev (`10_000+`) and frozen (`900_000+`) seed namespaces, 35-operator trace fault-injection registry (`src/rift/mutations.py`, `docs/research/FAULT_INJECTION_REGISTRY.md`), Hypothesis dual-oracle stateful & 7-relation metamorphic tests, 10,000-scenario development campaign (`10,000/10,000`, 0 failures, `722.7 scen/s`), and isolated 22-mutant verifier software mutation suite (`20/22 -> 22/22` killed after closing `SWM-04` overfill and `SWM-18` contract-clock test gaps).
-4. **M3.3 — Counterexample Minimization (`435b1e7`):** Implemented observation-faithful Capture v1 DDmin (`src/rift/minimizer.py`, `rift minimize`) preserving qualification and exact `FAIL` signatures, plus executable native-command DDmin (`minimize_native_commands`); built 6-entry verified corpus (`docs/research/COUNTEREXAMPLE_CORPUS.md`, 93.8%–97.2% reduction on noisy fixtures).
-5. **M3.4 — Native Adapters, Differential Hardening & Discrepancy Discovery (`50f7127`):** Added versioned engine capability manifest and subprocess runner (`src/rift/adapters/`, `docs/architecture/ENGINE_CAPABILITY_MATRIX.md`), hardened `rift compare` provenance coherence (`INV-DIFF-06`) and optional manifest hash binding, recorded `docs/adr/0005-adversarial-conformance-and-campaign-architecture.md`, and executed live isolated experiments across Backtrader `1.9.78.123` (5/5 PASS), NautilusTrader `1.231.0` (5/5 CASH PASS + 2/2 MARGIN 0 findings; documented `NETTING` `cache.positions()` vs `position_snapshots()` pitfall and `PositionSnapshot.id` UUID4 non-determinism), and HftBacktest `2.4.4` (confirmed short-side partial-cancel and non-coalesced multi-partial-then-full-fill accounting loss plus 8->3 live native DDmin) in `docs/research/PRIVATE_DISCREPANCY_DOSSIER.md`.
-6. **M3.5 — Campaign Runner & Frozen Confirmatory Evaluation (`c4e1c7a`, `ad35a95`):** Implemented stdlib-only local campaign runner (`src/rift/campaign.py`, `rift campaign`, `rift report`) with resume checkpoints and SHA-256 artifact deduplication; pre-registered `docs/research/EVALUATION_PROTOCOL.md` & `benchmark/frozen_eval_m3.json` before executing held-out seeds `900_000..904_999`. All 8 gates passed (`3,211/3,211` tasks matched, `0` incorrect conclusive verdicts, `3,200/3,200` dual-oracle agreement, `105/105` held-out minimizations with 89.25% mean reduction, cross-process identical canonical SHA-256 `4ce2d904...`, linear scaling 16.6k–19.0k rec/s up to 50k records at 20.7 MiB peak memory).
-7. **M3.6 — Engineering Hardening, Wheel Validation & Private Technical Report (HEAD):** Added JSON Draft 2020-12 schemas (`docs/architecture/schemas/`), hardening tests (`tests/unit/test_engineering_hardening.py`), updated quickstart (`examples/README.md`) and project state docs, verified clean offline `--no-deps` wheel installs outside the checkout on Python 3.12.13 and 3.13.5 (`Requires-Dist: []`, zero runtime dependencies), confirmed zero changes to historical CE-01/02/03/M2-02 evidence and 0 secret scan hits, and wrote `docs/research/TECHNICAL_REPORT_M3.md`.
+1. **M4.0 — Scientific Integrity Audit (`df3cd78`):** Audited M3 baseline claims and historical `frozen-eval-m3` checkpoint; recorded 10 prioritized findings (`M4-AUD-01..10`) and issued formal qualification on M3 frozen evaluation without altering historical artifacts (`docs/research/M4_0_SCIENTIFIC_INTEGRITY_AUDIT.md`).
+2. **M4.1 — Campaign Integrity & Crash-Consistent Execution (`70aec9f`, `962b5ea`, `988fa3d`):** Upgraded `src/rift/campaign.py` to v2 checkpoints with source-byte `compute_code_identity()`, semantic `task_fingerprint`, atomic writes, per-record `record_sha256`, truncated JSONL recovery, `rift verify-artifacts`, exact 7-relation metamorphic verification, bounded worker scheduling, enforced `task_timeout_sec`, and `retry_stride >= count` disjointness (`docs/architecture/CAMPAIGN_INTEGRITY.md`).
+3. **M4.2 — Formal Verification & Bounded Model Checking (`85df9f3`):** Added 3rd independent Epoch-Conservation oracle (`experiments/m4_formal/epoch_conservation_oracle.py`), explicit-state lifecycle BMC (`46` single + `121` interleaved states, `2,424` transitions), triple-oracle accounting BMC (`6,292` sequences + `1,296` metamorphic checks), and `6/6` unbounded single-step Z3 `QF_NRA` inductive proofs (`unsat`, `0` counterexamples; `docs/research/M4_2_FORMAL_VERIFICATION.md`).
+4. **M4.3 — Counterexample Fidelity & Structured Diagnostics (`90595ab`):** Implemented v2 structured `DIAG-*`/`INV-*` diagnostics and 5 preservation modes in `src/rift/minimizer.py` (`rift minimize --mode`), improving adversarial pair separation from `0/8` (`v1`) to `7/8` (`discrepancy`, `83.9%` mean reduction) and `8/8` (`causal_witness`, `78.4%` mean reduction; `docs/research/M4_3_COUNTEREXAMPLE_FIDELITY.md`).
+5. **M4.4 — HftBacktest Native Forensic Investigation (`7f555da`):** Built zero-RIFT standalone reproducer (`3/3` clean PASS, `8/8` defect FAIL), traced `a244a14` Rust sources to uncover **3 native defects** (`DISC-HFT-01` issue #316, `DISC-HFT-02` multi-level taker sweep/IOC partial loss, `DISC-HFT-03` rejected cancel/modify double-counting on both `PartialFillExchange` and default `NoPartialFillExchange`), ran controlled Rust patch interventions (`3/15 -> 7/15 [naive, 2 regressions] -> 15/15 [surgical]` + `22/22` upstream tests), and completed an 8-release PyPI bisect (`2.0.0–2.4.4`; `docs/research/M4_4_HFTBACKTEST_FORENSIC_DOSSIER.md`).
+6. **M4.5 — Expanded Native Adversarial Campaign (`ba5060b`):** Executed `105` unique declarative scenarios / `210` runs across Backtrader `1.9.78.123` (36), NautilusTrader `1.231.0` (36), and HftBacktest `2.4.4` (33), `100%` cross-process byte-identical, triaged with an 8-class taxonomy (`14` confirmed native defects in HftBacktest, `0` unexpected discrepancies in BT/NT; negative 4th-engine triage for ABIDES & LEAN; `docs/research/M4_5_NATIVE_ADVERSARIAL_CAMPAIGN.md`).
+7. **M4.6 — Numerical Robustness & Performance Engineering (`577e992`):** Enforced `DEFAULT_MAX_RATIONAL_BITS = 12_000` fail-safe (`INCONCLUSIVE`, never wrong verdict), accelerated dense checkpoints `4.31×` with `6.89×` less peak Python memory, and verified `999,997` records in `58.43 s` (`17,114 rec/s`, `678.01 MiB` actual Windows RSS; `docs/research/M4_6_NUMERICAL_ROBUSTNESS_AND_PERFORMANCE.md`).
+8. **M4.7 — Literature Positioning (`727ba8f`):** Verified 20 primary publications with DOIs and authored related-work matrix & contribution statement (`docs/research/M4_7_LITERATURE_AND_POSITIONING.md`).
+9. **M4.8 — Second-Generation Frozen Evaluation (`50663e5`, `988fa3d`, `27b47fd`):** Executed 100k exploratory stress (`99,336/99,336` applicable in `62.44 s`), preserved Rev 1 (`G8` caught 1 stride collision -> fixed at root cause), validated Rev 2 (`10/10` gates PASS, `6,450/6,450`, `0` collisions, `0` escapes, Wilson 95% CI `[99.9405%, 100%]`), and verified `22/22` SW mutant kills (`docs/research/FROZEN_EVALUATION_RESULTS_M4_GEN2.md`).
+10. **M4.9 — Practitioner Reproducibility & Technical Report:** Added zero-dependency offline HTML reporter (`rift report --format html`), single-command `benchmark/reproduce_m4.py` (`--profile core/full`, `--verify`), ADR-0006, and `docs/research/TECHNICAL_REPORT_M4.md`.
 
-## Final Validation Summary (Local CI-Equivalent)
+## External Evidence Locations (`D:\Projetos\_artifacts\rift-bench\`)
 
-- `uv lock --check`: **PASS**
-- `uv run --locked ruff check .` / `ruff format --check .`: **PASS** (`105 files already formatted`)
-- **Python 3.12.13** (`tests` + `ce01` + `ce02` + `ce03` live Backtrader + `m2_02`): **291 passed, 0 skipped, 13 subtests passed**
-- **Python 3.13.5** (`tests` + `m2_02`): **259 passed, 0 skipped, 13 subtests passed**
-- **Built wheel (`rift_bench-0.1.0a1-py3-none-any.whl`):** SHA-256 `1c67d4f20fcf2fde590c9932b63828c93745fef44e745c506c62bcd8157dfa6d` (`Requires-Dist: []`, 23 entries)
-- **Built sdist (`rift_bench-0.1.0a1.tar.gz`):** SHA-256 `dedc6482ead361b7465bedafceb478b2c5a803c7a29752bc3f9149c5e8575b1f`
-- **Clean offline wheel install outside checkout (Python 3.12 & 3.13):** `verify_clean=0`, `verify_fault=1`, `minimize=0`, `min_verify=1`, `report=0`
-- **Secret scan:** `0` hits
+- `m4-audit/` — M4.0 scientific integrity audit JSON
+- `formal/m42-run/` — M4.2 BMC + Z3 SMT JSON results
+- `counterexamples/m43-fidelity/` — M4.3 adversarial signature fidelity benchmark
+- `forensics/` — M4.4 external HftBacktest `a244a14` checkout (MIT), Phase A/C/D evidence, private `candidate_fix.patch`
+- `native-runs/m45-campaign/` — M4.5 105-scenario / 210-run raw native + normalized captures
+- `profiling/m46-{before,after}/` — M4.6 stress profiles up to 999,997 records
+- `campaigns/{m48-exploratory-100k,frozen-eval-m4-gen2,frozen-eval-m4-gen2-rev2,m48-sw-mutants}/` — M4.8 evaluation bundles
+- `m4-repro-bundle/` — M4.9 single-command reproducibility bundle + static HTML reports + verified SHA-256 manifest
+- `builds/m4-final/` — Final wheel & sdist + clean Python 3.12 & 3.13 offline install checks
 
-## Executed Experiments and Evidence Locations
+## Remaining Blockers & Owner Decisions
 
-- Baseline: `D:\Projetos\_artifacts\rift-bench\baseline\`
-- 10k Dev Campaign & 22 Software Mutants: `D:\Projetos\_artifacts\rift-bench\campaigns\m32-10k-dev\`, `m32-sw-mutants-v2\`
-- Frozen Confirmatory Evaluation: `D:\Projetos\_artifacts\rift-bench\campaigns\frozen-eval-m3\`
-- Counterexample Corpus: `D:\Projetos\_artifacts\rift-bench\counterexamples\m33-corpus\`
-- Live Native 3-Engine Runs & M2-02 Repro: `D:\Projetos\_artifacts\rift-bench\native-runs\m34-native-campaign-final\`, `m2-02-repro\`
-- Isolated Engine Venvs: `D:\Projetos\_artifacts\rift-bench\envs\{backtrader,nautilus,hftbacktest}\`
-- Final Builds & Clean Install Checks: `D:\Projetos\_artifacts\rift-bench\builds\m3-final\`, `clean-install-3.12\`, `clean-install-3.13\`
-
-## Remaining Blockers & Owner Decisions Required
-
-- **Issue #22 (Hosted CI):** GitHub Actions remains blocked by an account billing lock.
-- **Issue #4 (License & Distribution):** Public release remains blocked pending owner license decision and notices.
-- **Private Remote Backup / Draft PR:** Branch `feat/RIFT-M3-adversarial-conformance` is ready locally; push to private `origin` and open a draft PR targeting `feat/RIFT-M2-02-controlled-cross-engine` only after owner authorization.
-- **External Disclosure:** `docs/research/PRIVATE_DISCREPANCY_DOSSIER.md` and `docs/research/TECHNICAL_REPORT_M3.md` remain strictly private pending owner authorization.
-
-## Next Concrete Task (Post-Owner Review)
-
-1. Upon owner authorization, push `feat/RIFT-M3-adversarial-conformance` to private `origin` (`git push -u origin feat/RIFT-M3-adversarial-conformance`) and open a draft PR stacked on `feat/RIFT-M2-02-controlled-cross-engine`.
-2. Resolve issues #22 (hosted CI billing) and #4 (project license), then review stacked PRs #30–#32 and M3 in order.
+- **Issue #22 (Hosted CI):** GitHub Actions remains blocked by the repository billing lock (local CI-equivalent checks executed across Python 3.12 & 3.13).
+- **Issue #4 (License & Distribution):** Public release remains gated on an owner license decision and third-party notices.
+- **External Disclosure:** All M4 forensic dossiers (`DISC-HFT-01/02/03`), private candidate patches, and technical reports remain strictly private pending owner authorization.
+- **PR Stack Review:** Review PRs #30, #31, #32, #33, and the M4 Draft PR sequentially without force-pushing or merging into `main` until authorized.

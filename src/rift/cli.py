@@ -5,7 +5,7 @@ from argparse import ArgumentParser
 from importlib.metadata import version
 from pathlib import Path
 
-from .campaign import format_report, run_campaign
+from .campaign import format_report, run_campaign, verify_campaign_artifacts
 from .conformance import verify_capture
 from .conformance.comparison import (
     compare_captures,
@@ -13,7 +13,12 @@ from .conformance.comparison import (
     write_comparison,
 )
 from .conformance.report import describe, write_report
-from .minimizer import describe_minimized, minimize_capture, write_minimized
+from .minimizer import (
+    TRACE_MINIMIZER_MODES,
+    describe_minimized,
+    minimize_capture,
+    write_minimized,
+)
 
 
 def main() -> int:
@@ -57,6 +62,12 @@ def main() -> int:
         default=2000,
         help="Maximum verifier evaluations during reduction",
     )
+    minimize.add_argument(
+        "--mode",
+        choices=TRACE_MINIMIZER_MODES,
+        default="discrepancy",
+        help="Signature preservation mode (default: discrepancy)",
+    )
     campaign = commands.add_parser(
         "campaign",
         help="Execute a declarative, reproducible local verification campaign",
@@ -78,16 +89,29 @@ def main() -> int:
         action="store_true",
         help="Resume from existing checkpoint.jsonl in --output",
     )
+    campaign.add_argument(
+        "--task-timeout",
+        type=float,
+        default=None,
+        help="Optional per-task timeout in seconds",
+    )
+    verify_art = commands.add_parser(
+        "verify-artifacts",
+        help="Verify SHA-256 manifest, checkpoint checksums, and deduplicated artifacts",
+    )
+    verify_art.add_argument(
+        "--dir", required=True, type=Path, help="Campaign output directory to audit"
+    )
     rep_cmd = commands.add_parser(
         "report",
-        help="Format a campaign, verify, or compare JSON report as text or markdown",
+        help="Format a campaign, verify, minimizer, or native bundle JSON report as text, markdown, or static HTML",
     )
     rep_cmd.add_argument(
         "--input", required=True, type=Path, help="Input report JSON file"
     )
     rep_cmd.add_argument(
         "--format",
-        choices=("text", "markdown"),
+        choices=("text", "markdown", "html"),
         default="text",
         help="Output format (default: text)",
     )
@@ -99,6 +123,13 @@ def main() -> int:
         parser.print_help()
         return 0
 
+    if args.command == "verify-artifacts":
+        import json
+
+        result = verify_campaign_artifacts(args.dir)
+        print(json.dumps(result, indent=2, sort_keys=True))
+        return 0 if result["valid"] else 1
+
     if args.command == "campaign":
         try:
             summary = run_campaign(
@@ -106,6 +137,7 @@ def main() -> int:
                 args.output,
                 workers=args.workers,
                 resume=args.resume,
+                task_timeout_sec=args.task_timeout,
             )
             description = format_report(summary, fmt="text")
         except (OSError, ValueError) as error:
@@ -143,6 +175,7 @@ def main() -> int:
                 args.trace.read_bytes(),
                 scenario=args.scenario,
                 max_evals=args.max_evals,
+                mode=args.mode,
             )
             description = describe_minimized(meta)
             if args.output is not None:

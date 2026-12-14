@@ -8,6 +8,8 @@
     "schema_version": {"type": "integer", "const": 1},
     "name": {"type": "string", "minLength": 1},
     "seed_namespace": {"type": "string"},
+    "enforce_disjoint_seeds": {"type": "boolean"},
+    "task_timeout_sec": {"type": "number", "exclusiveMinimum": 0},
     "adapter_capability_filter": {
       "type": "object",
       "properties": {
@@ -43,13 +45,24 @@
             ]
           },
           "seed_start": {"type": "integer"},
+          "seed_end": {"type": "integer"},
+          "retry_stride": {"type": "integer", "minimum": 1},
+          "max_retries": {"type": "integer", "minimum": 1},
           "count": {"type": "integer", "minimum": 1},
           "mutation_ids": {"type": "array", "items": {"type": "string"}},
           "relations": {
             "type": "array",
             "items": {
               "type": "string",
-              "enum": ["affine_time", "qty_fee_scale", "sign_reflection"]
+              "enum": [
+                "affine_time",
+                "qty_fee_scale",
+                "sign_reflection",
+                "fill_splitting",
+                "fee_repartition",
+                "multiplier_fee_scale",
+                "rejected_order_insert"
+              ]
             }
           },
           "minimize": {"type": "boolean"},

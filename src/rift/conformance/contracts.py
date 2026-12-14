@@ -24,6 +24,7 @@ NUMBER_LIMIT = 256
 EXACT_NUMBER = re.compile(
     r"[+-]?(?:(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE]([+-]?[0-9]+))?|[0-9]+/[0-9]+)"
 )
+_PLAIN_INT_OR_DEC = re.compile(r"[+-]?[0-9]+(?:\.[0-9]+)?")
 
 
 class Record(TypedDict):
@@ -71,6 +72,8 @@ def is_exact(value: object) -> bool:
         return abs(value) < 10**NUMBER_LIMIT
     if not isinstance(value, str) or len(value) > NUMBER_LIMIT:
         return False
+    if _PLAIN_INT_OR_DEC.fullmatch(value) is not None:
+        return True
     match = EXACT_NUMBER.fullmatch(value)
     if match is None or abs(int(match[1] or 0)) > NUMBER_LIMIT:
         return False

@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "name": "frozen-confirmatory-eval-m4-gen2-rev2",
+  "seed_namespace": "frozen_gen2_rev2_6000000_6999999",
+  "enforce_disjoint_seeds": true,
+  "task_timeout_sec": 30.0,
+  "adapter_capability_filter": {
+    "required_checkpoint_fields": ["position", "gross_flow", "fees", "orders"],
+    "requires_partial_fills": true
+  },
+  "cohorts": [
+    {
+      "name": "gen2_clean_controls",
+      "type": "generated_clean",
+      "seed_start": 6000000,
+      "seed_end": 6099999,
+      "count": 2000,
+      "scenario_config": {
+        "min_orders": 2,
+        "max_orders": 10,
+        "min_checkpoints": 1,
+        "max_checkpoints": 4
+      }
+    },
+    {
+      "name": "gen2_fail_mutations",
+      "type": "generated_mutated",
+      "seed_start": 6300000,
+      "seed_end": 6399999,
+      "count": 1050,
+      "retry_stride": 2003,
+      "max_retries": 40,
+      "mutation_ids": [
+        "MUT-DUP-FILL",
+        "MUT-DROP-FILL-UNQUAL",
+        "MUT-FILL-QTY",
+        "MUT-FILL-PRICE",
+        "MUT-FILL-FEE",
+        "MUT-FILL-SIDE-INV",
+        "MUT-FILL-OVERFILL",
+        "MUT-FILL-AFTER-CANCEL",
+        "MUT-FILL-AFTER-REJECT",
+        "MUT-FILL-AFTER-FILLED",
+        "MUT-CANCEL-ACK-WITHOUT-REQ",
+        "MUT-DOUBLE-SUBMIT",
+        "MUT-UNKNOWN-ORDER-FILL",
+        "MUT-CKPT-POSITION",
+        "MUT-CKPT-GROSS-FLOW",
+        "MUT-CKPT-FEES",
+        "MUT-CKPT-REALIZED-GROSS",
+        "MUT-CKPT-REALIZED-NET",
+        "MUT-CKPT-ORDER-STATE",
+        "MUT-CKPT-ORDER-EXEC",
+        "MUT-CKPT-GHOST-ORDER"
+      ],
+      "scenario_config": {
+        "min_orders": 4,
+        "max_orders": 8,
+        "min_checkpoints": 2,
+        "max_checkpoints": 3
+      }
+    },
+    {
+      "name": "gen2_inconclusive_abstentions",
+      "type": "generated_mutated",
+      "seed_start": 6400000,
+      "seed_end": 6499999,
+      "count": 450,
+      "retry_stride": 2003,
+      "max_retries": 40,
+      "mutation_ids": [
+        "MUT-DROP-CHECKPOINT",
+        "MUT-REORDER-CHECKPOINTS",
+        "MUT-UNRECONCILED-TAIL",
+        "MUT-TS-REGRESSION",
+        "MUT-FILL-EVENT-BEFORE-SUBMIT",
+        "MUT-EVENT-AFTER-OBS",
+        "MUT-MISSING-CKPT-FIELD",
+        "MUT-DECLARED-COVERAGE-GAP",
+        "MUT-FLOAT-COERCION"
+      ],
+      "scenario_config": {
+        "min_orders": 4,
+        "max_orders": 8,
+        "min_checkpoints": 2,
+        "max_checkpoints": 3
+      }
+    },
+    {
+      "name": "gen2_incomparable_semantics",
+      "type": "generated_mutated",
+      "seed_start": 6500000,
+      "seed_end": 6599999,
+      "count": 250,
+      "retry_stride": 2003,
+      "max_retries": 40,
+      "mutation_ids": [
+        "MUT-MIXED-CURRENCY",
+        "MUT-NONPOS-MULTIPLIER",
+        "MUT-UNSUPPORTED-BASIS",
+        "MUT-NONFLAT-INIT",
+        "MUT-MIXED-INSTRUMENT"
+      ],
+      "scenario_config": {
+        "min_orders": 3,
+        "max_orders": 6,
+        "min_checkpoints": 1,
+        "max_checkpoints": 3
+      }
+    },
+    {
+      "name": "gen2_metamorphic_all7",
+      "type": "generated_metamorphic",
+      "seed_start": 6600000,
+      "seed_end": 6699999,
+      "count": 700,
+      "retry_stride": 2003,
+      "max_retries": 20,
+      "relations": [
+        "affine_time",
+        "qty_fee_scale",
+        "sign_reflection",
+        "fill_splitting",
+        "fee_repartition",
+        "multiplier_fee_scale",
+        "rejected_order_insert"
+      ],
+      "scenario_config": {
+        "min_orders": 3,
+        "max_orders": 8,
+        "min_checkpoints": 2,
+        "max_checkpoints": 3
+      }
+    }
+  ]
+}
