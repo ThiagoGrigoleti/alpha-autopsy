@@ -28,8 +28,8 @@ from typing import Any
 
 
 def _q(val: str | int) -> Fraction:
-    if isinstance(val, bool) or isinstance(val, float):
-        raise ValueError(f"Non-exact numeric literal rejected: {val!r}")
+    if isinstance(val, bool | float):
+        raise TypeError(f"Non-exact numeric literal rejected: {val!r}")
     return Fraction(val)
 
 
