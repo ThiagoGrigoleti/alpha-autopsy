@@ -1,4 +1,4 @@
-"""Unit tests for deterministic scenario generation and the 34-operator mutation registry."""
+"""Unit tests for deterministic scenario generation and the 35-operator mutation registry."""
 
 from __future__ import annotations
 
