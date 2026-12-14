@@ -51,7 +51,6 @@ def _gen_ood_clean(seed: int) -> dict[str, Any]:
     mid = Fraction(rng.randint(40, 90))
     tick = Fraction(1, 8)
     bid = mid - tick * 2
-    ask = mid + tick * 2
     off = -2500
     skew = 5
     unc = 3
